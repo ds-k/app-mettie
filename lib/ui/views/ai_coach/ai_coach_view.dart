@@ -147,7 +147,7 @@ class _ConsentCard extends ConsumerWidget {
         );
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 140),
       children: [
         Container(
           padding: const EdgeInsets.all(20),
@@ -467,8 +467,10 @@ class _InputBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final keyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      // 키보드가 닫혀 있으면 떠 있는 하단 탭에 가리지 않게 띄운다
+      padding: EdgeInsets.fromLTRB(16, 8, 16, keyboardOpen ? 12 : 112),
       child: Column(
         children: [
           Row(

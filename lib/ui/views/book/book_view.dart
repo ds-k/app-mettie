@@ -30,7 +30,7 @@ class HealthSummaryPane extends ConsumerWidget {
     final l = context.l10n;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 120),
       children: [
         if (pet != null) ...[
           _ProfileCard(pet: pet, records: records),
