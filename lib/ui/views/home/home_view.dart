@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -112,67 +111,43 @@ class _HomeViewState extends ConsumerState<HomeView> {
         ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          extendBody: true, // 바텀 네비게이션이 콘텐츠 위에 플로팅되도록 true 설정
           body: widget.navigationShell,
+          // 하단에 붙인 탭 바. 아이콘만으로 뜻이 모호한 탭(건강·커뮤니티)이 있어 이름을 같이 보여 준다
           bottomNavigationBar: isKeyboardOpen
               ? null
-              : SafeArea(
-                  child: Container(
-                    margin: const EdgeInsets.only(left: 20, right: 20),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(100),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.08),
-                          blurRadius: 24,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(100),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 20.0, sigmaY: 20.0),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 8,
+              : DecoratedBox(
+                  decoration: const BoxDecoration(
+                    color: kCanvas,
+                    border: Border(top: BorderSide(color: kHairline)),
+                  ),
+                  child: SafeArea(
+                    top: false,
+                    child: SizedBox(
+                      height: 60,
+                      child: Row(
+                        children: [
+                          _buildNavItem(
+                            0,
+                            LucideIcons.house,
+                            context.l10n.navHome,
                           ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.65),
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.4),
-                              width: 1,
-                            ),
-                            borderRadius: BorderRadius.circular(100),
+                          _buildNavItem(
+                            1,
+                            LucideIcons.heartPulse,
+                            context.l10n.navHealth,
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              _buildNavItem(
-                                0,
-                                LucideIcons.house,
-                                context.l10n.navHome,
-                              ),
-                              _buildNavItem(
-                                1,
-                                LucideIcons.heartPulse,
-                                context.l10n.navHealth,
-                              ),
-                              _buildAddButton(),
-                              _buildNavItem(
-                                2,
-                                LucideIcons.sparkle,
-                                context.l10n.navCoach,
-                              ),
-                              _buildNavItem(
-                                3,
-                                LucideIcons.messagesSquare,
-                                context.l10n.navCommunity,
-                              ),
-                            ],
+                          _buildAddButton(),
+                          _buildNavItem(
+                            2,
+                            LucideIcons.sparkle,
+                            context.l10n.navCoach,
                           ),
-                        ),
+                          _buildNavItem(
+                            3,
+                            LucideIcons.messagesSquare,
+                            context.l10n.navCommunity,
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -184,48 +159,62 @@ class _HomeViewState extends ConsumerState<HomeView> {
 
   Widget _buildNavItem(int index, IconData icon, String label) {
     final isSelected = widget.navigationShell.currentIndex == index;
-    return Semantics(
-      label: label,
-      button: true,
-      selected: isSelected,
-      child: GestureDetector(
-        onTap: () => _onTabTapped(index),
-        behavior: HitTestBehavior.opaque,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          decoration: BoxDecoration(
-            color: isSelected
-                ? kSlate.withValues(alpha: 0.15)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(100),
+    final color = isSelected ? kBrandBlueDeep : kStone;
+    return Expanded(
+      child: Semantics(
+        button: true,
+        selected: isSelected,
+        child: InkResponse(
+          onTap: () => _onTabTapped(index),
+          radius: 32,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: color, size: 23),
+              const SizedBox(height: 3),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: color,
+                  fontSize: 11,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+            ],
           ),
-          child: Icon(icon, color: isSelected ? kInk : kSlate, size: 26),
         ),
       ),
     );
   }
 
   Widget _buildAddButton() {
-    return Semantics(
-      label: context.l10n.navAddRecord,
-      button: true,
-      child: GestureDetector(
-        onTap: _showRecordEntryBottomSheet,
-        behavior: HitTestBehavior.opaque,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          decoration: BoxDecoration(
-            color: kBrandBlue,
-            borderRadius: BorderRadius.circular(100),
-            boxShadow: [
-              BoxShadow(
-                color: kBrandBlue.withValues(alpha: 0.35),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
+    return Expanded(
+      child: Center(
+        child: Semantics(
+          label: context.l10n.navAddRecord,
+          button: true,
+          child: GestureDetector(
+            onTap: _showRecordEntryBottomSheet,
+            behavior: HitTestBehavior.opaque,
+            child: Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: kBrandBlue,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: kBrandBlue.withValues(alpha: 0.3),
+                    blurRadius: 10,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
               ),
-            ],
+              child: const Icon(LucideIcons.plus, color: kOnDark, size: 24),
+            ),
           ),
-          child: const Icon(LucideIcons.plus, color: Colors.white, size: 26),
         ),
       ),
     );

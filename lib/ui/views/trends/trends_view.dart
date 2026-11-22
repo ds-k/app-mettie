@@ -150,7 +150,7 @@ class _TrendsPaneState extends ConsumerState<TrendsPane> {
             filter: _filter,
           ),
         ),
-        const SliverToBoxAdapter(child: SizedBox(height: 120)),
+        const SliverToBoxAdapter(child: SizedBox(height: 24)),
       ],
     );
   }

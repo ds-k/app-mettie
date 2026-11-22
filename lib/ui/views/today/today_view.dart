@@ -80,7 +80,7 @@ class TodayView extends ConsumerWidget {
       backgroundColor: Colors.transparent,
       appBar: PetAppBar(subtitle: subtitle),
       body: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 120),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         itemCount: cards.length,
         separatorBuilder: (_, _) => const SizedBox(height: 12),
         itemBuilder: (_, i) => cards[i],
