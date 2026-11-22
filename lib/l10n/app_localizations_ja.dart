@@ -1326,4 +1326,44 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get careErrTitle => '名前を入力してください';
+
+  @override
+  String get addSheetTitle => '何を記録しますか？';
+
+  @override
+  String get addGroupDiabetes => '糖尿病';
+
+  @override
+  String get addGroupDaily => '日々の記録';
+
+  @override
+  String get addGroupCare => '健康管理';
+
+  @override
+  String get kindGlucoseInsulin => '血糖+インスリン';
+
+  @override
+  String careLogSheetTitle(String kind) {
+    return '$kindを記録';
+  }
+
+  @override
+  String get careLogPickSchedule => 'どの予定を行いましたか？';
+
+  @override
+  String get careLogOther => '直接入力';
+
+  @override
+  String get careFieldDoneOn => '実施日';
+
+  @override
+  String careLogNextDue(String date) {
+    return '次の予定日は$dateになります';
+  }
+
+  @override
+  String get careLogSaved => '記録しました';
+
+  @override
+  String get careRecentLogs => '最近の記録';
 }

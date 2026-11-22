@@ -2481,6 +2481,78 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'이름을 입력해 주세요'**
   String get careErrTitle;
+
+  /// No description provided for @addSheetTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'무엇을 기록할까요?'**
+  String get addSheetTitle;
+
+  /// No description provided for @addGroupDiabetes.
+  ///
+  /// In ko, this message translates to:
+  /// **'당뇨'**
+  String get addGroupDiabetes;
+
+  /// No description provided for @addGroupDaily.
+  ///
+  /// In ko, this message translates to:
+  /// **'일상 기록'**
+  String get addGroupDaily;
+
+  /// No description provided for @addGroupCare.
+  ///
+  /// In ko, this message translates to:
+  /// **'건강 관리'**
+  String get addGroupCare;
+
+  /// No description provided for @kindGlucoseInsulin.
+  ///
+  /// In ko, this message translates to:
+  /// **'혈당+인슐린'**
+  String get kindGlucoseInsulin;
+
+  /// No description provided for @careLogSheetTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'{kind} 기록'**
+  String careLogSheetTitle(String kind);
+
+  /// No description provided for @careLogPickSchedule.
+  ///
+  /// In ko, this message translates to:
+  /// **'어떤 일정을 했나요?'**
+  String get careLogPickSchedule;
+
+  /// No description provided for @careLogOther.
+  ///
+  /// In ko, this message translates to:
+  /// **'직접 입력'**
+  String get careLogOther;
+
+  /// No description provided for @careFieldDoneOn.
+  ///
+  /// In ko, this message translates to:
+  /// **'한 날짜'**
+  String get careFieldDoneOn;
+
+  /// No description provided for @careLogNextDue.
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 예정일은 {date}로 바뀌어요'**
+  String careLogNextDue(String date);
+
+  /// No description provided for @careLogSaved.
+  ///
+  /// In ko, this message translates to:
+  /// **'기록했어요'**
+  String get careLogSaved;
+
+  /// No description provided for @careRecentLogs.
+  ///
+  /// In ko, this message translates to:
+  /// **'최근 기록'**
+  String get careRecentLogs;
 }
 
 class _AppLocalizationsDelegate

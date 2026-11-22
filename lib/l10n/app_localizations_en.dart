@@ -1366,4 +1366,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get careErrTitle => 'Enter a name';
+
+  @override
+  String get addSheetTitle => 'What would you like to log?';
+
+  @override
+  String get addGroupDiabetes => 'Diabetes';
+
+  @override
+  String get addGroupDaily => 'Daily log';
+
+  @override
+  String get addGroupCare => 'Health care';
+
+  @override
+  String get kindGlucoseInsulin => 'Glucose + insulin';
+
+  @override
+  String careLogSheetTitle(String kind) {
+    return 'Log $kind';
+  }
+
+  @override
+  String get careLogPickSchedule => 'Which one did you do?';
+
+  @override
+  String get careLogOther => 'Something else';
+
+  @override
+  String get careFieldDoneOn => 'Date done';
+
+  @override
+  String careLogNextDue(String date) {
+    return 'Next due date moves to $date';
+  }
+
+  @override
+  String get careLogSaved => 'Saved';
+
+  @override
+  String get careRecentLogs => 'Recent';
 }

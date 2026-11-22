@@ -396,5 +396,17 @@
   "careRepeatQuarterly": "Every 3 months",
   "careRepeatYearly": "Yearly",
   "careRepeatDays": "Every {days} days",
-  "careErrTitle": "Enter a name"
+  "careErrTitle": "Enter a name",
+  "addSheetTitle": "What would you like to log?",
+  "addGroupDiabetes": "Diabetes",
+  "addGroupDaily": "Daily log",
+  "addGroupCare": "Health care",
+  "kindGlucoseInsulin": "Glucose + insulin",
+  "careLogSheetTitle": "Log {kind}",
+  "careLogPickSchedule": "Which one did you do?",
+  "careLogOther": "Something else",
+  "careFieldDoneOn": "Date done",
+  "careLogNextDue": "Next due date moves to {date}",
+  "careLogSaved": "Saved",
+  "careRecentLogs": "Recent"
 }

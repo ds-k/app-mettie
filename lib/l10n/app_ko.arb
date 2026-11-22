@@ -874,5 +874,19 @@
   "careRepeatYearly": "매년",
   "careRepeatDays": "{days}일마다",
   "@careRepeatDays": {"placeholders": {"days": {"type": "int"}}},
-  "careErrTitle": "이름을 입력해 주세요"
+  "careErrTitle": "이름을 입력해 주세요",
+  "addSheetTitle": "무엇을 기록할까요?",
+  "addGroupDiabetes": "당뇨",
+  "addGroupDaily": "일상 기록",
+  "addGroupCare": "건강 관리",
+  "kindGlucoseInsulin": "혈당+인슐린",
+  "careLogSheetTitle": "{kind} 기록",
+  "@careLogSheetTitle": {"placeholders": {"kind": {"type": "String"}}},
+  "careLogPickSchedule": "어떤 일정을 했나요?",
+  "careLogOther": "직접 입력",
+  "careFieldDoneOn": "한 날짜",
+  "careLogNextDue": "다음 예정일은 {date}로 바뀌어요",
+  "@careLogNextDue": {"placeholders": {"date": {"type": "String"}}},
+  "careLogSaved": "기록했어요",
+  "careRecentLogs": "최근 기록"
 }

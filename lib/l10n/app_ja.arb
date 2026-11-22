@@ -396,5 +396,17 @@
   "careRepeatQuarterly": "3か月ごと",
   "careRepeatYearly": "毎年",
   "careRepeatDays": "{days}日ごと",
-  "careErrTitle": "名前を入力してください"
+  "careErrTitle": "名前を入力してください",
+  "addSheetTitle": "何を記録しますか？",
+  "addGroupDiabetes": "糖尿病",
+  "addGroupDaily": "日々の記録",
+  "addGroupCare": "健康管理",
+  "kindGlucoseInsulin": "血糖+インスリン",
+  "careLogSheetTitle": "{kind}を記録",
+  "careLogPickSchedule": "どの予定を行いましたか？",
+  "careLogOther": "直接入力",
+  "careFieldDoneOn": "実施日",
+  "careLogNextDue": "次の予定日は{date}になります",
+  "careLogSaved": "記録しました",
+  "careRecentLogs": "最近の記録"
 }

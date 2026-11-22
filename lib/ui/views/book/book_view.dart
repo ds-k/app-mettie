@@ -64,6 +64,7 @@ class _CareScheduleCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final schedules = ref.watch(careSchedulesProvider).value ?? const [];
+    final logs = ref.watch(careLogsProvider).value ?? const [];
     final now = ref.watch(clockProvider).value ?? DateTime.now();
     final l = context.l10n;
 
@@ -90,6 +91,48 @@ class _CareScheduleCard extends ConsumerWidget {
               padding: EdgeInsets.zero,
             ),
           ),
+          if (logs.isNotEmpty) ...[
+            const Divider(height: 16, color: kHairlineSoft),
+            Text(
+              l.careRecentLogs,
+              style: const TextStyle(
+                color: kSlate,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 4),
+            for (final log in logs.take(3))
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(
+                  children: [
+                    Icon(
+                      careKindIcon(log.kind),
+                      size: 15,
+                      color: careKindColor(log.kind),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        log.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: kCharcoal, fontSize: 13),
+                      ),
+                    ),
+                    Text(
+                      DateFormat.yMd(l.localeName).format(log.doneOn),
+                      style: const TextStyle(
+                        color: kSlate,
+                        fontSize: 12,
+                        fontFeatures: kTabularFigures,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
         ],
       ),
     );

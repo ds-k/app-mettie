@@ -69,6 +69,27 @@ class CareRepository {
     }
   }
 
+  /// 일정 없이 한 일만 남긴다 (예: 예정에 없던 병원 진료).
+  Future<void> addLog({
+    required String petId,
+    required CareKind kind,
+    required String title,
+    required DateTime doneOn,
+    String? notes,
+  }) async {
+    try {
+      await _client.from('care_logs').insert({
+        'pet_id': petId,
+        'kind': kind.name,
+        'title': title,
+        'done_on': dateOnly(doneOn),
+        'notes': notes,
+      });
+    } catch (e) {
+      throw AppException(AppErrorCode.saveFailed, e);
+    }
+  }
+
   /// 완료 처리: 이력을 남기고 다음 예정일로 옮긴다 (RPC complete_care).
   Future<void> complete(
     String scheduleId,

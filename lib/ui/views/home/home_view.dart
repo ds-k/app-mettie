@@ -7,8 +7,9 @@ import '../../../l10n/labels.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import 'widgets/record_entry_bottom_sheet.dart';
+import 'widgets/add_entry_sheet.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../view_models/dashboard_view_model.dart';
 import '../../view_models/pet_management_view_model.dart';
 
 class HomeView extends ConsumerStatefulWidget {
@@ -38,7 +39,8 @@ class _HomeViewState extends ConsumerState<HomeView> {
       return;
     }
 
-    showRecordEntrySheet(context);
+    final pet = ref.read(currentPetProvider);
+    if (pet != null) showAddEntrySheet(context, pet);
   }
 
   @override

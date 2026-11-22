@@ -1331,4 +1331,44 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get careErrTitle => '이름을 입력해 주세요';
+
+  @override
+  String get addSheetTitle => '무엇을 기록할까요?';
+
+  @override
+  String get addGroupDiabetes => '당뇨';
+
+  @override
+  String get addGroupDaily => '일상 기록';
+
+  @override
+  String get addGroupCare => '건강 관리';
+
+  @override
+  String get kindGlucoseInsulin => '혈당+인슐린';
+
+  @override
+  String careLogSheetTitle(String kind) {
+    return '$kind 기록';
+  }
+
+  @override
+  String get careLogPickSchedule => '어떤 일정을 했나요?';
+
+  @override
+  String get careLogOther => '직접 입력';
+
+  @override
+  String get careFieldDoneOn => '한 날짜';
+
+  @override
+  String careLogNextDue(String date) {
+    return '다음 예정일은 $date로 바뀌어요';
+  }
+
+  @override
+  String get careLogSaved => '기록했어요';
+
+  @override
+  String get careRecentLogs => '최근 기록';
 }
