@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../../../l10n/l10n.dart';
 import '../../widgets/pet_app_bar.dart';
 import '../book/book_view.dart';
@@ -64,6 +65,15 @@ class _HealthViewState extends State<HealthView> {
                 ],
                 selected: {_segment},
                 onSelectionChanged: (s) => setState(() => _segment = s.first),
+                // 추이 안의 기간 선택(진한 버튼)과 구분되게, 탭처럼 옅게
+                style: SegmentedButton.styleFrom(
+                  backgroundColor: kSurfaceSoft,
+                  foregroundColor: kSlate,
+                  selectedBackgroundColor: kCanvas,
+                  selectedForegroundColor: kInk,
+                  side: const BorderSide(color: kHairline),
+                  textStyle: const TextStyle(fontWeight: FontWeight.w600),
+                ),
               ),
             ),
           ),

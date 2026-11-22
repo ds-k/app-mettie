@@ -19,7 +19,7 @@ class CareRepository {
         .from('care_schedules')
         .stream(primaryKey: ['id'])
         .eq('pet_id', petId)
-        .order('next_due_on')
+        .order('next_due_on', ascending: true)
         .map(
           (rows) =>
               rows.map(CareSchedule.fromJson).where((s) => s.active).toList(),
