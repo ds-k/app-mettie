@@ -220,6 +220,30 @@ abstract class AppLocalizations {
   /// **'건강수첩'**
   String get navBook;
 
+  /// No description provided for @navHealth.
+  ///
+  /// In ko, this message translates to:
+  /// **'건강'**
+  String get navHealth;
+
+  /// No description provided for @navCommunity.
+  ///
+  /// In ko, this message translates to:
+  /// **'커뮤니티'**
+  String get navCommunity;
+
+  /// No description provided for @healthSegSummary.
+  ///
+  /// In ko, this message translates to:
+  /// **'요약'**
+  String get healthSegSummary;
+
+  /// No description provided for @communityComingSoon.
+  ///
+  /// In ko, this message translates to:
+  /// **'이웃 보호자와 이야기 나누는 게시판을 준비하고 있어요.'**
+  String get communityComingSoon;
+
   /// No description provided for @navAddRecord.
   ///
   /// In ko, this message translates to:
@@ -837,12 +861,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'반려동물을 먼저 등록해 주세요.'**
   String get trendsAddPetFirst;
-
-  /// No description provided for @trendsSubtitle.
-  ///
-  /// In ko, this message translates to:
-  /// **'추이 · {from} – {to}'**
-  String trendsSubtitle(String from, String to);
 
   /// No description provided for @trendsTarget.
   ///

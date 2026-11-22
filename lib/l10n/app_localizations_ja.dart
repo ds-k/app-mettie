@@ -71,6 +71,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navBook => '健康手帳';
 
   @override
+  String get navHealth => '健康';
+
+  @override
+  String get navCommunity => 'コミュニティ';
+
+  @override
+  String get healthSegSummary => 'サマリー';
+
+  @override
+  String get communityComingSoon => 'ほかの飼い主さんと話せる掲示板を準備しています。';
+
+  @override
   String get navAddRecord => '記録を追加';
 
   @override
@@ -434,11 +446,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get trendsAddPetFirst => 'まずペットを登録してください。';
-
-  @override
-  String trendsSubtitle(String from, String to) {
-    return '推移・$from〜$to';
-  }
 
   @override
   String trendsTarget(int min, int max) {

@@ -34,7 +34,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.needPetFirstForRecord)),
       );
-      _onTabTapped(3);
+      _onTabTapped(1);
       return;
     }
 
@@ -63,7 +63,10 @@ class _HomeViewState extends ConsumerState<HomeView> {
                 const SizedBox(height: 16),
                 Text(
                   context.l10n.commonLoadError,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -153,8 +156,8 @@ class _HomeViewState extends ConsumerState<HomeView> {
                               ),
                               _buildNavItem(
                                 1,
-                                LucideIcons.chartLine,
-                                context.l10n.navTrends,
+                                LucideIcons.heartPulse,
+                                context.l10n.navHealth,
                               ),
                               _buildAddButton(),
                               _buildNavItem(
@@ -164,8 +167,8 @@ class _HomeViewState extends ConsumerState<HomeView> {
                               ),
                               _buildNavItem(
                                 3,
-                                LucideIcons.bookHeart,
-                                context.l10n.navBook,
+                                LucideIcons.messagesSquare,
+                                context.l10n.navCommunity,
                               ),
                             ],
                           ),

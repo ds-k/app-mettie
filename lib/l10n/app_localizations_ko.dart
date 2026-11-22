@@ -71,6 +71,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get navBook => '건강수첩';
 
   @override
+  String get navHealth => '건강';
+
+  @override
+  String get navCommunity => '커뮤니티';
+
+  @override
+  String get healthSegSummary => '요약';
+
+  @override
+  String get communityComingSoon => '이웃 보호자와 이야기 나누는 게시판을 준비하고 있어요.';
+
+  @override
   String get navAddRecord => '기록 추가';
 
   @override
@@ -434,11 +446,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get trendsAddPetFirst => '반려동물을 먼저 등록해 주세요.';
-
-  @override
-  String trendsSubtitle(String from, String to) {
-    return '추이 · $from – $to';
-  }
 
   @override
   String trendsTarget(int min, int max) {

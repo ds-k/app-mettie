@@ -8,9 +8,9 @@ import '../../ui/views/login/login_view.dart';
 import '../../ui/views/login/email_login_view.dart';
 import '../../ui/views/home/home_view.dart';
 import '../../ui/views/today/today_view.dart';
-import '../../ui/views/trends/trends_view.dart';
+import '../../ui/views/health/health_view.dart';
 import '../../ui/views/ai_coach/ai_coach_view.dart';
-import '../../ui/views/book/book_view.dart';
+import '../../ui/views/community/community_view.dart';
 import '../../ui/views/pet_management/pet_management_view.dart';
 import '../../ui/views/profile/profile_view.dart';
 
@@ -18,14 +18,14 @@ final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _shellNavigatorTodayKey = GlobalKey<NavigatorState>(
   debugLabel: 'todayShell',
 );
-final _shellNavigatorTrendsKey = GlobalKey<NavigatorState>(
-  debugLabel: 'trendsShell',
+final _shellNavigatorHealthKey = GlobalKey<NavigatorState>(
+  debugLabel: 'healthShell',
 );
 final _shellNavigatorAiCoachKey = GlobalKey<NavigatorState>(
   debugLabel: 'aiCoachShell',
 );
-final _shellNavigatorBookKey = GlobalKey<NavigatorState>(
-  debugLabel: 'bookShell',
+final _shellNavigatorCommunityKey = GlobalKey<NavigatorState>(
+  debugLabel: 'communityShell',
 );
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -89,7 +89,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
-      // 계정·알림 설정은 건강수첩 등 각 탭 상단의 톱니에서 연다
+      // 계정·알림 설정은 각 탭 상단의 톱니에서 연다
       GoRoute(
         path: '/settings',
         parentNavigatorKey: _rootNavigatorKey,
@@ -110,11 +110,21 @@ final routerProvider = Provider<GoRouter>((ref) {
             ],
           ),
           StatefulShellBranch(
-            navigatorKey: _shellNavigatorTrendsKey,
+            navigatorKey: _shellNavigatorHealthKey,
             routes: [
               GoRoute(
-                path: '/home/trends',
-                builder: (context, state) => const TrendsView(),
+                path: '/home/health',
+                builder: (context, state) => HealthView(
+                  initialSegment: HealthSegment.parse(
+                    state.uri.queryParameters['tab'],
+                  ),
+                ),
+                routes: [
+                  GoRoute(
+                    path: 'pets',
+                    builder: (context, state) => const PetManagementView(),
+                  ),
+                ],
               ),
             ],
           ),
@@ -128,17 +138,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             ],
           ),
           StatefulShellBranch(
-            navigatorKey: _shellNavigatorBookKey,
+            navigatorKey: _shellNavigatorCommunityKey,
             routes: [
               GoRoute(
-                path: '/home/book',
-                builder: (context, state) => const BookView(),
-                routes: [
-                  GoRoute(
-                    path: 'pets',
-                    builder: (context, state) => const PetManagementView(),
-                  ),
-                ],
+                path: '/home/community',
+                builder: (context, state) => const CommunityView(),
               ),
             ],
           ),

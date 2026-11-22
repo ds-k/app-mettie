@@ -653,7 +653,7 @@ class _TodayRecordsCard extends StatelessWidget {
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(
-              onPressed: () => context.go('/home/trends'),
+              onPressed: () => context.go('/home/health?tab=trends'),
               child: Text(
                 l.viewPastRecords,
                 style: const TextStyle(color: kBrandBlueDeep),
@@ -759,7 +759,7 @@ class _NoPetState extends StatelessWidget {
             ),
             const SizedBox(height: 28),
             FilledButton.icon(
-              onPressed: () => context.go('/home/book'),
+              onPressed: () => context.go('/home/health'),
               icon: const Icon(LucideIcons.plus),
               label: Text(context.l10n.noPetButton),
               style: FilledButton.styleFrom(

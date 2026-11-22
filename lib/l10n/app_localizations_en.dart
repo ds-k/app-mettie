@@ -72,6 +72,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navBook => 'Health Book';
 
   @override
+  String get navHealth => 'Health';
+
+  @override
+  String get navCommunity => 'Community';
+
+  @override
+  String get healthSegSummary => 'Summary';
+
+  @override
+  String get communityComingSoon =>
+      'A board for talking with other pet parents is on the way.';
+
+  @override
   String get navAddRecord => 'Add record';
 
   @override
@@ -442,11 +455,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trendsAddPetFirst => 'Add a pet first.';
-
-  @override
-  String trendsSubtitle(String from, String to) {
-    return 'Trends · $from – $to';
-  }
 
   @override
   String trendsTarget(int min, int max) {

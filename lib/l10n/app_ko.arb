@@ -27,6 +27,10 @@
   "navTrends": "추이",
   "navCoach": "AI 코치",
   "navBook": "건강수첩",
+  "navHealth": "건강",
+  "navCommunity": "커뮤니티",
+  "healthSegSummary": "요약",
+  "communityComingSoon": "이웃 보호자와 이야기 나누는 게시판을 준비하고 있어요.",
   "navAddRecord": "기록 추가",
   "needPetFirstForRecord": "기록을 추가하려면 먼저 반려동물을 등록해주세요.",
   "switchPet": "반려동물 바꾸기",
@@ -350,17 +354,6 @@
   "kindWeight": "체중",
   "kindObservation": "관찰",
   "trendsAddPetFirst": "반려동물을 먼저 등록해 주세요.",
-  "trendsSubtitle": "추이 · {from} – {to}",
-  "@trendsSubtitle": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
   "trendsTarget": "목표 {min}–{max}",
   "@trendsTarget": {
     "placeholders": {

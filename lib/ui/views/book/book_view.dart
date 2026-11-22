@@ -11,15 +11,14 @@ import '../../../data/models/record.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../view_models/dashboard_view_model.dart';
-import '../../widgets/pet_app_bar.dart';
 import '../../widgets/section_card.dart';
 import '../profile/widgets/profile_family_management.dart';
 import 'care_plan_sheet.dart';
 
 /// 건강수첩: 펫 프로필, 질환 모듈별 관리 계획, 가족, 반려동물 관리.
 /// 건강 기능을 넓힐 때는 새 탭 대신 이 화면에 카드를 추가한다.
-class BookView extends ConsumerWidget {
-  const BookView({super.key});
+class HealthSummaryPane extends ConsumerWidget {
+  const HealthSummaryPane({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,34 +26,27 @@ class BookView extends ConsumerWidget {
     final records = ref.watch(recordsStreamProvider).value ?? const <Record>[];
     final l = context.l10n;
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: PetAppBar(
-        subtitle: pet == null ? null : l.navBook,
-        title: pet == null ? l.navBook : null,
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 120),
-        children: [
-          if (pet != null) ...[
-            _ProfileCard(pet: pet, records: records),
-            const SizedBox(height: 12),
-            if (pet.hasDiabetes)
-              _DiabetesPlanCard(pet: pet)
-            else
-              _StartConditionCard(pet: pet),
-            const SizedBox(height: 12),
-          ],
-          _LinkCard(
-            icon: LucideIcons.pawPrint,
-            title: pet == null ? l.bookAddPet : l.bookManagePets,
-            subtitle: pet == null ? l.bookAddPetHint : l.bookManagePetsHint,
-            onTap: () => context.push('/home/book/pets'),
-          ),
-          const SizedBox(height: 24),
-          const ProfileFamilyManagement(),
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 120),
+      children: [
+        if (pet != null) ...[
+          _ProfileCard(pet: pet, records: records),
+          const SizedBox(height: 12),
+          if (pet.hasDiabetes)
+            _DiabetesPlanCard(pet: pet)
+          else
+            _StartConditionCard(pet: pet),
+          const SizedBox(height: 12),
         ],
-      ),
+        _LinkCard(
+          icon: LucideIcons.pawPrint,
+          title: pet == null ? l.bookAddPet : l.bookManagePets,
+          subtitle: pet == null ? l.bookAddPetHint : l.bookManagePetsHint,
+          onTap: () => context.push('/home/health/pets'),
+        ),
+        const SizedBox(height: 24),
+        const ProfileFamilyManagement(),
+      ],
     );
   }
 }
