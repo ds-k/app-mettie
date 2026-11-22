@@ -1,5 +1,8 @@
+import 'package:intl/intl.dart';
+
 import '../data/app_error.dart';
 import '../data/models/care_schedule.dart';
+import '../data/models/post.dart';
 import '../domain/glucose.dart';
 import '../utils/korean.dart';
 import 'app_localizations.dart';
@@ -146,3 +149,28 @@ String careIntervalLabel(AppLocalizations l, int? days) => switch (days) {
   365 => l.careRepeatYearly,
   _ => l.careRepeatDays(days),
 };
+
+String postCategoryLabel(AppLocalizations l, PostCategory c) => switch (c) {
+  PostCategory.question => l.communityCatQuestion,
+  PostCategory.health => l.communityCatHealth,
+  PostCategory.daily => l.communityCatDaily,
+  PostCategory.info => l.communityCatInfo,
+};
+
+String reportReasonLabel(AppLocalizations l, ReportReason r) => switch (r) {
+  ReportReason.spam => l.communityReasonSpam,
+  ReportReason.abuse => l.communityReasonAbuse,
+  ReportReason.misinfo => l.communityReasonMisinfo,
+  ReportReason.other => l.communityReasonOther,
+};
+
+/// 글·댓글 작성 시각: 방금 / n분 전 / n시간 전 / 날짜.
+String timeAgo(AppLocalizations l, DateTime t, DateTime now) {
+  final d = now.difference(t);
+  if (d.inMinutes < 1) return l.timeJustNow;
+  if (d.inHours < 1) return l.timeMinutesAgo(d.inMinutes);
+  if (d.inDays < 1) return l.timeHoursAgo(d.inHours);
+  return t.year == now.year
+      ? DateFormat.MMMd(l.localeName).format(t)
+      : DateFormat.yMMMd(l.localeName).format(t);
+}

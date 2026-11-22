@@ -80,9 +80,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get healthSegSummary => '요약';
 
   @override
-  String get communityComingSoon => '이웃 보호자와 이야기 나누는 게시판을 준비하고 있어요.';
-
-  @override
   String get navAddRecord => '기록 추가';
 
   @override
@@ -1390,4 +1387,129 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get coachSuggestCare => '다음 접종이랑 구충은 언제야?';
+
+  @override
+  String get communityCatAll => '전체';
+
+  @override
+  String get communityCatQuestion => '질문';
+
+  @override
+  String get communityCatHealth => '건강·질병';
+
+  @override
+  String get communityCatDaily => '일상';
+
+  @override
+  String get communityCatInfo => '정보';
+
+  @override
+  String get communityEmpty => '아직 글이 없어요. 첫 글을 남겨 보세요.';
+
+  @override
+  String get communityWrite => '글쓰기';
+
+  @override
+  String communityAuthor(String pet) {
+    return '$pet 보호자';
+  }
+
+  @override
+  String get timeJustNow => '방금';
+
+  @override
+  String timeMinutesAgo(int n) {
+    return '$n분 전';
+  }
+
+  @override
+  String timeHoursAgo(int n) {
+    return '$n시간 전';
+  }
+
+  @override
+  String get communityHealthNotice =>
+      '경험을 나누는 글이에요. 정확한 진단과 처방은 담당 수의사와 상의하세요.';
+
+  @override
+  String communityComments(int n) {
+    return '댓글 $n';
+  }
+
+  @override
+  String get communityCommentHint => '댓글을 남겨 보세요';
+
+  @override
+  String get communityNoComments => '아직 댓글이 없어요';
+
+  @override
+  String get communityReport => '신고';
+
+  @override
+  String communityBlock(String pet) {
+    return '$pet 보호자 차단';
+  }
+
+  @override
+  String get communityReportTitle => '신고 사유를 골라 주세요';
+
+  @override
+  String get communityReasonSpam => '광고·도배';
+
+  @override
+  String get communityReasonAbuse => '욕설·비방';
+
+  @override
+  String get communityReasonMisinfo => '잘못된 의료 정보';
+
+  @override
+  String get communityReasonOther => '기타';
+
+  @override
+  String get communityReported => '신고했어요. 운영팀이 확인할게요.';
+
+  @override
+  String get communityAlreadyReported => '이미 신고한 글이에요.';
+
+  @override
+  String get communityBlocked => '차단했어요. 이 보호자의 글과 댓글이 더 이상 보이지 않아요.';
+
+  @override
+  String get communityDeleteConfirm => '이 글을 삭제할까요?';
+
+  @override
+  String get communityRulesTitle => '커뮤니티 이용 규칙';
+
+  @override
+  String get communityRulesBody =>
+      '• 서로 존중해 주세요. 욕설·비방·차별 표현은 숨김 처리돼요.\n• 광고·홍보 글은 올릴 수 없어요.\n• 건강 글은 경험 공유예요. 진단과 처방은 담당 수의사와 상의하세요.\n• 불쾌한 글은 ⋯ 메뉴에서 신고하거나 작성자를 차단할 수 있어요. 신고가 쌓이면 자동으로 숨겨지고 운영팀이 확인해요.\n• 규칙을 어기면 이용이 제한될 수 있어요.';
+
+  @override
+  String get communityRulesAgree => '동의하고 시작하기';
+
+  @override
+  String get communityRulesTerms => '이용약관 보기';
+
+  @override
+  String get editorTitleHint => '제목';
+
+  @override
+  String get editorBodyHint => '내용을 입력하세요';
+
+  @override
+  String get editorTagsHint => '태그 (띄어쓰기로 구분, 최대 5개)';
+
+  @override
+  String get editorPost => '올리기';
+
+  @override
+  String editorAs(String pet) {
+    return '$pet 보호자로 올려요';
+  }
+
+  @override
+  String get editorErrEmpty => '제목과 내용을 입력해 주세요';
+
+  @override
+  String get communityPostHidden => '신고가 쌓여 숨겨진 글이에요. 나만 볼 수 있어요.';
 }

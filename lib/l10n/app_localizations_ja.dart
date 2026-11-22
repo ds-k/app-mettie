@@ -80,9 +80,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get healthSegSummary => 'サマリー';
 
   @override
-  String get communityComingSoon => 'ほかの飼い主さんと話せる掲示板を準備しています。';
-
-  @override
   String get navAddRecord => '記録を追加';
 
   @override
@@ -1385,4 +1382,128 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get coachSuggestCare => '次のワクチンと駆虫はいつ？';
+
+  @override
+  String get communityCatAll => 'すべて';
+
+  @override
+  String get communityCatQuestion => '質問';
+
+  @override
+  String get communityCatHealth => '健康・病気';
+
+  @override
+  String get communityCatDaily => '日常';
+
+  @override
+  String get communityCatInfo => '情報';
+
+  @override
+  String get communityEmpty => 'まだ投稿がありません。最初の投稿をしてみましょう。';
+
+  @override
+  String get communityWrite => '投稿する';
+
+  @override
+  String communityAuthor(String pet) {
+    return '$petの飼い主';
+  }
+
+  @override
+  String get timeJustNow => 'たった今';
+
+  @override
+  String timeMinutesAgo(int n) {
+    return '$n分前';
+  }
+
+  @override
+  String timeHoursAgo(int n) {
+    return '$n時間前';
+  }
+
+  @override
+  String get communityHealthNotice => '経験を共有する投稿です。正確な診断と処方はかかりつけの獣医師にご相談ください。';
+
+  @override
+  String communityComments(int n) {
+    return 'コメント $n';
+  }
+
+  @override
+  String get communityCommentHint => 'コメントを入力';
+
+  @override
+  String get communityNoComments => 'まだコメントはありません';
+
+  @override
+  String get communityReport => '通報';
+
+  @override
+  String communityBlock(String pet) {
+    return '$petの飼い主をブロック';
+  }
+
+  @override
+  String get communityReportTitle => '通報の理由を選んでください';
+
+  @override
+  String get communityReasonSpam => '広告・スパム';
+
+  @override
+  String get communityReasonAbuse => '誹謗中傷';
+
+  @override
+  String get communityReasonMisinfo => '誤った医療情報';
+
+  @override
+  String get communityReasonOther => 'その他';
+
+  @override
+  String get communityReported => '通報しました。運営チームが確認します。';
+
+  @override
+  String get communityAlreadyReported => 'すでに通報済みです。';
+
+  @override
+  String get communityBlocked => 'ブロックしました。この飼い主の投稿とコメントは表示されなくなります。';
+
+  @override
+  String get communityDeleteConfirm => 'この投稿を削除しますか？';
+
+  @override
+  String get communityRulesTitle => 'コミュニティ利用ルール';
+
+  @override
+  String get communityRulesBody =>
+      '• お互いを尊重しましょう。誹謗中傷や差別的な表現は非表示になります。\n• 広告・宣伝の投稿はできません。\n• 健康に関する投稿は経験の共有です。診断と処方はかかりつけの獣医師にご相談ください。\n• 不快な投稿は ⋯ メニューから通報したり、投稿者をブロックしたりできます。通報が重なると自動で非表示になり、運営チームが確認します。\n• ルールに違反すると利用が制限される場合があります。';
+
+  @override
+  String get communityRulesAgree => '同意してはじめる';
+
+  @override
+  String get communityRulesTerms => '利用規約を見る';
+
+  @override
+  String get editorTitleHint => 'タイトル';
+
+  @override
+  String get editorBodyHint => '内容を入力してください';
+
+  @override
+  String get editorTagsHint => 'タグ（スペース区切り、最大5個）';
+
+  @override
+  String get editorPost => '投稿';
+
+  @override
+  String editorAs(String pet) {
+    return '$petの飼い主として投稿します';
+  }
+
+  @override
+  String get editorErrEmpty => 'タイトルと内容を入力してください';
+
+  @override
+  String get communityPostHidden => '通報により非表示になった投稿です。自分だけが見られます。';
 }

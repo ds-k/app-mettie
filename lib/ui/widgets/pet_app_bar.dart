@@ -14,7 +14,15 @@ class PetAppBar extends ConsumerWidget implements PreferredSizeWidget {
   final String? title;
   final String? subtitle;
 
-  const PetAppBar({super.key, this.title, this.subtitle});
+  /// 설정 톱니 앞에 붙는 화면별 버튼
+  final List<Widget> actions;
+
+  const PetAppBar({
+    super.key,
+    this.title,
+    this.subtitle,
+    this.actions = const [],
+  });
 
   @override
   Size get preferredSize => const Size.fromHeight(64);
@@ -78,6 +86,7 @@ class PetAppBar extends ConsumerWidget implements PreferredSizeWidget {
         ),
       ),
       actions: [
+        ...actions,
         IconButton(
           tooltip: context.l10n.commonSettings,
           onPressed: () => context.push('/settings'),

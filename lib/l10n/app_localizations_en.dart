@@ -81,10 +81,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthSegSummary => 'Summary';
 
   @override
-  String get communityComingSoon =>
-      'A board for talking with other pet parents is on the way.';
-
-  @override
   String get navAddRecord => 'Add record';
 
   @override
@@ -1426,4 +1422,131 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coachSuggestCare =>
       'When are the next vaccination and parasite prevention due?';
+
+  @override
+  String get communityCatAll => 'All';
+
+  @override
+  String get communityCatQuestion => 'Questions';
+
+  @override
+  String get communityCatHealth => 'Health';
+
+  @override
+  String get communityCatDaily => 'Daily life';
+
+  @override
+  String get communityCatInfo => 'Tips';
+
+  @override
+  String get communityEmpty => 'No posts yet. Be the first to write one.';
+
+  @override
+  String get communityWrite => 'Write';
+
+  @override
+  String communityAuthor(String pet) {
+    return '$pet\'s parent';
+  }
+
+  @override
+  String get timeJustNow => 'Just now';
+
+  @override
+  String timeMinutesAgo(int n) {
+    return '${n}m ago';
+  }
+
+  @override
+  String timeHoursAgo(int n) {
+    return '${n}h ago';
+  }
+
+  @override
+  String get communityHealthNotice =>
+      'These are shared experiences. For diagnosis and treatment, talk to your vet.';
+
+  @override
+  String communityComments(int n) {
+    return 'Comments $n';
+  }
+
+  @override
+  String get communityCommentHint => 'Add a comment';
+
+  @override
+  String get communityNoComments => 'No comments yet';
+
+  @override
+  String get communityReport => 'Report';
+
+  @override
+  String communityBlock(String pet) {
+    return 'Block $pet\'s parent';
+  }
+
+  @override
+  String get communityReportTitle => 'Why are you reporting this?';
+
+  @override
+  String get communityReasonSpam => 'Spam or ads';
+
+  @override
+  String get communityReasonAbuse => 'Harassment or hate';
+
+  @override
+  String get communityReasonMisinfo => 'Harmful health misinformation';
+
+  @override
+  String get communityReasonOther => 'Other';
+
+  @override
+  String get communityReported => 'Reported. Our team will review it.';
+
+  @override
+  String get communityAlreadyReported => 'You already reported this.';
+
+  @override
+  String get communityBlocked =>
+      'Blocked. You won\'t see their posts or comments anymore.';
+
+  @override
+  String get communityDeleteConfirm => 'Delete this post?';
+
+  @override
+  String get communityRulesTitle => 'Community rules';
+
+  @override
+  String get communityRulesBody =>
+      '• Be respectful. Harassment, hate, and slurs are removed.\n• No ads or promotions.\n• Health posts are personal experience. For diagnosis and treatment, talk to your vet.\n• Use the ⋯ menu to report a post or block its author. Reported posts are hidden automatically and reviewed by our team.\n• Breaking these rules may limit your access.';
+
+  @override
+  String get communityRulesAgree => 'Agree and continue';
+
+  @override
+  String get communityRulesTerms => 'View terms of service';
+
+  @override
+  String get editorTitleHint => 'Title';
+
+  @override
+  String get editorBodyHint => 'Write something';
+
+  @override
+  String get editorTagsHint => 'Tags (separate with spaces, up to 5)';
+
+  @override
+  String get editorPost => 'Post';
+
+  @override
+  String editorAs(String pet) {
+    return 'Posting as $pet\'s parent';
+  }
+
+  @override
+  String get editorErrEmpty => 'Enter a title and some text';
+
+  @override
+  String get communityPostHidden =>
+      'This post was hidden after reports. Only you can see it.';
 }

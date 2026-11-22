@@ -238,12 +238,6 @@ abstract class AppLocalizations {
   /// **'요약'**
   String get healthSegSummary;
 
-  /// No description provided for @communityComingSoon.
-  ///
-  /// In ko, this message translates to:
-  /// **'이웃 보호자와 이야기 나누는 게시판을 준비하고 있어요.'**
-  String get communityComingSoon;
-
   /// No description provided for @navAddRecord.
   ///
   /// In ko, this message translates to:
@@ -2583,6 +2577,228 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'다음 접종이랑 구충은 언제야?'**
   String get coachSuggestCare;
+
+  /// No description provided for @communityCatAll.
+  ///
+  /// In ko, this message translates to:
+  /// **'전체'**
+  String get communityCatAll;
+
+  /// No description provided for @communityCatQuestion.
+  ///
+  /// In ko, this message translates to:
+  /// **'질문'**
+  String get communityCatQuestion;
+
+  /// No description provided for @communityCatHealth.
+  ///
+  /// In ko, this message translates to:
+  /// **'건강·질병'**
+  String get communityCatHealth;
+
+  /// No description provided for @communityCatDaily.
+  ///
+  /// In ko, this message translates to:
+  /// **'일상'**
+  String get communityCatDaily;
+
+  /// No description provided for @communityCatInfo.
+  ///
+  /// In ko, this message translates to:
+  /// **'정보'**
+  String get communityCatInfo;
+
+  /// No description provided for @communityEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'아직 글이 없어요. 첫 글을 남겨 보세요.'**
+  String get communityEmpty;
+
+  /// No description provided for @communityWrite.
+  ///
+  /// In ko, this message translates to:
+  /// **'글쓰기'**
+  String get communityWrite;
+
+  /// No description provided for @communityAuthor.
+  ///
+  /// In ko, this message translates to:
+  /// **'{pet} 보호자'**
+  String communityAuthor(String pet);
+
+  /// No description provided for @timeJustNow.
+  ///
+  /// In ko, this message translates to:
+  /// **'방금'**
+  String get timeJustNow;
+
+  /// No description provided for @timeMinutesAgo.
+  ///
+  /// In ko, this message translates to:
+  /// **'{n}분 전'**
+  String timeMinutesAgo(int n);
+
+  /// No description provided for @timeHoursAgo.
+  ///
+  /// In ko, this message translates to:
+  /// **'{n}시간 전'**
+  String timeHoursAgo(int n);
+
+  /// No description provided for @communityHealthNotice.
+  ///
+  /// In ko, this message translates to:
+  /// **'경험을 나누는 글이에요. 정확한 진단과 처방은 담당 수의사와 상의하세요.'**
+  String get communityHealthNotice;
+
+  /// No description provided for @communityComments.
+  ///
+  /// In ko, this message translates to:
+  /// **'댓글 {n}'**
+  String communityComments(int n);
+
+  /// No description provided for @communityCommentHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'댓글을 남겨 보세요'**
+  String get communityCommentHint;
+
+  /// No description provided for @communityNoComments.
+  ///
+  /// In ko, this message translates to:
+  /// **'아직 댓글이 없어요'**
+  String get communityNoComments;
+
+  /// No description provided for @communityReport.
+  ///
+  /// In ko, this message translates to:
+  /// **'신고'**
+  String get communityReport;
+
+  /// No description provided for @communityBlock.
+  ///
+  /// In ko, this message translates to:
+  /// **'{pet} 보호자 차단'**
+  String communityBlock(String pet);
+
+  /// No description provided for @communityReportTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'신고 사유를 골라 주세요'**
+  String get communityReportTitle;
+
+  /// No description provided for @communityReasonSpam.
+  ///
+  /// In ko, this message translates to:
+  /// **'광고·도배'**
+  String get communityReasonSpam;
+
+  /// No description provided for @communityReasonAbuse.
+  ///
+  /// In ko, this message translates to:
+  /// **'욕설·비방'**
+  String get communityReasonAbuse;
+
+  /// No description provided for @communityReasonMisinfo.
+  ///
+  /// In ko, this message translates to:
+  /// **'잘못된 의료 정보'**
+  String get communityReasonMisinfo;
+
+  /// No description provided for @communityReasonOther.
+  ///
+  /// In ko, this message translates to:
+  /// **'기타'**
+  String get communityReasonOther;
+
+  /// No description provided for @communityReported.
+  ///
+  /// In ko, this message translates to:
+  /// **'신고했어요. 운영팀이 확인할게요.'**
+  String get communityReported;
+
+  /// No description provided for @communityAlreadyReported.
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 신고한 글이에요.'**
+  String get communityAlreadyReported;
+
+  /// No description provided for @communityBlocked.
+  ///
+  /// In ko, this message translates to:
+  /// **'차단했어요. 이 보호자의 글과 댓글이 더 이상 보이지 않아요.'**
+  String get communityBlocked;
+
+  /// No description provided for @communityDeleteConfirm.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 글을 삭제할까요?'**
+  String get communityDeleteConfirm;
+
+  /// No description provided for @communityRulesTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'커뮤니티 이용 규칙'**
+  String get communityRulesTitle;
+
+  /// No description provided for @communityRulesBody.
+  ///
+  /// In ko, this message translates to:
+  /// **'• 서로 존중해 주세요. 욕설·비방·차별 표현은 숨김 처리돼요.\n• 광고·홍보 글은 올릴 수 없어요.\n• 건강 글은 경험 공유예요. 진단과 처방은 담당 수의사와 상의하세요.\n• 불쾌한 글은 ⋯ 메뉴에서 신고하거나 작성자를 차단할 수 있어요. 신고가 쌓이면 자동으로 숨겨지고 운영팀이 확인해요.\n• 규칙을 어기면 이용이 제한될 수 있어요.'**
+  String get communityRulesBody;
+
+  /// No description provided for @communityRulesAgree.
+  ///
+  /// In ko, this message translates to:
+  /// **'동의하고 시작하기'**
+  String get communityRulesAgree;
+
+  /// No description provided for @communityRulesTerms.
+  ///
+  /// In ko, this message translates to:
+  /// **'이용약관 보기'**
+  String get communityRulesTerms;
+
+  /// No description provided for @editorTitleHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'제목'**
+  String get editorTitleHint;
+
+  /// No description provided for @editorBodyHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'내용을 입력하세요'**
+  String get editorBodyHint;
+
+  /// No description provided for @editorTagsHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'태그 (띄어쓰기로 구분, 최대 5개)'**
+  String get editorTagsHint;
+
+  /// No description provided for @editorPost.
+  ///
+  /// In ko, this message translates to:
+  /// **'올리기'**
+  String get editorPost;
+
+  /// No description provided for @editorAs.
+  ///
+  /// In ko, this message translates to:
+  /// **'{pet} 보호자로 올려요'**
+  String editorAs(String pet);
+
+  /// No description provided for @editorErrEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'제목과 내용을 입력해 주세요'**
+  String get editorErrEmpty;
+
+  /// No description provided for @communityPostHidden.
+  ///
+  /// In ko, this message translates to:
+  /// **'신고가 쌓여 숨겨진 글이에요. 나만 볼 수 있어요.'**
+  String get communityPostHidden;
 }
 
 class _AppLocalizationsDelegate

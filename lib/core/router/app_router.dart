@@ -11,6 +11,8 @@ import '../../ui/views/today/today_view.dart';
 import '../../ui/views/health/health_view.dart';
 import '../../ui/views/ai_coach/ai_coach_view.dart';
 import '../../ui/views/community/community_view.dart';
+import '../../ui/views/community/post_detail_view.dart';
+import '../../ui/views/community/post_editor_view.dart';
 import '../../ui/views/pet_management/pet_management_view.dart';
 import '../../ui/views/profile/profile_view.dart';
 
@@ -94,6 +96,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/settings',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const ProfileView(),
+      ),
+      // 글 상세·글쓰기는 하단 탭을 덮도록 최상위 내비게이터에서 연다
+      GoRoute(
+        path: '/community/write',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const PostEditorView(),
+      ),
+      GoRoute(
+        path: '/community/post/:id',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) =>
+            PostDetailView(postId: state.pathParameters['id']!),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
