@@ -2301,6 +2301,186 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'철회하면 AI 코치를 쓸 수 없어요. 다시 쓰려면 AI 코치 화면에서 동의하면 돼요.'**
   String get settingsAiConsentWithdrawBody;
+
+  /// No description provided for @careTodayTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘 챙길 것'**
+  String get careTodayTitle;
+
+  /// No description provided for @careKindVaccine.
+  ///
+  /// In ko, this message translates to:
+  /// **'예방접종'**
+  String get careKindVaccine;
+
+  /// No description provided for @careKindDeworm.
+  ///
+  /// In ko, this message translates to:
+  /// **'구충'**
+  String get careKindDeworm;
+
+  /// No description provided for @careKindMedication.
+  ///
+  /// In ko, this message translates to:
+  /// **'투약'**
+  String get careKindMedication;
+
+  /// No description provided for @careKindCheckup.
+  ///
+  /// In ko, this message translates to:
+  /// **'진료'**
+  String get careKindCheckup;
+
+  /// No description provided for @careKindCustom.
+  ///
+  /// In ko, this message translates to:
+  /// **'기타'**
+  String get careKindCustom;
+
+  /// No description provided for @careDueOverdue.
+  ///
+  /// In ko, this message translates to:
+  /// **'{days}일 지남'**
+  String careDueOverdue(int days);
+
+  /// No description provided for @careDueToday.
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘'**
+  String get careDueToday;
+
+  /// No description provided for @careDueInDays.
+  ///
+  /// In ko, this message translates to:
+  /// **'D-{days}'**
+  String careDueInDays(int days);
+
+  /// No description provided for @careDone.
+  ///
+  /// In ko, this message translates to:
+  /// **'완료'**
+  String get careDone;
+
+  /// No description provided for @careDoneSnack.
+  ///
+  /// In ko, this message translates to:
+  /// **'{title} 완료했어요'**
+  String careDoneSnack(String title);
+
+  /// No description provided for @careEmptyTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'접종·구충 일정을 등록해 보세요'**
+  String get careEmptyTitle;
+
+  /// No description provided for @careEmptyBody.
+  ///
+  /// In ko, this message translates to:
+  /// **'예정일이 다가오면 홈에서 먼저 보여 드려요.'**
+  String get careEmptyBody;
+
+  /// No description provided for @careAdd.
+  ///
+  /// In ko, this message translates to:
+  /// **'일정 추가'**
+  String get careAdd;
+
+  /// No description provided for @careEdit.
+  ///
+  /// In ko, this message translates to:
+  /// **'일정 수정'**
+  String get careEdit;
+
+  /// No description provided for @careScheduleTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'건강 일정'**
+  String get careScheduleTitle;
+
+  /// No description provided for @careNoSchedules.
+  ///
+  /// In ko, this message translates to:
+  /// **'등록된 일정이 없어요'**
+  String get careNoSchedules;
+
+  /// No description provided for @careFieldTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'이름'**
+  String get careFieldTitle;
+
+  /// No description provided for @careFieldTitleHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'예: 종합백신, 심장사상충 약'**
+  String get careFieldTitleHint;
+
+  /// No description provided for @careFieldNextDue.
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 예정일'**
+  String get careFieldNextDue;
+
+  /// No description provided for @careFieldRepeat.
+  ///
+  /// In ko, this message translates to:
+  /// **'반복'**
+  String get careFieldRepeat;
+
+  /// No description provided for @careFieldNotes.
+  ///
+  /// In ko, this message translates to:
+  /// **'메모'**
+  String get careFieldNotes;
+
+  /// No description provided for @careRepeatOnce.
+  ///
+  /// In ko, this message translates to:
+  /// **'한 번'**
+  String get careRepeatOnce;
+
+  /// No description provided for @careRepeatDaily.
+  ///
+  /// In ko, this message translates to:
+  /// **'매일'**
+  String get careRepeatDaily;
+
+  /// No description provided for @careRepeatWeekly.
+  ///
+  /// In ko, this message translates to:
+  /// **'매주'**
+  String get careRepeatWeekly;
+
+  /// No description provided for @careRepeatMonthly.
+  ///
+  /// In ko, this message translates to:
+  /// **'매달'**
+  String get careRepeatMonthly;
+
+  /// No description provided for @careRepeatQuarterly.
+  ///
+  /// In ko, this message translates to:
+  /// **'3개월마다'**
+  String get careRepeatQuarterly;
+
+  /// No description provided for @careRepeatYearly.
+  ///
+  /// In ko, this message translates to:
+  /// **'매년'**
+  String get careRepeatYearly;
+
+  /// No description provided for @careRepeatDays.
+  ///
+  /// In ko, this message translates to:
+  /// **'{days}일마다'**
+  String careRepeatDays(int days);
+
+  /// No description provided for @careErrTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'이름을 입력해 주세요'**
+  String get careErrTitle;
 }
 
 class _AppLocalizationsDelegate

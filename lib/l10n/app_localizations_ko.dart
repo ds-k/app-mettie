@@ -1233,4 +1233,102 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settingsAiConsentWithdrawBody =>
       '철회하면 AI 코치를 쓸 수 없어요. 다시 쓰려면 AI 코치 화면에서 동의하면 돼요.';
+
+  @override
+  String get careTodayTitle => '오늘 챙길 것';
+
+  @override
+  String get careKindVaccine => '예방접종';
+
+  @override
+  String get careKindDeworm => '구충';
+
+  @override
+  String get careKindMedication => '투약';
+
+  @override
+  String get careKindCheckup => '진료';
+
+  @override
+  String get careKindCustom => '기타';
+
+  @override
+  String careDueOverdue(int days) {
+    return '$days일 지남';
+  }
+
+  @override
+  String get careDueToday => '오늘';
+
+  @override
+  String careDueInDays(int days) {
+    return 'D-$days';
+  }
+
+  @override
+  String get careDone => '완료';
+
+  @override
+  String careDoneSnack(String title) {
+    return '$title 완료했어요';
+  }
+
+  @override
+  String get careEmptyTitle => '접종·구충 일정을 등록해 보세요';
+
+  @override
+  String get careEmptyBody => '예정일이 다가오면 홈에서 먼저 보여 드려요.';
+
+  @override
+  String get careAdd => '일정 추가';
+
+  @override
+  String get careEdit => '일정 수정';
+
+  @override
+  String get careScheduleTitle => '건강 일정';
+
+  @override
+  String get careNoSchedules => '등록된 일정이 없어요';
+
+  @override
+  String get careFieldTitle => '이름';
+
+  @override
+  String get careFieldTitleHint => '예: 종합백신, 심장사상충 약';
+
+  @override
+  String get careFieldNextDue => '다음 예정일';
+
+  @override
+  String get careFieldRepeat => '반복';
+
+  @override
+  String get careFieldNotes => '메모';
+
+  @override
+  String get careRepeatOnce => '한 번';
+
+  @override
+  String get careRepeatDaily => '매일';
+
+  @override
+  String get careRepeatWeekly => '매주';
+
+  @override
+  String get careRepeatMonthly => '매달';
+
+  @override
+  String get careRepeatQuarterly => '3개월마다';
+
+  @override
+  String get careRepeatYearly => '매년';
+
+  @override
+  String careRepeatDays(int days) {
+    return '$days일마다';
+  }
+
+  @override
+  String get careErrTitle => '이름을 입력해 주세요';
 }

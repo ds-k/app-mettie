@@ -1267,4 +1267,103 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsAiConsentWithdrawBody =>
       'AI Coach will stop working. To use it again, agree from the AI Coach screen.';
+
+  @override
+  String get careTodayTitle => 'Today\'s care';
+
+  @override
+  String get careKindVaccine => 'Vaccination';
+
+  @override
+  String get careKindDeworm => 'Parasite prevention';
+
+  @override
+  String get careKindMedication => 'Medication';
+
+  @override
+  String get careKindCheckup => 'Vet visit';
+
+  @override
+  String get careKindCustom => 'Other';
+
+  @override
+  String careDueOverdue(int days) {
+    return '${days}d overdue';
+  }
+
+  @override
+  String get careDueToday => 'Today';
+
+  @override
+  String careDueInDays(int days) {
+    return 'In ${days}d';
+  }
+
+  @override
+  String get careDone => 'Done';
+
+  @override
+  String careDoneSnack(String title) {
+    return 'Marked $title as done';
+  }
+
+  @override
+  String get careEmptyTitle => 'Add vaccination and parasite prevention dates';
+
+  @override
+  String get careEmptyBody =>
+      'They\'ll show up here as the due date gets close.';
+
+  @override
+  String get careAdd => 'Add schedule';
+
+  @override
+  String get careEdit => 'Edit schedule';
+
+  @override
+  String get careScheduleTitle => 'Health schedule';
+
+  @override
+  String get careNoSchedules => 'No schedules yet';
+
+  @override
+  String get careFieldTitle => 'Name';
+
+  @override
+  String get careFieldTitleHint => 'e.g. DHPP, heartworm pill';
+
+  @override
+  String get careFieldNextDue => 'Next due';
+
+  @override
+  String get careFieldRepeat => 'Repeat';
+
+  @override
+  String get careFieldNotes => 'Notes';
+
+  @override
+  String get careRepeatOnce => 'Once';
+
+  @override
+  String get careRepeatDaily => 'Daily';
+
+  @override
+  String get careRepeatWeekly => 'Weekly';
+
+  @override
+  String get careRepeatMonthly => 'Monthly';
+
+  @override
+  String get careRepeatQuarterly => 'Every 3 months';
+
+  @override
+  String get careRepeatYearly => 'Yearly';
+
+  @override
+  String careRepeatDays(int days) {
+    return 'Every $days days';
+  }
+
+  @override
+  String get careErrTitle => 'Enter a name';
 }

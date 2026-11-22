@@ -7,19 +7,23 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../data/models/pet.dart';
 import '../../../data/models/record.dart';
+import '../../../domain/care.dart';
 import '../../../domain/dosing.dart';
 import '../../../domain/glucose.dart';
 import '../../../domain/timeline.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../view_models/care_view_model.dart';
 import '../../view_models/dashboard_view_model.dart';
 import '../../view_models/pet_management_view_model.dart';
+import '../../widgets/care_tile.dart';
 import '../../widgets/glucose_chart.dart';
 import '../../widgets/pet_app_bar.dart';
 import '../../widgets/section_card.dart';
 import '../../widgets/record_timeline.dart';
 import '../../widgets/status_pill.dart';
 import '../book/care_plan_sheet.dart';
+import '../health/care_schedule_sheet.dart';
 import '../home/widgets/record_entry_bottom_sheet.dart';
 
 /// 홈 · 오늘: 열자마자 다음 행동이 보이는 화면.
@@ -42,6 +46,7 @@ class TodayView extends ConsumerWidget {
     }
 
     final records = ref.watch(recordsStreamProvider).value ?? const <Record>[];
+    final schedules = ref.watch(careSchedulesProvider).value;
     final l = context.l10n;
     final subtitle = [
       DateFormat.MMMMEEEEd(l.localeName).format(now),
@@ -55,6 +60,18 @@ class TodayView extends ConsumerWidget {
         (p) => p.id != pet.id && p.hasDiabetes && p.dosingTimes.isNotEmpty,
       ))
         _OtherPetDose(pet: other, now: now),
+      if (schedules != null) ...[
+        if (schedules.isEmpty)
+          _CareEmptyCard(petId: pet.id)
+        else if (upcomingCare(schedules, now) case final due
+            when due.isNotEmpty)
+          SectionCard(
+            title: l.careTodayTitle,
+            child: Column(
+              children: [for (final s in due) CareTile(schedule: s, now: now)],
+            ),
+          ),
+      ],
       _TodayRecordsCard(pet: pet, records: records, now: now),
       if (records.any((r) => r.weightKg != null)) _WeightCard(records: records),
     ];
@@ -722,6 +739,53 @@ class _WeightCard extends StatelessWidget {
               fontWeight: FontWeight.w600,
               fontFeatures: kTabularFigures,
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 일정이 하나도 없을 때: 건강한 아이도 홈에서 챙길 것이 생기도록 첫 일정을 권한다.
+class _CareEmptyCard extends StatelessWidget {
+  final String petId;
+  const _CareEmptyCard({required this.petId});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return SectionCard(
+      color: kBrandBlueSoft,
+      child: Row(
+        children: [
+          const Icon(
+            LucideIcons.calendarCheck,
+            color: kBrandBlueDeep,
+            size: 22,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.careEmptyTitle,
+                  style: const TextStyle(
+                    color: kInk,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  l.careEmptyBody,
+                  style: const TextStyle(color: kCharcoal, fontSize: 13),
+                ),
+              ],
+            ),
+          ),
+          TextButton(
+            onPressed: () => showCareScheduleSheet(context, petId: petId),
+            child: Text(l.careAdd),
           ),
         ],
       ),

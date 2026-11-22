@@ -1,4 +1,5 @@
 import '../data/app_error.dart';
+import '../data/models/care_schedule.dart';
 import '../domain/glucose.dart';
 import '../utils/korean.dart';
 import 'app_localizations.dart';
@@ -124,3 +125,24 @@ String errorMessage(AppLocalizations l, Object? error) {
     AppErrorCode.saveFailed => l.errSaveFailed,
   };
 }
+
+String careKindLabel(AppLocalizations l, CareKind k) => switch (k) {
+  CareKind.vaccine => l.careKindVaccine,
+  CareKind.deworm => l.careKindDeworm,
+  CareKind.medication => l.careKindMedication,
+  CareKind.checkup => l.careKindCheckup,
+  CareKind.custom => l.careKindCustom,
+};
+
+/// 일정 반복 선택지 (일 단위). null은 한 번만.
+const kCareIntervals = <int?>[null, 1, 7, 30, 90, 365];
+
+String careIntervalLabel(AppLocalizations l, int? days) => switch (days) {
+  null => l.careRepeatOnce,
+  1 => l.careRepeatDaily,
+  7 => l.careRepeatWeekly,
+  30 => l.careRepeatMonthly,
+  90 => l.careRepeatQuarterly,
+  365 => l.careRepeatYearly,
+  _ => l.careRepeatDays(days),
+};

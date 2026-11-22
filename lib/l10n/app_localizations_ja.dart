@@ -1228,4 +1228,102 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsAiConsentWithdrawBody =>
       '撤回するとAIコーチは使えなくなります。再度使うには、AIコーチの画面から同意してください。';
+
+  @override
+  String get careTodayTitle => '今日のケア';
+
+  @override
+  String get careKindVaccine => '予防接種';
+
+  @override
+  String get careKindDeworm => '駆虫';
+
+  @override
+  String get careKindMedication => '投薬';
+
+  @override
+  String get careKindCheckup => '診察';
+
+  @override
+  String get careKindCustom => 'その他';
+
+  @override
+  String careDueOverdue(int days) {
+    return '$days日超過';
+  }
+
+  @override
+  String get careDueToday => '今日';
+
+  @override
+  String careDueInDays(int days) {
+    return 'あと$days日';
+  }
+
+  @override
+  String get careDone => '完了';
+
+  @override
+  String careDoneSnack(String title) {
+    return '$titleを完了しました';
+  }
+
+  @override
+  String get careEmptyTitle => '予防接種・駆虫の予定を登録しましょう';
+
+  @override
+  String get careEmptyBody => '予定日が近づくとホームに表示します。';
+
+  @override
+  String get careAdd => '予定を追加';
+
+  @override
+  String get careEdit => '予定を編集';
+
+  @override
+  String get careScheduleTitle => '健康の予定';
+
+  @override
+  String get careNoSchedules => '登録された予定はありません';
+
+  @override
+  String get careFieldTitle => '名前';
+
+  @override
+  String get careFieldTitleHint => '例: 混合ワクチン、フィラリア薬';
+
+  @override
+  String get careFieldNextDue => '次の予定日';
+
+  @override
+  String get careFieldRepeat => '繰り返し';
+
+  @override
+  String get careFieldNotes => 'メモ';
+
+  @override
+  String get careRepeatOnce => '1回のみ';
+
+  @override
+  String get careRepeatDaily => '毎日';
+
+  @override
+  String get careRepeatWeekly => '毎週';
+
+  @override
+  String get careRepeatMonthly => '毎月';
+
+  @override
+  String get careRepeatQuarterly => '3か月ごと';
+
+  @override
+  String get careRepeatYearly => '毎年';
+
+  @override
+  String careRepeatDays(int days) {
+    return '$days日ごと';
+  }
+
+  @override
+  String get careErrTitle => '名前を入力してください';
 }
