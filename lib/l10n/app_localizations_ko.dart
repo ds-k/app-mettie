@@ -1384,4 +1384,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String careNotifyBody(String kind) {
     return '오늘은 $kind 예정일이에요';
   }
+
+  @override
+  String get coachSuggestWeight => '요즘 체중 변화 괜찮은 거야?';
+
+  @override
+  String get coachSuggestCare => '다음 접종이랑 구충은 언제야?';
 }

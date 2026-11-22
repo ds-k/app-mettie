@@ -411,5 +411,7 @@
   "careRecentLogs": "Recent",
   "careNotifyChannel": "Health schedule",
   "careNotifyTitle": "{pet} · {title}",
-  "careNotifyBody": "{kind} is due today"
+  "careNotifyBody": "{kind} is due today",
+  "coachSuggestWeight": "Is the recent weight change okay?",
+  "coachSuggestCare": "When are the next vaccination and parasite prevention due?"
 }

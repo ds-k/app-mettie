@@ -87,7 +87,7 @@ class _AiCoachViewState extends ConsumerState<AiCoachView> {
                       if (state.bannerError != null) _Banner(code: state.bannerError!, quota: quota),
                       Expanded(
                         child: state.messages.isEmpty
-                            ? _Suggestions(onTap: _send)
+                            ? _Suggestions(diabetic: pet.hasDiabetes, onTap: _send)
                             : ListView.builder(
                                 controller: _scroll,
                                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
@@ -281,8 +281,9 @@ class _Banner extends StatelessWidget {
 }
 
 class _Suggestions extends StatelessWidget {
+  final bool diabetic;
   final ValueChanged<String> onTap;
-  const _Suggestions({required this.onTap});
+  const _Suggestions({required this.diabetic, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -295,7 +296,9 @@ class _Suggestions extends StatelessWidget {
         Text(l.coachEmptyTitle,
             textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: kInk)),
         const SizedBox(height: 20),
-        for (final q in [l.coachSuggestTrend, l.coachSuggestNadir, l.coachSuggestVet])
+        for (final q in diabetic
+            ? [l.coachSuggestTrend, l.coachSuggestNadir, l.coachSuggestVet]
+            : [l.coachSuggestWeight, l.coachSuggestCare, l.coachSuggestVet])
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Material(

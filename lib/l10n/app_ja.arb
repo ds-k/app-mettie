@@ -411,5 +411,7 @@
   "careRecentLogs": "最近の記録",
   "careNotifyChannel": "健康の予定",
   "careNotifyTitle": "{pet} · {title}",
-  "careNotifyBody": "今日は{kind}の予定日です"
+  "careNotifyBody": "今日は{kind}の予定日です",
+  "coachSuggestWeight": "最近の体重の変化は大丈夫？",
+  "coachSuggestCare": "次のワクチンと駆虫はいつ？"
 }

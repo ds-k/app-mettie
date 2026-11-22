@@ -9,7 +9,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 
 import { type Deps, handleRequest } from "./handler.ts";
 import { anthropicModel, fakeModel, type ModelClient } from "./model.ts";
-import type { PetRow, RecordRow } from "./prompt.ts";
+import type { CareLogRow, CareScheduleRow, PetRow, RecordRow } from "./prompt.ts";
 
 const url = Deno.env.get("SUPABASE_URL")!;
 const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -26,7 +26,7 @@ function selectModel(): ModelClient | null {
 const PET_COLUMNS =
   "id,name,species,breed,sex,is_neutered,date_of_birth,diagnosis,diagnosed_at,insulin_type,insulin_unit_iu," +
   "insulin_concentration,syringe_type,dosing_times,target_glucose_min,target_glucose_max,hypo_threshold," +
-  "glucose_meter,weight_kg";
+  "glucose_meter,weight_kg,conditions";
 const RECORD_COLUMNS =
   "id,recorded_at,glucose_value,glucose_type,insulin_dose,insulin_type,injection_status,food_type,food_brand," +
   "food_amount_g,appetite,weight_kg,water_intake,urination,vomit_count,stool_status,symptom_tags,notes";
@@ -43,18 +43,26 @@ const deps: Deps = {
       global: { headers: { Authorization: authHeader } },
       auth: { persistSession: false },
     });
-    const [status, pet, records] = await Promise.all([
+    const [status, pet, records, schedules, logs] = await Promise.all([
       asUser.rpc("ai_quota_status", { p_offset_minutes: 0 }).single(),
       asUser.from("pets").select(PET_COLUMNS).eq("id", petId).maybeSingle(),
       asUser.from("records").select(RECORD_COLUMNS).eq("pet_id", petId)
         .gte("recorded_at", since.toISOString())
         .order("recorded_at", { ascending: false })
         .limit(150),
+      asUser.from("care_schedules").select("kind,title,interval_days,next_due_on").eq("pet_id", petId)
+        .eq("active", true).order("next_due_on").limit(20),
+      asUser.from("care_logs").select("kind,title,done_on").eq("pet_id", petId)
+        .order("done_on", { ascending: false }).limit(10),
     ]);
     return {
       consented: (status.data as { consented?: boolean } | null)?.consented === true,
       pet: (pet.data as PetRow | null) ?? null,
       records: (records.data as RecordRow[] | null) ?? [],
+      care: {
+        schedules: (schedules.data as CareScheduleRow[] | null) ?? [],
+        logs: (logs.data as CareLogRow[] | null) ?? [],
+      },
     };
   },
 

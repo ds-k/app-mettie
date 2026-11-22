@@ -1419,4 +1419,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String careNotifyBody(String kind) {
     return '$kind is due today';
   }
+
+  @override
+  String get coachSuggestWeight => 'Is the recent weight change okay?';
+
+  @override
+  String get coachSuggestCare =>
+      'When are the next vaccination and parasite prevention due?';
 }

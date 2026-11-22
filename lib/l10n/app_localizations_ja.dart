@@ -1379,4 +1379,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String careNotifyBody(String kind) {
     return '今日は$kindの予定日です';
   }
+
+  @override
+  String get coachSuggestWeight => '最近の体重の変化は大丈夫？';
+
+  @override
+  String get coachSuggestCare => '次のワクチンと駆虫はいつ？';
 }

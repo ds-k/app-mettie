@@ -893,5 +893,7 @@
   "careNotifyTitle": "{pet} · {title}",
   "@careNotifyTitle": {"placeholders": {"pet": {"type": "String"}, "title": {"type": "String"}}},
   "careNotifyBody": "오늘은 {kind} 예정일이에요",
-  "@careNotifyBody": {"placeholders": {"kind": {"type": "String"}}}
+  "@careNotifyBody": {"placeholders": {"kind": {"type": "String"}}},
+  "coachSuggestWeight": "요즘 체중 변화 괜찮은 거야?",
+  "coachSuggestCare": "다음 접종이랑 구충은 언제야?"
 }

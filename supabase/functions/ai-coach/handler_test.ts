@@ -25,6 +25,7 @@ const PET: PetRow = {
   hypo_threshold: 80,
   glucose_meter: null,
   weight_kg: 4.8,
+  conditions: ["diabetes"],
 };
 
 function record(id: string, iso: string, extra: Partial<RecordRow>): RecordRow {
@@ -192,4 +193,24 @@ Deno.test("근거 표시를 떼어 내고 없는 ID는 무시한다", () => {
   assertEquals(text, "내려가는 추세예요.");
   assertEquals(refs.map((r) => r.id), ["rec-old"]);
   assertEquals(extractRefs("근거 없음", ctx.refIndex).refs, []);
+});
+
+Deno.test("컨텍스트: 질환이 없는 펫은 인슐린·목표 혈당을 넣지 않고 건강 일정을 넣는다", () => {
+  const healthy: PetRow = { ...PET, name: "Bori", species: "dog", conditions: [] };
+  const ctx = buildContext(healthy, [], "ko", 540, new Date("2026-11-23T00:00:00Z"), {
+    schedules: [{ kind: "vaccine", title: "광견병", interval_days: 365, next_due_on: "2026-12-01" }],
+    logs: [{ kind: "deworm", title: "외부 구충", done_on: "2026-11-20" }],
+  });
+  assertStringIncludes(ctx.text, "Conditions: none recorded");
+  assert(!ctx.text.includes("Insulin:"));
+  assert(!ctx.text.includes("Target glucose"));
+  assertStringIncludes(ctx.text, 'due 2026-12-01: vaccine "광견병" (every 365 days)');
+  assertStringIncludes(ctx.text, 'done 2026-11-20: deworm "외부 구충"');
+});
+
+Deno.test("컨텍스트: 당뇨 펫은 관리 계획을 넣는다", () => {
+  const ctx = buildContext(PET, RECORDS, "ko", 540, new Date());
+  assertStringIncludes(ctx.text, "Conditions: diabetes");
+  assertStringIncludes(ctx.text, "Insulin: 란투스(Lantus), 2 IU per dose, U-100");
+  assertStringIncludes(ctx.text, "Care schedule (vaccinations, parasite prevention, medication, vet visits):\n(none set)");
 });

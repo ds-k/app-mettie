@@ -2571,6 +2571,18 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'오늘은 {kind} 예정일이에요'**
   String careNotifyBody(String kind);
+
+  /// No description provided for @coachSuggestWeight.
+  ///
+  /// In ko, this message translates to:
+  /// **'요즘 체중 변화 괜찮은 거야?'**
+  String get coachSuggestWeight;
+
+  /// No description provided for @coachSuggestCare.
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 접종이랑 구충은 언제야?'**
+  String get coachSuggestCare;
 }
 
 class _AppLocalizationsDelegate
