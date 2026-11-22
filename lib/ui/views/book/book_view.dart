@@ -10,9 +10,12 @@ import '../../../data/models/pet.dart';
 import '../../../data/models/record.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../view_models/care_view_model.dart';
 import '../../view_models/dashboard_view_model.dart';
+import '../../widgets/care_tile.dart';
 import '../../widgets/section_card.dart';
 import '../profile/widgets/profile_family_management.dart';
+import '../health/care_schedule_sheet.dart';
 import 'care_plan_sheet.dart';
 
 /// 건강수첩: 펫 프로필, 질환 모듈별 관리 계획, 가족, 반려동물 관리.
@@ -37,6 +40,8 @@ class HealthSummaryPane extends ConsumerWidget {
           else
             _StartConditionCard(pet: pet),
           const SizedBox(height: 12),
+          _CareScheduleCard(petId: pet.id),
+          const SizedBox(height: 12),
         ],
         _LinkCard(
           icon: LucideIcons.pawPrint,
@@ -47,6 +52,46 @@ class HealthSummaryPane extends ConsumerWidget {
         const SizedBox(height: 24),
         const ProfileFamilyManagement(),
       ],
+    );
+  }
+}
+
+/// 진행 중인 건강 일정 전체. 홈에는 7일 안의 것만 올라간다.
+class _CareScheduleCard extends ConsumerWidget {
+  final String petId;
+  const _CareScheduleCard({required this.petId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final schedules = ref.watch(careSchedulesProvider).value ?? const [];
+    final now = ref.watch(clockProvider).value ?? DateTime.now();
+    final l = context.l10n;
+
+    return SectionCard(
+      title: l.careScheduleTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (schedules.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                l.careNoSchedules,
+                style: const TextStyle(color: kSlate),
+              ),
+            ),
+          for (final s in schedules) CareTile(schedule: s, now: now),
+          TextButton.icon(
+            onPressed: () => showCareScheduleSheet(context, petId: petId),
+            icon: const Icon(LucideIcons.plus, size: 16),
+            label: Text(l.careAdd),
+            style: TextButton.styleFrom(
+              foregroundColor: kBrandBlueDeep,
+              padding: EdgeInsets.zero,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
