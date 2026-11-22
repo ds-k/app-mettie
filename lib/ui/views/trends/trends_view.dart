@@ -13,6 +13,7 @@ import '../../../l10n/labels.dart';
 import '../../view_models/dashboard_view_model.dart';
 import '../../widgets/glucose_chart.dart';
 import '../../widgets/pet_app_bar.dart';
+import '../../widgets/section_card.dart';
 import '../../widgets/record_timeline.dart';
 import '../../widgets/status_pill.dart';
 
@@ -83,7 +84,7 @@ class _TrendsViewState extends ConsumerState<TrendsView> {
                 ),
                 const SizedBox(height: 12),
                 if (hasGlucose) ...[
-                  _Card(
+                  SectionCard(
                     title: l.kindGlucose,
                     trailing: l.trendsTarget(range.min, range.max),
                     child: Column(
@@ -115,7 +116,7 @@ class _TrendsViewState extends ConsumerState<TrendsView> {
                   ),
                   const SizedBox(height: 12),
                 ] else if (pet.hasDiabetes) ...[
-                  _Card(
+                  SectionCard(
                     title: l.kindGlucose,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 24),
@@ -170,48 +171,6 @@ class _TrendsViewState extends ConsumerState<TrendsView> {
       ),
     );
   }
-}
-
-class _Card extends StatelessWidget {
-  final String title;
-  final String? trailing;
-  final Widget child;
-  const _Card({required this.title, required this.child, this.trailing});
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
-    decoration: BoxDecoration(
-      color: kCanvas,
-      borderRadius: BorderRadius.circular(kRadiusXl),
-      border: Border.all(color: kHairline),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                color: kInk,
-              ),
-            ),
-            const Spacer(),
-            if (trailing != null)
-              Text(
-                trailing!,
-                style: const TextStyle(color: kSlate, fontSize: 12),
-              ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        child,
-      ],
-    ),
-  );
 }
 
 class _PeriodSelector extends StatelessWidget {
@@ -296,7 +255,7 @@ class _TimeInRangeCard extends StatelessWidget {
         if (d.counts[s]! > 0) (s, d.counts[s]!),
     ];
     final l = context.l10n;
-    return _Card(
+    return SectionCard(
       title: l.tirTitle,
       trailing: l.tirReadings(d.total),
       child: Column(
@@ -409,7 +368,7 @@ class _StatsCard extends StatelessWidget {
     String when(Record r) =>
         DateFormat.Md(l.localeName).add_Hm().format(r.recordedAt);
 
-    return _Card(
+    return SectionCard(
       title: l.summaryTitle,
       trailing: l.summaryComparedTo(days),
       child: Row(
@@ -469,7 +428,7 @@ class _WeightTrendCard extends StatelessWidget {
     final t0 = first.recordedAt;
     final l = context.l10n;
 
-    return _Card(
+    return SectionCard(
       title: l.weightLabel,
       trailing: pct == null
           ? '${last.weightKg!.toStringAsFixed(2)} kg'

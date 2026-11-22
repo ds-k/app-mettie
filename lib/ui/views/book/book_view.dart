@@ -12,6 +12,7 @@ import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../view_models/dashboard_view_model.dart';
 import '../../widgets/pet_app_bar.dart';
+import '../../widgets/section_card.dart';
 import '../profile/widgets/profile_family_management.dart';
 import 'care_plan_sheet.dart';
 
@@ -58,22 +59,6 @@ class BookView extends ConsumerWidget {
   }
 }
 
-class _Card extends StatelessWidget {
-  final Widget child;
-  const _Card({required this.child});
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
-      color: kCanvas,
-      borderRadius: BorderRadius.circular(kRadiusXl),
-      border: Border.all(color: kHairline),
-    ),
-    child: child,
-  );
-}
-
 class _ProfileCard extends StatelessWidget {
   final Pet pet;
   final List<Record> records;
@@ -100,7 +85,7 @@ class _ProfileCard extends StatelessWidget {
       if (latestWeight != null) '${latestWeight.toStringAsFixed(2)} kg',
     ];
 
-    return _Card(
+    return SectionCard(
       child: Row(
         children: [
           CircleAvatar(
@@ -204,7 +189,7 @@ class _DiabetesPlanCard extends StatelessWidget {
         (l.planVet, pet.vetClinic!, false),
     ];
 
-    return _Card(
+    return SectionCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -270,7 +255,7 @@ class _StartConditionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _Card(
+    return SectionCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

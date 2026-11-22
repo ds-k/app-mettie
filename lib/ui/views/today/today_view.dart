@@ -16,6 +16,7 @@ import '../../view_models/dashboard_view_model.dart';
 import '../../view_models/pet_management_view_model.dart';
 import '../../widgets/glucose_chart.dart';
 import '../../widgets/pet_app_bar.dart';
+import '../../widgets/section_card.dart';
 import '../../widgets/record_timeline.dart';
 import '../../widgets/status_pill.dart';
 import '../book/care_plan_sheet.dart';
@@ -104,31 +105,6 @@ class TodayView extends ConsumerWidget {
 
 // ─── 카드 공통 ─────────────────────────────────────────────────────────────────
 
-class _Card extends StatelessWidget {
-  final Widget child;
-  final EdgeInsetsGeometry padding;
-  final Color color;
-
-  const _Card({
-    required this.child,
-    this.padding = const EdgeInsets.all(16),
-    this.color = kCanvas,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(kRadiusXl),
-        border: Border.all(color: kHairline),
-      ),
-      child: child,
-    );
-  }
-}
-
 class _Label extends StatelessWidget {
   final String text;
   const _Label(this.text);
@@ -166,7 +142,7 @@ class _HypoEmergencyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _Card(
+    return SectionCard(
       color: kStatusError,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -217,7 +193,7 @@ class _SetupPlanCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _Card(
+    return SectionCard(
       color: kBrandBlueSoft,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -480,7 +456,7 @@ class _LatestGlucoseCard extends StatelessWidget {
         ? null
         : latest.glucoseValue! - compare.glucoseValue!;
 
-    return _Card(
+    return SectionCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -566,7 +542,7 @@ class _OtherPetDose extends ConsumerWidget {
     if (next == null) return const SizedBox.shrink();
     final isDue = next.state == DoseSlotState.due;
     final l = context.l10n;
-    return _Card(
+    return SectionCard(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: InkWell(
         onTap: () => ref.read(selectedPetIdProvider.notifier).selectPet(pet.id),
@@ -624,7 +600,7 @@ class _TodayRecordsCard extends StatelessWidget {
     final range = GlucoseRange.forPet(pet);
     final l = context.l10n;
 
-    return _Card(
+    return SectionCard(
       padding: const EdgeInsets.only(top: 14, bottom: 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -709,7 +685,7 @@ class _WeightCard extends StatelessWidget {
     final l = context.l10n;
     final md = DateFormat.Md(l.localeName);
 
-    return _Card(
+    return SectionCard(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Row(
         children: [
