@@ -26,6 +26,21 @@ class CareRepository {
         );
   }
 
+  /// 내가 볼 수 있는 모든 펫(RLS)의 진행 중 일정과 펫 이름. 기기 알림 예약에 쓴다.
+  Future<List<(CareSchedule, String)>> fetchActiveWithPetNames() async {
+    final rows = await _client
+        .from('care_schedules')
+        .select('*, pets(name)')
+        .eq('active', true);
+    return [
+      for (final r in rows)
+        (
+          CareSchedule.fromJson(r),
+          (r['pets'] as Map?)?['name'] as String? ?? '',
+        ),
+    ];
+  }
+
   /// 완료 이력 최근 100건 (최신순).
   Stream<List<CareLog>> watchLogs(String petId) {
     return _client

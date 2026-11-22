@@ -1366,4 +1366,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get careRecentLogs => '最近の記録';
+
+  @override
+  String get careNotifyChannel => '健康の予定';
+
+  @override
+  String careNotifyTitle(String pet, String title) {
+    return '$pet · $title';
+  }
+
+  @override
+  String careNotifyBody(String kind) {
+    return '今日は$kindの予定日です';
+  }
 }

@@ -1371,4 +1371,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get careRecentLogs => '최근 기록';
+
+  @override
+  String get careNotifyChannel => '건강 일정';
+
+  @override
+  String careNotifyTitle(String pet, String title) {
+    return '$pet · $title';
+  }
+
+  @override
+  String careNotifyBody(String kind) {
+    return '오늘은 $kind 예정일이에요';
+  }
 }

@@ -8,6 +8,9 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'widgets/add_entry_sheet.dart';
+import '../../../data/care_reminders.dart';
+import '../../../data/repositories/care_repository.dart';
+import '../../view_models/care_view_model.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../view_models/dashboard_view_model.dart';
 import '../../view_models/pet_management_view_model.dart';
@@ -43,8 +46,24 @@ class _HomeViewState extends ConsumerState<HomeView> {
     if (pet != null) showAddEntrySheet(context, pet);
   }
 
+  /// 건강 일정이 바뀌면 모든 펫의 예정일 알림을 다시 예약한다.
+  Future<void> _syncReminders() async {
+    final l = context.l10n;
+    try {
+      final items = await ref
+          .read(careRepositoryProvider)
+          .fetchActiveWithPetNames();
+      await ref.read(careRemindersProvider).sync(items, l);
+    } catch (e) {
+      debugPrint('건강 일정 알림 예약 실패: $e');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.listen(careSchedulesProvider, (_, next) {
+      if (next.hasValue) _syncReminders();
+    });
     final petsAsync = ref.watch(petsProvider);
 
     // 에러 발생 시 (기존 데이터가 있으면 그대로 보여준다)

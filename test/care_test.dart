@@ -72,4 +72,27 @@ void main() {
     expect(s.nextDueOn, DateTime(2026, 12, 14));
     expect(s.toJson()['next_due_on'], '2026-12-14');
   });
+
+  test('알림은 지나지 않은 예정일 오전 9시만, 이른 순으로 개수 제한', () {
+    final morning = DateTime(2026, 11, 23, 8);
+    final r = careRemindersToSchedule(
+      [
+        (_s(DateTime(2026, 11, 30), id: 'b'), 'b'),
+        (_s(DateTime(2026, 11, 23), id: 'today'), 'today'),
+        (_s(DateTime(2026, 11, 20), id: 'past'), 'past'),
+        (_s(DateTime(2026, 11, 25), id: 'off', active: false), 'off'),
+        (_s(DateTime(2026, 11, 24), id: 'a'), 'a'),
+      ],
+      morning,
+      max: 2,
+    );
+    expect(r.map((e) => e.$2), ['today', 'a']);
+    expect(r.first.$1, DateTime(2026, 11, 23, 9));
+    expect(
+      careRemindersToSchedule([
+        (_s(DateTime(2026, 11, 23)), 'x'),
+      ], DateTime(2026, 11, 23, 10)),
+      isEmpty,
+    );
+  });
 }

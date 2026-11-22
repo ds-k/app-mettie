@@ -1406,4 +1406,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get careRecentLogs => 'Recent';
+
+  @override
+  String get careNotifyChannel => 'Health schedule';
+
+  @override
+  String careNotifyTitle(String pet, String title) {
+    return '$pet · $title';
+  }
+
+  @override
+  String careNotifyBody(String kind) {
+    return '$kind is due today';
+  }
 }

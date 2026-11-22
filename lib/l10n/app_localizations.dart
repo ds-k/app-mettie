@@ -2553,6 +2553,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'최근 기록'**
   String get careRecentLogs;
+
+  /// No description provided for @careNotifyChannel.
+  ///
+  /// In ko, this message translates to:
+  /// **'건강 일정'**
+  String get careNotifyChannel;
+
+  /// No description provided for @careNotifyTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'{pet} · {title}'**
+  String careNotifyTitle(String pet, String title);
+
+  /// No description provided for @careNotifyBody.
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘은 {kind} 예정일이에요'**
+  String careNotifyBody(String kind);
 }
 
 class _AppLocalizationsDelegate

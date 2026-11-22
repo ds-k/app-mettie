@@ -408,5 +408,8 @@
   "careFieldDoneOn": "Date done",
   "careLogNextDue": "Next due date moves to {date}",
   "careLogSaved": "Saved",
-  "careRecentLogs": "Recent"
+  "careRecentLogs": "Recent",
+  "careNotifyChannel": "Health schedule",
+  "careNotifyTitle": "{pet} · {title}",
+  "careNotifyBody": "{kind} is due today"
 }

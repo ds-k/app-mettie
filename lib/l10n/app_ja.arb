@@ -408,5 +408,8 @@
   "careFieldDoneOn": "実施日",
   "careLogNextDue": "次の予定日は{date}になります",
   "careLogSaved": "記録しました",
-  "careRecentLogs": "最近の記録"
+  "careRecentLogs": "最近の記録",
+  "careNotifyChannel": "健康の予定",
+  "careNotifyTitle": "{pet} · {title}",
+  "careNotifyBody": "今日は{kind}の予定日です"
 }

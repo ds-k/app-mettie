@@ -888,5 +888,10 @@
   "careLogNextDue": "다음 예정일은 {date}로 바뀌어요",
   "@careLogNextDue": {"placeholders": {"date": {"type": "String"}}},
   "careLogSaved": "기록했어요",
-  "careRecentLogs": "최근 기록"
+  "careRecentLogs": "최근 기록",
+  "careNotifyChannel": "건강 일정",
+  "careNotifyTitle": "{pet} · {title}",
+  "@careNotifyTitle": {"placeholders": {"pet": {"type": "String"}, "title": {"type": "String"}}},
+  "careNotifyBody": "오늘은 {kind} 예정일이에요",
+  "@careNotifyBody": {"placeholders": {"kind": {"type": "String"}}}
 }

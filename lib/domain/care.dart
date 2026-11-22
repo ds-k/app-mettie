@@ -38,3 +38,23 @@ DateTime? nextDueAfter(CareSchedule s, DateTime doneOn) {
   if (days == null) return null;
   return DateTime(doneOn.year, doneOn.month, doneOn.day + days);
 }
+
+/// 예정일 알림 시각 (그날 오전 9시, 기기 시간대).
+const int kCareReminderHour = 9;
+
+/// 기기에 예약할 알림: 아직 오지 않은 예정일 알림만, 이른 순으로 [max]개.
+/// iOS는 앱당 예약 알림을 64개까지만 보관하므로 그보다 적게 잡는다.
+List<(DateTime, T)> careRemindersToSchedule<T>(
+  Iterable<(CareSchedule, T)> items,
+  DateTime now, {
+  int max = 50,
+}) {
+  final out = <(DateTime, T)>[];
+  for (final (s, extra) in items) {
+    final d = s.nextDueOn;
+    final at = DateTime(d.year, d.month, d.day, kCareReminderHour);
+    if (s.active && at.isAfter(now)) out.add((at, extra));
+  }
+  out.sort((a, b) => a.$1.compareTo(b.$1));
+  return out.take(max).toList();
+}
