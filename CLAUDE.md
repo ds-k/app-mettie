@@ -45,7 +45,7 @@ supabase test db           # supabase/tests/*.sql (pgTAP) 실행
 
 - 스키마 변경은 `supabase/migrations/`에 파일로 추가하고 **로컬에서 `supabase test db` 통과 후** 운영에 반영한다.
 - 이 개발 환경에서는 원격 DB 직접 연결(`db push`, `migration list --linked`, 링크된 상태의 `supabase start`)이 멈춘다. 운영 반영은 Management API를 쓰는 `supabase db query --linked -f <file>`로 하고, `supabase_migrations.schema_migrations`에 버전을 같이 기록한다. 로컬 기동이 멈추면 `supabase/.temp`(링크 정보)를 잠시 치우고 띄운다.
-- **v1.2 운영 반영**: `20261123000100`(건강 일정), `000200`(커뮤니티)은 v1.2 배포 직전에 반영한다. 둘 다 새 테이블만 추가하므로 v1.1 앱에는 영향이 없다.
+- **v1.2 운영 반영**: `20261123000100`(건강 일정), `000200`(커뮤니티), `20261213000100`(신고 알림)은 v1.2 배포 직전에 반영한다. 둘 다 새 테이블만 추가하므로 v1.1 앱에는 영향이 없다.
 - **v1.1.0 운영 반영 순서**: 배포 직전에 `20261001000200`(관리 계획), `000300`(가족 이름), `000400`(AI 코치)을 반영하고 함수를 배포한다. `000500`(중복 투여 트리거)은 v1.0 앱이 중복 투여 거부를 처리하지 못하므로 v1.1 보급 후(필요하면 `min_supported_version`을 올린 뒤) 반영한다.
 - 가족 참여는 `join_family_with_code` RPC로만 한다. `user_families` 직접 INSERT는 자기가 만든 가족에 owner로 연결할 때만 허용된다 (`supabase/tests/family_rls.test.sql`).
 
@@ -68,6 +68,9 @@ MVVM + Riverpod 3. 레이어 방향은 `ui/views → ui/view_models → data/rep
 - 카테고리(`question`/`health`/`daily`/`info`)·태그가 있는 글 게시판(`posts`, `comments`, `post_likes`). 작성자는 실명 대신 글을 쓸 때 고른 펫 이름("까까 보호자")으로 보인다.
 - 앱스토어 UGC 기준 때문에 이용 규칙 동의(`users.community_agreed_at`, 동의 전에는 RLS가 글·댓글 작성을 막음), 신고(`content_reports`, 서로 다른 3명이 신고하면 트리거가 숨김), 차단(`user_blocks`, RLS가 차단한 사람의 글·댓글을 거름)을 같이 유지한다. 숨김·집계 칼럼은 칼럼 권한으로 막고 트리거만 바꾼다.
 - 신고된 글 검토와 숨김 해제는 아직 앱에 없다. 운영자가 Supabase에서 `hidden`을 되돌린다.
+- 신고 알림: `content_reports` INSERT 트리거 `notify_content_report`가 pg_net으로 Edge Function `notify-report`를 부르고, 함수가 Resend로 운영자에게 메일(사유, 누적 신고 수, 숨김 여부, 본문, 처리 SQL)을 보낸다. 함수 주소·공유 비밀은 Vault(`report_notify_url`, `report_notify_secret`)에 두고, 없으면 트리거는 아무것도 하지 않는다. 알림이 실패해도 신고 저장은 막지 않는다.
+  - 함수 시크릿: `REPORT_WEBHOOK_SECRET`(Vault `report_notify_secret`과 같은 값), `RESEND_API_KEY`, `REPORT_NOTIFY_TO`(쉼표로 여러 주소), `REPORT_NOTIFY_FROM`(Resend에서 인증한 도메인 주소). 메일 설정이 없으면 함수는 로그만 남긴다. 사용자 JWT 없이 불리므로 `config.toml`에서 `verify_jwt = false`이고, 배포할 때도 `supabase functions deploy notify-report --no-verify-jwt`로 올린다.
+  - 테스트: `deno test supabase/functions/notify-report`, `supabase/tests/report_notify.test.sql`.
 
 ### 멀티 테넌트 데이터 모델
 
