@@ -24,6 +24,10 @@ const Color kTypeInsulin = Color(0xFF139CE1);
 const Color kTypeFood = Color(0xFFF97316);
 const Color kTypeWeight = Color(0xFF8B5CF6);
 const Color kTypeObservation = Color(0xFF94A3B8);
+const Color kTypeVaccine = Color(0xFF0D9488);
+const Color kTypeDeworm = Color(0xFF65A30D);
+const Color kTypeMedication = Color(0xFFDB2777);
+const Color kTypeVisit = Color(0xFF4F46E5);
 
 // ─── Surface ──────────────────────────────────────────────────────────────────
 const Color kCanvas = Color(0xFFFFFFFF);

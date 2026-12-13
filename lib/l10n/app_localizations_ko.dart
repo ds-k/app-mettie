@@ -71,6 +71,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get navBook => '건강수첩';
 
   @override
+  String get navHealth => '건강';
+
+  @override
+  String get navCommunity => '커뮤니티';
+
+  @override
+  String get healthSegSummary => '요약';
+
+  @override
   String get navAddRecord => '기록 추가';
 
   @override
@@ -434,11 +443,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get trendsAddPetFirst => '반려동물을 먼저 등록해 주세요.';
-
-  @override
-  String trendsSubtitle(String from, String to) {
-    return '추이 · $from – $to';
-  }
 
   @override
   String trendsTarget(int min, int max) {
@@ -1226,4 +1230,286 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settingsAiConsentWithdrawBody =>
       '철회하면 AI 코치를 쓸 수 없어요. 다시 쓰려면 AI 코치 화면에서 동의하면 돼요.';
+
+  @override
+  String get careTodayTitle => '오늘 챙길 것';
+
+  @override
+  String get careKindVaccine => '예방접종';
+
+  @override
+  String get careKindDeworm => '구충';
+
+  @override
+  String get careKindMedication => '투약';
+
+  @override
+  String get careKindCheckup => '진료';
+
+  @override
+  String get careKindCustom => '기타';
+
+  @override
+  String careDueOverdue(int days) {
+    return '$days일 지남';
+  }
+
+  @override
+  String get careDueToday => '오늘';
+
+  @override
+  String careDueInDays(int days) {
+    return 'D-$days';
+  }
+
+  @override
+  String get careDone => '완료';
+
+  @override
+  String careDoneSnack(String title) {
+    return '$title 완료했어요';
+  }
+
+  @override
+  String get careEmptyTitle => '접종·구충 일정을 등록해 보세요';
+
+  @override
+  String get careEmptyBody => '예정일이 다가오면 홈에서 먼저 보여 드려요.';
+
+  @override
+  String get careAdd => '일정 추가';
+
+  @override
+  String get careEdit => '일정 수정';
+
+  @override
+  String get careScheduleTitle => '건강 일정';
+
+  @override
+  String get careNoSchedules => '등록된 일정이 없어요';
+
+  @override
+  String get careFieldTitle => '이름';
+
+  @override
+  String get careFieldTitleHint => '예: 종합백신, 심장사상충 약';
+
+  @override
+  String get careFieldNextDue => '다음 예정일';
+
+  @override
+  String get careFieldRepeat => '반복';
+
+  @override
+  String get careFieldNotes => '메모';
+
+  @override
+  String get careRepeatOnce => '한 번';
+
+  @override
+  String get careRepeatDaily => '매일';
+
+  @override
+  String get careRepeatWeekly => '매주';
+
+  @override
+  String get careRepeatMonthly => '매달';
+
+  @override
+  String get careRepeatQuarterly => '3개월마다';
+
+  @override
+  String get careRepeatYearly => '매년';
+
+  @override
+  String careRepeatDays(int days) {
+    return '$days일마다';
+  }
+
+  @override
+  String get careErrTitle => '이름을 입력해 주세요';
+
+  @override
+  String get addSheetTitle => '무엇을 기록할까요?';
+
+  @override
+  String get addGroupDiabetes => '당뇨';
+
+  @override
+  String get addGroupDaily => '일상 기록';
+
+  @override
+  String get addGroupCare => '건강 관리';
+
+  @override
+  String get kindGlucoseInsulin => '혈당+인슐린';
+
+  @override
+  String careLogSheetTitle(String kind) {
+    return '$kind 기록';
+  }
+
+  @override
+  String get careLogPickSchedule => '어떤 일정을 했나요?';
+
+  @override
+  String get careLogOther => '직접 입력';
+
+  @override
+  String get careFieldDoneOn => '한 날짜';
+
+  @override
+  String careLogNextDue(String date) {
+    return '다음 예정일은 $date로 바뀌어요';
+  }
+
+  @override
+  String get careLogSaved => '기록했어요';
+
+  @override
+  String get careRecentLogs => '최근 기록';
+
+  @override
+  String get careNotifyChannel => '건강 일정';
+
+  @override
+  String careNotifyTitle(String pet, String title) {
+    return '$pet · $title';
+  }
+
+  @override
+  String careNotifyBody(String kind) {
+    return '오늘은 $kind 예정일이에요';
+  }
+
+  @override
+  String get coachSuggestWeight => '요즘 체중 변화 괜찮은 거야?';
+
+  @override
+  String get coachSuggestCare => '다음 접종이랑 구충은 언제야?';
+
+  @override
+  String get communityCatAll => '전체';
+
+  @override
+  String get communityCatQuestion => '질문';
+
+  @override
+  String get communityCatHealth => '건강·질병';
+
+  @override
+  String get communityCatDaily => '일상';
+
+  @override
+  String get communityCatInfo => '정보';
+
+  @override
+  String get communityEmpty => '아직 글이 없어요. 첫 글을 남겨 보세요.';
+
+  @override
+  String get communityWrite => '글쓰기';
+
+  @override
+  String communityAuthor(String pet) {
+    return '$pet 보호자';
+  }
+
+  @override
+  String get timeJustNow => '방금';
+
+  @override
+  String timeMinutesAgo(int n) {
+    return '$n분 전';
+  }
+
+  @override
+  String timeHoursAgo(int n) {
+    return '$n시간 전';
+  }
+
+  @override
+  String get communityHealthNotice =>
+      '경험을 나누는 글이에요. 정확한 진단과 처방은 담당 수의사와 상의하세요.';
+
+  @override
+  String communityComments(int n) {
+    return '댓글 $n';
+  }
+
+  @override
+  String get communityCommentHint => '댓글을 남겨 보세요';
+
+  @override
+  String get communityNoComments => '아직 댓글이 없어요';
+
+  @override
+  String get communityReport => '신고';
+
+  @override
+  String communityBlock(String pet) {
+    return '$pet 보호자 차단';
+  }
+
+  @override
+  String get communityReportTitle => '신고 사유를 골라 주세요';
+
+  @override
+  String get communityReasonSpam => '광고·도배';
+
+  @override
+  String get communityReasonAbuse => '욕설·비방';
+
+  @override
+  String get communityReasonMisinfo => '잘못된 의료 정보';
+
+  @override
+  String get communityReasonOther => '기타';
+
+  @override
+  String get communityReported => '신고했어요. 운영팀이 확인할게요.';
+
+  @override
+  String get communityAlreadyReported => '이미 신고한 글이에요.';
+
+  @override
+  String get communityBlocked => '차단했어요. 이 보호자의 글과 댓글이 더 이상 보이지 않아요.';
+
+  @override
+  String get communityDeleteConfirm => '이 글을 삭제할까요?';
+
+  @override
+  String get communityRulesTitle => '커뮤니티 이용 규칙';
+
+  @override
+  String get communityRulesBody =>
+      '• 서로 존중해 주세요. 욕설·비방·차별 표현은 숨김 처리돼요.\n• 광고·홍보 글은 올릴 수 없어요.\n• 건강 글은 경험 공유예요. 진단과 처방은 담당 수의사와 상의하세요.\n• 불쾌한 글은 ⋯ 메뉴에서 신고하거나 작성자를 차단할 수 있어요. 신고가 쌓이면 자동으로 숨겨지고 운영팀이 확인해요.\n• 규칙을 어기면 이용이 제한될 수 있어요.';
+
+  @override
+  String get communityRulesAgree => '동의하고 시작하기';
+
+  @override
+  String get communityRulesTerms => '이용약관 보기';
+
+  @override
+  String get editorTitleHint => '제목';
+
+  @override
+  String get editorBodyHint => '내용을 입력하세요';
+
+  @override
+  String get editorTagsHint => '태그 (띄어쓰기로 구분, 최대 5개)';
+
+  @override
+  String get editorPost => '올리기';
+
+  @override
+  String editorAs(String pet) {
+    return '$pet 보호자로 올려요';
+  }
+
+  @override
+  String get editorErrEmpty => '제목과 내용을 입력해 주세요';
+
+  @override
+  String get communityPostHidden => '신고가 쌓여 숨겨진 글이에요. 나만 볼 수 있어요.';
 }

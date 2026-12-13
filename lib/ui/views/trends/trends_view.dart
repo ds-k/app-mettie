@@ -12,19 +12,19 @@ import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../view_models/dashboard_view_model.dart';
 import '../../widgets/glucose_chart.dart';
-import '../../widgets/pet_app_bar.dart';
+import '../../widgets/section_card.dart';
 import '../../widgets/record_timeline.dart';
 import '../../widgets/status_pill.dart';
 
 /// 추이: "좋아지고 있나"에 답하는 화면. 아래로 내리면 같은 기간의 기록 타임라인이 이어진다.
-class TrendsView extends ConsumerStatefulWidget {
-  const TrendsView({super.key});
+class TrendsPane extends ConsumerStatefulWidget {
+  const TrendsPane({super.key});
 
   @override
-  ConsumerState<TrendsView> createState() => _TrendsViewState();
+  ConsumerState<TrendsPane> createState() => _TrendsPaneState();
 }
 
-class _TrendsViewState extends ConsumerState<TrendsView> {
+class _TrendsPaneState extends ConsumerState<TrendsPane> {
   int _days = 14;
   final Set<EntryKind> _filter = {};
 
@@ -36,15 +36,8 @@ class _TrendsViewState extends ConsumerState<TrendsView> {
 
     final l = context.l10n;
     if (pet == null) {
-      return Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: PetAppBar(title: l.navTrends),
-        body: Center(
-          child: Text(
-            l.trendsAddPetFirst,
-            style: const TextStyle(color: kSlate),
-          ),
-        ),
+      return Center(
+        child: Text(l.trendsAddPetFirst, style: const TextStyle(color: kSlate)),
       );
     }
 
@@ -63,155 +56,104 @@ class _TrendsViewState extends ConsumerState<TrendsView> {
     final hasWeight = records.any((r) => r.weightKg != null);
     final range = GlucoseRange.forPet(pet);
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: PetAppBar(
-        subtitle: l.trendsSubtitle(
-          DateFormat.Md(l.localeName).format(from),
-          DateFormat.Md(l.localeName).format(to),
-        ),
-      ),
-      body: CustomScrollView(
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-            sliver: SliverList.list(
-              children: [
-                _PeriodSelector(
-                  value: _days,
-                  onChanged: (d) => setState(() => _days = d),
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+          sliver: SliverList.list(
+            children: [
+              _PeriodSelector(
+                value: _days,
+                onChanged: (d) => setState(() => _days = d),
+              ),
+              const SizedBox(height: 12),
+              if (hasGlucose) ...[
+                SectionCard(
+                  title: l.kindGlucose,
+                  trailing: l.trendsTarget(range.min, range.max),
+                  child: Column(
+                    children: [
+                      GlucoseChart(
+                        records: inPeriod,
+                        range: range,
+                        from: from,
+                        to: to,
+                        height: 210,
+                      ),
+                      const SizedBox(height: 8),
+                      const _ChartLegend(),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 12),
-                if (hasGlucose) ...[
-                  _Card(
-                    title: l.kindGlucose,
-                    trailing: l.trendsTarget(range.min, range.max),
-                    child: Column(
-                      children: [
-                        GlucoseChart(
-                          records: inPeriod,
-                          range: range,
-                          from: from,
-                          to: to,
-                          height: 210,
-                        ),
-                        const SizedBox(height: 8),
-                        const _ChartLegend(),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  _TimeInRangeCard(
-                    values: inPeriod
-                        .where((r) => r.glucoseValue != null)
-                        .map((r) => r.glucoseValue!),
-                    range: range,
-                  ),
-                  const SizedBox(height: 12),
-                  _StatsCard(
-                    summary: GlucosePeriodSummary.of(records, from, to),
-                    range: range,
-                    days: _days,
-                  ),
-                  const SizedBox(height: 12),
-                ] else if (pet.hasDiabetes) ...[
-                  _Card(
-                    title: l.kindGlucose,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 24),
-                      child: Center(
-                        child: Text(
-                          l.trendsNoGlucose,
-                          style: const TextStyle(color: kSlate),
-                        ),
+                _TimeInRangeCard(
+                  values: inPeriod
+                      .where((r) => r.glucoseValue != null)
+                      .map((r) => r.glucoseValue!),
+                  range: range,
+                ),
+                const SizedBox(height: 12),
+                _StatsCard(
+                  summary: GlucosePeriodSummary.of(records, from, to),
+                  range: range,
+                  days: _days,
+                ),
+                const SizedBox(height: 12),
+              ] else if (pet.hasDiabetes) ...[
+                SectionCard(
+                  title: l.kindGlucose,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 24),
+                    child: Center(
+                      child: Text(
+                        l.trendsNoGlucose,
+                        style: const TextStyle(color: kSlate),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 12),
-                ],
-                if (hasWeight) ...[
-                  _WeightTrendCard(records: records, pet: pet),
-                  const SizedBox(height: 12),
-                ],
-                const SizedBox(height: 8),
-                Text(
-                  l.trendsRecords,
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: kInk,
-                  ),
                 ),
-                const SizedBox(height: 8),
-                _FilterChips(
-                  selected: _filter,
-                  showInsulin: pet.hasDiabetes,
-                  onChanged: (k) => setState(() {
-                    if (k == null) {
-                      _filter.clear();
-                    } else if (!_filter.remove(k)) {
-                      _filter.add(k);
-                    }
-                  }),
-                ),
+                const SizedBox(height: 12),
               ],
-            ),
+              if (hasWeight) ...[
+                _WeightTrendCard(records: records, pet: pet),
+                const SizedBox(height: 12),
+              ],
+              const SizedBox(height: 8),
+              Text(
+                l.trendsRecords,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: kInk,
+                ),
+              ),
+              const SizedBox(height: 8),
+              _FilterChips(
+                selected: _filter,
+                showInsulin: pet.hasDiabetes,
+                onChanged: (k) => setState(() {
+                  if (k == null) {
+                    _filter.clear();
+                  } else if (!_filter.remove(k)) {
+                    _filter.add(k);
+                  }
+                }),
+              ),
+            ],
           ),
-          SliverPadding(
-            padding: const EdgeInsets.only(top: 4),
-            sliver: RecordTimelineSliver(
-              records: inPeriod,
-              pet: pet,
-              filter: _filter,
-            ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.only(top: 4),
+          sliver: RecordTimelineSliver(
+            records: inPeriod,
+            pet: pet,
+            filter: _filter,
           ),
-          const SliverToBoxAdapter(child: SizedBox(height: 120)),
-        ],
-      ),
+        ),
+        const SliverToBoxAdapter(child: SizedBox(height: 120)),
+      ],
     );
   }
-}
-
-class _Card extends StatelessWidget {
-  final String title;
-  final String? trailing;
-  final Widget child;
-  const _Card({required this.title, required this.child, this.trailing});
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
-    decoration: BoxDecoration(
-      color: kCanvas,
-      borderRadius: BorderRadius.circular(kRadiusXl),
-      border: Border.all(color: kHairline),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                color: kInk,
-              ),
-            ),
-            const Spacer(),
-            if (trailing != null)
-              Text(
-                trailing!,
-                style: const TextStyle(color: kSlate, fontSize: 12),
-              ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        child,
-      ],
-    ),
-  );
 }
 
 class _PeriodSelector extends StatelessWidget {
@@ -296,7 +238,7 @@ class _TimeInRangeCard extends StatelessWidget {
         if (d.counts[s]! > 0) (s, d.counts[s]!),
     ];
     final l = context.l10n;
-    return _Card(
+    return SectionCard(
       title: l.tirTitle,
       trailing: l.tirReadings(d.total),
       child: Column(
@@ -409,7 +351,7 @@ class _StatsCard extends StatelessWidget {
     String when(Record r) =>
         DateFormat.Md(l.localeName).add_Hm().format(r.recordedAt);
 
-    return _Card(
+    return SectionCard(
       title: l.summaryTitle,
       trailing: l.summaryComparedTo(days),
       child: Row(
@@ -469,7 +411,7 @@ class _WeightTrendCard extends StatelessWidget {
     final t0 = first.recordedAt;
     final l = context.l10n;
 
-    return _Card(
+    return SectionCard(
       title: l.weightLabel,
       trailing: pct == null
           ? '${last.weightKg!.toStringAsFixed(2)} kg'

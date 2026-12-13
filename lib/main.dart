@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -22,6 +23,17 @@ Future<void> main() async {
     url: dotenv.env['SUPABASE_URL'] ?? '',
     anonKey: dotenv.env['SUPABASE_PUBLISHABLE_KEY'] ?? '',
   );
+
+  // 개발용: --dart-define=DEV_LOGIN=이메일:비밀번호 로 실행하면 로그인 화면을 건너뛴다 (디버그 빌드만)
+  const devLogin = String.fromEnvironment('DEV_LOGIN');
+  final auth = Supabase.instance.client.auth;
+  if (kDebugMode && devLogin.contains(':') && auth.currentSession == null) {
+    final i = devLogin.indexOf(':');
+    await auth.signInWithPassword(
+      email: devLogin.substring(0, i),
+      password: devLogin.substring(i + 1),
+    );
+  }
 
   runApp(const ProviderScope(child: MettieApp()));
 }

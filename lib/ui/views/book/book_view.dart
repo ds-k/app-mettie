@@ -10,15 +10,18 @@ import '../../../data/models/pet.dart';
 import '../../../data/models/record.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../view_models/care_view_model.dart';
 import '../../view_models/dashboard_view_model.dart';
-import '../../widgets/pet_app_bar.dart';
+import '../../widgets/care_tile.dart';
+import '../../widgets/section_card.dart';
 import '../profile/widgets/profile_family_management.dart';
+import '../health/care_schedule_sheet.dart';
 import 'care_plan_sheet.dart';
 
 /// 건강수첩: 펫 프로필, 질환 모듈별 관리 계획, 가족, 반려동물 관리.
 /// 건강 기능을 넓힐 때는 새 탭 대신 이 화면에 카드를 추가한다.
-class BookView extends ConsumerWidget {
-  const BookView({super.key});
+class HealthSummaryPane extends ConsumerWidget {
+  const HealthSummaryPane({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,52 +29,114 @@ class BookView extends ConsumerWidget {
     final records = ref.watch(recordsStreamProvider).value ?? const <Record>[];
     final l = context.l10n;
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: PetAppBar(
-        subtitle: pet == null ? null : l.navBook,
-        title: pet == null ? l.navBook : null,
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 120),
-        children: [
-          if (pet != null) ...[
-            _ProfileCard(pet: pet, records: records),
-            const SizedBox(height: 12),
-            if (pet.hasDiabetes)
-              _DiabetesPlanCard(pet: pet)
-            else
-              _StartConditionCard(pet: pet),
-            const SizedBox(height: 12),
-          ],
-          _LinkCard(
-            icon: LucideIcons.pawPrint,
-            title: pet == null ? l.bookAddPet : l.bookManagePets,
-            subtitle: pet == null ? l.bookAddPetHint : l.bookManagePetsHint,
-            onTap: () => context.push('/home/book/pets'),
-          ),
-          const SizedBox(height: 24),
-          const ProfileFamilyManagement(),
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 120),
+      children: [
+        if (pet != null) ...[
+          _ProfileCard(pet: pet, records: records),
+          const SizedBox(height: 12),
+          if (pet.hasDiabetes)
+            _DiabetesPlanCard(pet: pet)
+          else
+            _StartConditionCard(pet: pet),
+          const SizedBox(height: 12),
+          _CareScheduleCard(petId: pet.id),
+          const SizedBox(height: 12),
         ],
-      ),
+        _LinkCard(
+          icon: LucideIcons.pawPrint,
+          title: pet == null ? l.bookAddPet : l.bookManagePets,
+          subtitle: pet == null ? l.bookAddPetHint : l.bookManagePetsHint,
+          onTap: () => context.push('/home/health/pets'),
+        ),
+        const SizedBox(height: 24),
+        const ProfileFamilyManagement(),
+      ],
     );
   }
 }
 
-class _Card extends StatelessWidget {
-  final Widget child;
-  const _Card({required this.child});
+/// 진행 중인 건강 일정 전체. 홈에는 7일 안의 것만 올라간다.
+class _CareScheduleCard extends ConsumerWidget {
+  final String petId;
+  const _CareScheduleCard({required this.petId});
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
-      color: kCanvas,
-      borderRadius: BorderRadius.circular(kRadiusXl),
-      border: Border.all(color: kHairline),
-    ),
-    child: child,
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final schedules = ref.watch(careSchedulesProvider).value ?? const [];
+    final logs = ref.watch(careLogsProvider).value ?? const [];
+    final now = ref.watch(clockProvider).value ?? DateTime.now();
+    final l = context.l10n;
+
+    return SectionCard(
+      title: l.careScheduleTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (schedules.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                l.careNoSchedules,
+                style: const TextStyle(color: kSlate),
+              ),
+            ),
+          for (final s in schedules) CareTile(schedule: s, now: now),
+          TextButton.icon(
+            onPressed: () => showCareScheduleSheet(context, petId: petId),
+            icon: const Icon(LucideIcons.plus, size: 16),
+            label: Text(l.careAdd),
+            style: TextButton.styleFrom(
+              foregroundColor: kBrandBlueDeep,
+              padding: EdgeInsets.zero,
+            ),
+          ),
+          if (logs.isNotEmpty) ...[
+            const Divider(height: 16, color: kHairlineSoft),
+            Text(
+              l.careRecentLogs,
+              style: const TextStyle(
+                color: kSlate,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 4),
+            for (final log in logs.take(3))
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(
+                  children: [
+                    Icon(
+                      careKindIcon(log.kind),
+                      size: 15,
+                      color: careKindColor(log.kind),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        log.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: kCharcoal, fontSize: 13),
+                      ),
+                    ),
+                    Text(
+                      DateFormat.yMd(l.localeName).format(log.doneOn),
+                      style: const TextStyle(
+                        color: kSlate,
+                        fontSize: 12,
+                        fontFeatures: kTabularFigures,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
 }
 
 class _ProfileCard extends StatelessWidget {
@@ -100,7 +165,7 @@ class _ProfileCard extends StatelessWidget {
       if (latestWeight != null) '${latestWeight.toStringAsFixed(2)} kg',
     ];
 
-    return _Card(
+    return SectionCard(
       child: Row(
         children: [
           CircleAvatar(
@@ -204,7 +269,7 @@ class _DiabetesPlanCard extends StatelessWidget {
         (l.planVet, pet.vetClinic!, false),
     ];
 
-    return _Card(
+    return SectionCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -270,7 +335,7 @@ class _StartConditionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _Card(
+    return SectionCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

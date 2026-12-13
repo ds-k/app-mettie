@@ -71,6 +71,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navBook => '健康手帳';
 
   @override
+  String get navHealth => '健康';
+
+  @override
+  String get navCommunity => 'コミュニティ';
+
+  @override
+  String get healthSegSummary => 'サマリー';
+
+  @override
   String get navAddRecord => '記録を追加';
 
   @override
@@ -434,11 +443,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get trendsAddPetFirst => 'まずペットを登録してください。';
-
-  @override
-  String trendsSubtitle(String from, String to) {
-    return '推移・$from〜$to';
-  }
 
   @override
   String trendsTarget(int min, int max) {
@@ -1221,4 +1225,285 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsAiConsentWithdrawBody =>
       '撤回するとAIコーチは使えなくなります。再度使うには、AIコーチの画面から同意してください。';
+
+  @override
+  String get careTodayTitle => '今日のケア';
+
+  @override
+  String get careKindVaccine => '予防接種';
+
+  @override
+  String get careKindDeworm => '駆虫';
+
+  @override
+  String get careKindMedication => '投薬';
+
+  @override
+  String get careKindCheckup => '診察';
+
+  @override
+  String get careKindCustom => 'その他';
+
+  @override
+  String careDueOverdue(int days) {
+    return '$days日超過';
+  }
+
+  @override
+  String get careDueToday => '今日';
+
+  @override
+  String careDueInDays(int days) {
+    return 'あと$days日';
+  }
+
+  @override
+  String get careDone => '完了';
+
+  @override
+  String careDoneSnack(String title) {
+    return '$titleを完了しました';
+  }
+
+  @override
+  String get careEmptyTitle => '予防接種・駆虫の予定を登録しましょう';
+
+  @override
+  String get careEmptyBody => '予定日が近づくとホームに表示します。';
+
+  @override
+  String get careAdd => '予定を追加';
+
+  @override
+  String get careEdit => '予定を編集';
+
+  @override
+  String get careScheduleTitle => '健康の予定';
+
+  @override
+  String get careNoSchedules => '登録された予定はありません';
+
+  @override
+  String get careFieldTitle => '名前';
+
+  @override
+  String get careFieldTitleHint => '例: 混合ワクチン、フィラリア薬';
+
+  @override
+  String get careFieldNextDue => '次の予定日';
+
+  @override
+  String get careFieldRepeat => '繰り返し';
+
+  @override
+  String get careFieldNotes => 'メモ';
+
+  @override
+  String get careRepeatOnce => '1回のみ';
+
+  @override
+  String get careRepeatDaily => '毎日';
+
+  @override
+  String get careRepeatWeekly => '毎週';
+
+  @override
+  String get careRepeatMonthly => '毎月';
+
+  @override
+  String get careRepeatQuarterly => '3か月ごと';
+
+  @override
+  String get careRepeatYearly => '毎年';
+
+  @override
+  String careRepeatDays(int days) {
+    return '$days日ごと';
+  }
+
+  @override
+  String get careErrTitle => '名前を入力してください';
+
+  @override
+  String get addSheetTitle => '何を記録しますか？';
+
+  @override
+  String get addGroupDiabetes => '糖尿病';
+
+  @override
+  String get addGroupDaily => '日々の記録';
+
+  @override
+  String get addGroupCare => '健康管理';
+
+  @override
+  String get kindGlucoseInsulin => '血糖+インスリン';
+
+  @override
+  String careLogSheetTitle(String kind) {
+    return '$kindを記録';
+  }
+
+  @override
+  String get careLogPickSchedule => 'どの予定を行いましたか？';
+
+  @override
+  String get careLogOther => '直接入力';
+
+  @override
+  String get careFieldDoneOn => '実施日';
+
+  @override
+  String careLogNextDue(String date) {
+    return '次の予定日は$dateになります';
+  }
+
+  @override
+  String get careLogSaved => '記録しました';
+
+  @override
+  String get careRecentLogs => '最近の記録';
+
+  @override
+  String get careNotifyChannel => '健康の予定';
+
+  @override
+  String careNotifyTitle(String pet, String title) {
+    return '$pet · $title';
+  }
+
+  @override
+  String careNotifyBody(String kind) {
+    return '今日は$kindの予定日です';
+  }
+
+  @override
+  String get coachSuggestWeight => '最近の体重の変化は大丈夫？';
+
+  @override
+  String get coachSuggestCare => '次のワクチンと駆虫はいつ？';
+
+  @override
+  String get communityCatAll => 'すべて';
+
+  @override
+  String get communityCatQuestion => '質問';
+
+  @override
+  String get communityCatHealth => '健康・病気';
+
+  @override
+  String get communityCatDaily => '日常';
+
+  @override
+  String get communityCatInfo => '情報';
+
+  @override
+  String get communityEmpty => 'まだ投稿がありません。最初の投稿をしてみましょう。';
+
+  @override
+  String get communityWrite => '投稿する';
+
+  @override
+  String communityAuthor(String pet) {
+    return '$petの飼い主';
+  }
+
+  @override
+  String get timeJustNow => 'たった今';
+
+  @override
+  String timeMinutesAgo(int n) {
+    return '$n分前';
+  }
+
+  @override
+  String timeHoursAgo(int n) {
+    return '$n時間前';
+  }
+
+  @override
+  String get communityHealthNotice => '経験を共有する投稿です。正確な診断と処方はかかりつけの獣医師にご相談ください。';
+
+  @override
+  String communityComments(int n) {
+    return 'コメント $n';
+  }
+
+  @override
+  String get communityCommentHint => 'コメントを入力';
+
+  @override
+  String get communityNoComments => 'まだコメントはありません';
+
+  @override
+  String get communityReport => '通報';
+
+  @override
+  String communityBlock(String pet) {
+    return '$petの飼い主をブロック';
+  }
+
+  @override
+  String get communityReportTitle => '通報の理由を選んでください';
+
+  @override
+  String get communityReasonSpam => '広告・スパム';
+
+  @override
+  String get communityReasonAbuse => '誹謗中傷';
+
+  @override
+  String get communityReasonMisinfo => '誤った医療情報';
+
+  @override
+  String get communityReasonOther => 'その他';
+
+  @override
+  String get communityReported => '通報しました。運営チームが確認します。';
+
+  @override
+  String get communityAlreadyReported => 'すでに通報済みです。';
+
+  @override
+  String get communityBlocked => 'ブロックしました。この飼い主の投稿とコメントは表示されなくなります。';
+
+  @override
+  String get communityDeleteConfirm => 'この投稿を削除しますか？';
+
+  @override
+  String get communityRulesTitle => 'コミュニティ利用ルール';
+
+  @override
+  String get communityRulesBody =>
+      '• お互いを尊重しましょう。誹謗中傷や差別的な表現は非表示になります。\n• 広告・宣伝の投稿はできません。\n• 健康に関する投稿は経験の共有です。診断と処方はかかりつけの獣医師にご相談ください。\n• 不快な投稿は ⋯ メニューから通報したり、投稿者をブロックしたりできます。通報が重なると自動で非表示になり、運営チームが確認します。\n• ルールに違反すると利用が制限される場合があります。';
+
+  @override
+  String get communityRulesAgree => '同意してはじめる';
+
+  @override
+  String get communityRulesTerms => '利用規約を見る';
+
+  @override
+  String get editorTitleHint => 'タイトル';
+
+  @override
+  String get editorBodyHint => '内容を入力してください';
+
+  @override
+  String get editorTagsHint => 'タグ（スペース区切り、最大5個）';
+
+  @override
+  String get editorPost => '投稿';
+
+  @override
+  String editorAs(String pet) {
+    return '$petの飼い主として投稿します';
+  }
+
+  @override
+  String get editorErrEmpty => 'タイトルと内容を入力してください';
+
+  @override
+  String get communityPostHidden => '通報により非表示になった投稿です。自分だけが見られます。';
 }

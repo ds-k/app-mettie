@@ -72,6 +72,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navBook => 'Health Book';
 
   @override
+  String get navHealth => 'Health';
+
+  @override
+  String get navCommunity => 'Community';
+
+  @override
+  String get healthSegSummary => 'Summary';
+
+  @override
   String get navAddRecord => 'Add record';
 
   @override
@@ -442,11 +451,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trendsAddPetFirst => 'Add a pet first.';
-
-  @override
-  String trendsSubtitle(String from, String to) {
-    return 'Trends · $from – $to';
-  }
 
   @override
   String trendsTarget(int min, int max) {
@@ -1259,4 +1263,290 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsAiConsentWithdrawBody =>
       'AI Coach will stop working. To use it again, agree from the AI Coach screen.';
+
+  @override
+  String get careTodayTitle => 'Today\'s care';
+
+  @override
+  String get careKindVaccine => 'Vaccination';
+
+  @override
+  String get careKindDeworm => 'Parasite prevention';
+
+  @override
+  String get careKindMedication => 'Medication';
+
+  @override
+  String get careKindCheckup => 'Vet visit';
+
+  @override
+  String get careKindCustom => 'Other';
+
+  @override
+  String careDueOverdue(int days) {
+    return '${days}d overdue';
+  }
+
+  @override
+  String get careDueToday => 'Today';
+
+  @override
+  String careDueInDays(int days) {
+    return 'In ${days}d';
+  }
+
+  @override
+  String get careDone => 'Done';
+
+  @override
+  String careDoneSnack(String title) {
+    return 'Marked $title as done';
+  }
+
+  @override
+  String get careEmptyTitle => 'Add vaccination and parasite prevention dates';
+
+  @override
+  String get careEmptyBody =>
+      'They\'ll show up here as the due date gets close.';
+
+  @override
+  String get careAdd => 'Add schedule';
+
+  @override
+  String get careEdit => 'Edit schedule';
+
+  @override
+  String get careScheduleTitle => 'Health schedule';
+
+  @override
+  String get careNoSchedules => 'No schedules yet';
+
+  @override
+  String get careFieldTitle => 'Name';
+
+  @override
+  String get careFieldTitleHint => 'e.g. DHPP, heartworm pill';
+
+  @override
+  String get careFieldNextDue => 'Next due';
+
+  @override
+  String get careFieldRepeat => 'Repeat';
+
+  @override
+  String get careFieldNotes => 'Notes';
+
+  @override
+  String get careRepeatOnce => 'Once';
+
+  @override
+  String get careRepeatDaily => 'Daily';
+
+  @override
+  String get careRepeatWeekly => 'Weekly';
+
+  @override
+  String get careRepeatMonthly => 'Monthly';
+
+  @override
+  String get careRepeatQuarterly => 'Every 3 months';
+
+  @override
+  String get careRepeatYearly => 'Yearly';
+
+  @override
+  String careRepeatDays(int days) {
+    return 'Every $days days';
+  }
+
+  @override
+  String get careErrTitle => 'Enter a name';
+
+  @override
+  String get addSheetTitle => 'What would you like to log?';
+
+  @override
+  String get addGroupDiabetes => 'Diabetes';
+
+  @override
+  String get addGroupDaily => 'Daily log';
+
+  @override
+  String get addGroupCare => 'Health care';
+
+  @override
+  String get kindGlucoseInsulin => 'Glucose + insulin';
+
+  @override
+  String careLogSheetTitle(String kind) {
+    return 'Log $kind';
+  }
+
+  @override
+  String get careLogPickSchedule => 'Which one did you do?';
+
+  @override
+  String get careLogOther => 'Something else';
+
+  @override
+  String get careFieldDoneOn => 'Date done';
+
+  @override
+  String careLogNextDue(String date) {
+    return 'Next due date moves to $date';
+  }
+
+  @override
+  String get careLogSaved => 'Saved';
+
+  @override
+  String get careRecentLogs => 'Recent';
+
+  @override
+  String get careNotifyChannel => 'Health schedule';
+
+  @override
+  String careNotifyTitle(String pet, String title) {
+    return '$pet · $title';
+  }
+
+  @override
+  String careNotifyBody(String kind) {
+    return '$kind is due today';
+  }
+
+  @override
+  String get coachSuggestWeight => 'Is the recent weight change okay?';
+
+  @override
+  String get coachSuggestCare =>
+      'When are the next vaccination and parasite prevention due?';
+
+  @override
+  String get communityCatAll => 'All';
+
+  @override
+  String get communityCatQuestion => 'Questions';
+
+  @override
+  String get communityCatHealth => 'Health';
+
+  @override
+  String get communityCatDaily => 'Daily life';
+
+  @override
+  String get communityCatInfo => 'Tips';
+
+  @override
+  String get communityEmpty => 'No posts yet. Be the first to write one.';
+
+  @override
+  String get communityWrite => 'Write';
+
+  @override
+  String communityAuthor(String pet) {
+    return '$pet\'s parent';
+  }
+
+  @override
+  String get timeJustNow => 'Just now';
+
+  @override
+  String timeMinutesAgo(int n) {
+    return '${n}m ago';
+  }
+
+  @override
+  String timeHoursAgo(int n) {
+    return '${n}h ago';
+  }
+
+  @override
+  String get communityHealthNotice =>
+      'These are shared experiences. For diagnosis and treatment, talk to your vet.';
+
+  @override
+  String communityComments(int n) {
+    return 'Comments $n';
+  }
+
+  @override
+  String get communityCommentHint => 'Add a comment';
+
+  @override
+  String get communityNoComments => 'No comments yet';
+
+  @override
+  String get communityReport => 'Report';
+
+  @override
+  String communityBlock(String pet) {
+    return 'Block $pet\'s parent';
+  }
+
+  @override
+  String get communityReportTitle => 'Why are you reporting this?';
+
+  @override
+  String get communityReasonSpam => 'Spam or ads';
+
+  @override
+  String get communityReasonAbuse => 'Harassment or hate';
+
+  @override
+  String get communityReasonMisinfo => 'Harmful health misinformation';
+
+  @override
+  String get communityReasonOther => 'Other';
+
+  @override
+  String get communityReported => 'Reported. Our team will review it.';
+
+  @override
+  String get communityAlreadyReported => 'You already reported this.';
+
+  @override
+  String get communityBlocked =>
+      'Blocked. You won\'t see their posts or comments anymore.';
+
+  @override
+  String get communityDeleteConfirm => 'Delete this post?';
+
+  @override
+  String get communityRulesTitle => 'Community rules';
+
+  @override
+  String get communityRulesBody =>
+      '• Be respectful. Harassment, hate, and slurs are removed.\n• No ads or promotions.\n• Health posts are personal experience. For diagnosis and treatment, talk to your vet.\n• Use the ⋯ menu to report a post or block its author. Reported posts are hidden automatically and reviewed by our team.\n• Breaking these rules may limit your access.';
+
+  @override
+  String get communityRulesAgree => 'Agree and continue';
+
+  @override
+  String get communityRulesTerms => 'View terms of service';
+
+  @override
+  String get editorTitleHint => 'Title';
+
+  @override
+  String get editorBodyHint => 'Write something';
+
+  @override
+  String get editorTagsHint => 'Tags (separate with spaces, up to 5)';
+
+  @override
+  String get editorPost => 'Post';
+
+  @override
+  String editorAs(String pet) {
+    return 'Posting as $pet\'s parent';
+  }
+
+  @override
+  String get editorErrEmpty => 'Enter a title and some text';
+
+  @override
+  String get communityPostHidden =>
+      'This post was hidden after reports. Only you can see it.';
 }

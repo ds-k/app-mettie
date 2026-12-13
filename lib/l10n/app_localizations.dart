@@ -220,6 +220,24 @@ abstract class AppLocalizations {
   /// **'건강수첩'**
   String get navBook;
 
+  /// No description provided for @navHealth.
+  ///
+  /// In ko, this message translates to:
+  /// **'건강'**
+  String get navHealth;
+
+  /// No description provided for @navCommunity.
+  ///
+  /// In ko, this message translates to:
+  /// **'커뮤니티'**
+  String get navCommunity;
+
+  /// No description provided for @healthSegSummary.
+  ///
+  /// In ko, this message translates to:
+  /// **'요약'**
+  String get healthSegSummary;
+
   /// No description provided for @navAddRecord.
   ///
   /// In ko, this message translates to:
@@ -837,12 +855,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'반려동물을 먼저 등록해 주세요.'**
   String get trendsAddPetFirst;
-
-  /// No description provided for @trendsSubtitle.
-  ///
-  /// In ko, this message translates to:
-  /// **'추이 · {from} – {to}'**
-  String trendsSubtitle(String from, String to);
 
   /// No description provided for @trendsTarget.
   ///
@@ -2283,6 +2295,510 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'철회하면 AI 코치를 쓸 수 없어요. 다시 쓰려면 AI 코치 화면에서 동의하면 돼요.'**
   String get settingsAiConsentWithdrawBody;
+
+  /// No description provided for @careTodayTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘 챙길 것'**
+  String get careTodayTitle;
+
+  /// No description provided for @careKindVaccine.
+  ///
+  /// In ko, this message translates to:
+  /// **'예방접종'**
+  String get careKindVaccine;
+
+  /// No description provided for @careKindDeworm.
+  ///
+  /// In ko, this message translates to:
+  /// **'구충'**
+  String get careKindDeworm;
+
+  /// No description provided for @careKindMedication.
+  ///
+  /// In ko, this message translates to:
+  /// **'투약'**
+  String get careKindMedication;
+
+  /// No description provided for @careKindCheckup.
+  ///
+  /// In ko, this message translates to:
+  /// **'진료'**
+  String get careKindCheckup;
+
+  /// No description provided for @careKindCustom.
+  ///
+  /// In ko, this message translates to:
+  /// **'기타'**
+  String get careKindCustom;
+
+  /// No description provided for @careDueOverdue.
+  ///
+  /// In ko, this message translates to:
+  /// **'{days}일 지남'**
+  String careDueOverdue(int days);
+
+  /// No description provided for @careDueToday.
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘'**
+  String get careDueToday;
+
+  /// No description provided for @careDueInDays.
+  ///
+  /// In ko, this message translates to:
+  /// **'D-{days}'**
+  String careDueInDays(int days);
+
+  /// No description provided for @careDone.
+  ///
+  /// In ko, this message translates to:
+  /// **'완료'**
+  String get careDone;
+
+  /// No description provided for @careDoneSnack.
+  ///
+  /// In ko, this message translates to:
+  /// **'{title} 완료했어요'**
+  String careDoneSnack(String title);
+
+  /// No description provided for @careEmptyTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'접종·구충 일정을 등록해 보세요'**
+  String get careEmptyTitle;
+
+  /// No description provided for @careEmptyBody.
+  ///
+  /// In ko, this message translates to:
+  /// **'예정일이 다가오면 홈에서 먼저 보여 드려요.'**
+  String get careEmptyBody;
+
+  /// No description provided for @careAdd.
+  ///
+  /// In ko, this message translates to:
+  /// **'일정 추가'**
+  String get careAdd;
+
+  /// No description provided for @careEdit.
+  ///
+  /// In ko, this message translates to:
+  /// **'일정 수정'**
+  String get careEdit;
+
+  /// No description provided for @careScheduleTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'건강 일정'**
+  String get careScheduleTitle;
+
+  /// No description provided for @careNoSchedules.
+  ///
+  /// In ko, this message translates to:
+  /// **'등록된 일정이 없어요'**
+  String get careNoSchedules;
+
+  /// No description provided for @careFieldTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'이름'**
+  String get careFieldTitle;
+
+  /// No description provided for @careFieldTitleHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'예: 종합백신, 심장사상충 약'**
+  String get careFieldTitleHint;
+
+  /// No description provided for @careFieldNextDue.
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 예정일'**
+  String get careFieldNextDue;
+
+  /// No description provided for @careFieldRepeat.
+  ///
+  /// In ko, this message translates to:
+  /// **'반복'**
+  String get careFieldRepeat;
+
+  /// No description provided for @careFieldNotes.
+  ///
+  /// In ko, this message translates to:
+  /// **'메모'**
+  String get careFieldNotes;
+
+  /// No description provided for @careRepeatOnce.
+  ///
+  /// In ko, this message translates to:
+  /// **'한 번'**
+  String get careRepeatOnce;
+
+  /// No description provided for @careRepeatDaily.
+  ///
+  /// In ko, this message translates to:
+  /// **'매일'**
+  String get careRepeatDaily;
+
+  /// No description provided for @careRepeatWeekly.
+  ///
+  /// In ko, this message translates to:
+  /// **'매주'**
+  String get careRepeatWeekly;
+
+  /// No description provided for @careRepeatMonthly.
+  ///
+  /// In ko, this message translates to:
+  /// **'매달'**
+  String get careRepeatMonthly;
+
+  /// No description provided for @careRepeatQuarterly.
+  ///
+  /// In ko, this message translates to:
+  /// **'3개월마다'**
+  String get careRepeatQuarterly;
+
+  /// No description provided for @careRepeatYearly.
+  ///
+  /// In ko, this message translates to:
+  /// **'매년'**
+  String get careRepeatYearly;
+
+  /// No description provided for @careRepeatDays.
+  ///
+  /// In ko, this message translates to:
+  /// **'{days}일마다'**
+  String careRepeatDays(int days);
+
+  /// No description provided for @careErrTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'이름을 입력해 주세요'**
+  String get careErrTitle;
+
+  /// No description provided for @addSheetTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'무엇을 기록할까요?'**
+  String get addSheetTitle;
+
+  /// No description provided for @addGroupDiabetes.
+  ///
+  /// In ko, this message translates to:
+  /// **'당뇨'**
+  String get addGroupDiabetes;
+
+  /// No description provided for @addGroupDaily.
+  ///
+  /// In ko, this message translates to:
+  /// **'일상 기록'**
+  String get addGroupDaily;
+
+  /// No description provided for @addGroupCare.
+  ///
+  /// In ko, this message translates to:
+  /// **'건강 관리'**
+  String get addGroupCare;
+
+  /// No description provided for @kindGlucoseInsulin.
+  ///
+  /// In ko, this message translates to:
+  /// **'혈당+인슐린'**
+  String get kindGlucoseInsulin;
+
+  /// No description provided for @careLogSheetTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'{kind} 기록'**
+  String careLogSheetTitle(String kind);
+
+  /// No description provided for @careLogPickSchedule.
+  ///
+  /// In ko, this message translates to:
+  /// **'어떤 일정을 했나요?'**
+  String get careLogPickSchedule;
+
+  /// No description provided for @careLogOther.
+  ///
+  /// In ko, this message translates to:
+  /// **'직접 입력'**
+  String get careLogOther;
+
+  /// No description provided for @careFieldDoneOn.
+  ///
+  /// In ko, this message translates to:
+  /// **'한 날짜'**
+  String get careFieldDoneOn;
+
+  /// No description provided for @careLogNextDue.
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 예정일은 {date}로 바뀌어요'**
+  String careLogNextDue(String date);
+
+  /// No description provided for @careLogSaved.
+  ///
+  /// In ko, this message translates to:
+  /// **'기록했어요'**
+  String get careLogSaved;
+
+  /// No description provided for @careRecentLogs.
+  ///
+  /// In ko, this message translates to:
+  /// **'최근 기록'**
+  String get careRecentLogs;
+
+  /// No description provided for @careNotifyChannel.
+  ///
+  /// In ko, this message translates to:
+  /// **'건강 일정'**
+  String get careNotifyChannel;
+
+  /// No description provided for @careNotifyTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'{pet} · {title}'**
+  String careNotifyTitle(String pet, String title);
+
+  /// No description provided for @careNotifyBody.
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘은 {kind} 예정일이에요'**
+  String careNotifyBody(String kind);
+
+  /// No description provided for @coachSuggestWeight.
+  ///
+  /// In ko, this message translates to:
+  /// **'요즘 체중 변화 괜찮은 거야?'**
+  String get coachSuggestWeight;
+
+  /// No description provided for @coachSuggestCare.
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 접종이랑 구충은 언제야?'**
+  String get coachSuggestCare;
+
+  /// No description provided for @communityCatAll.
+  ///
+  /// In ko, this message translates to:
+  /// **'전체'**
+  String get communityCatAll;
+
+  /// No description provided for @communityCatQuestion.
+  ///
+  /// In ko, this message translates to:
+  /// **'질문'**
+  String get communityCatQuestion;
+
+  /// No description provided for @communityCatHealth.
+  ///
+  /// In ko, this message translates to:
+  /// **'건강·질병'**
+  String get communityCatHealth;
+
+  /// No description provided for @communityCatDaily.
+  ///
+  /// In ko, this message translates to:
+  /// **'일상'**
+  String get communityCatDaily;
+
+  /// No description provided for @communityCatInfo.
+  ///
+  /// In ko, this message translates to:
+  /// **'정보'**
+  String get communityCatInfo;
+
+  /// No description provided for @communityEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'아직 글이 없어요. 첫 글을 남겨 보세요.'**
+  String get communityEmpty;
+
+  /// No description provided for @communityWrite.
+  ///
+  /// In ko, this message translates to:
+  /// **'글쓰기'**
+  String get communityWrite;
+
+  /// No description provided for @communityAuthor.
+  ///
+  /// In ko, this message translates to:
+  /// **'{pet} 보호자'**
+  String communityAuthor(String pet);
+
+  /// No description provided for @timeJustNow.
+  ///
+  /// In ko, this message translates to:
+  /// **'방금'**
+  String get timeJustNow;
+
+  /// No description provided for @timeMinutesAgo.
+  ///
+  /// In ko, this message translates to:
+  /// **'{n}분 전'**
+  String timeMinutesAgo(int n);
+
+  /// No description provided for @timeHoursAgo.
+  ///
+  /// In ko, this message translates to:
+  /// **'{n}시간 전'**
+  String timeHoursAgo(int n);
+
+  /// No description provided for @communityHealthNotice.
+  ///
+  /// In ko, this message translates to:
+  /// **'경험을 나누는 글이에요. 정확한 진단과 처방은 담당 수의사와 상의하세요.'**
+  String get communityHealthNotice;
+
+  /// No description provided for @communityComments.
+  ///
+  /// In ko, this message translates to:
+  /// **'댓글 {n}'**
+  String communityComments(int n);
+
+  /// No description provided for @communityCommentHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'댓글을 남겨 보세요'**
+  String get communityCommentHint;
+
+  /// No description provided for @communityNoComments.
+  ///
+  /// In ko, this message translates to:
+  /// **'아직 댓글이 없어요'**
+  String get communityNoComments;
+
+  /// No description provided for @communityReport.
+  ///
+  /// In ko, this message translates to:
+  /// **'신고'**
+  String get communityReport;
+
+  /// No description provided for @communityBlock.
+  ///
+  /// In ko, this message translates to:
+  /// **'{pet} 보호자 차단'**
+  String communityBlock(String pet);
+
+  /// No description provided for @communityReportTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'신고 사유를 골라 주세요'**
+  String get communityReportTitle;
+
+  /// No description provided for @communityReasonSpam.
+  ///
+  /// In ko, this message translates to:
+  /// **'광고·도배'**
+  String get communityReasonSpam;
+
+  /// No description provided for @communityReasonAbuse.
+  ///
+  /// In ko, this message translates to:
+  /// **'욕설·비방'**
+  String get communityReasonAbuse;
+
+  /// No description provided for @communityReasonMisinfo.
+  ///
+  /// In ko, this message translates to:
+  /// **'잘못된 의료 정보'**
+  String get communityReasonMisinfo;
+
+  /// No description provided for @communityReasonOther.
+  ///
+  /// In ko, this message translates to:
+  /// **'기타'**
+  String get communityReasonOther;
+
+  /// No description provided for @communityReported.
+  ///
+  /// In ko, this message translates to:
+  /// **'신고했어요. 운영팀이 확인할게요.'**
+  String get communityReported;
+
+  /// No description provided for @communityAlreadyReported.
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 신고한 글이에요.'**
+  String get communityAlreadyReported;
+
+  /// No description provided for @communityBlocked.
+  ///
+  /// In ko, this message translates to:
+  /// **'차단했어요. 이 보호자의 글과 댓글이 더 이상 보이지 않아요.'**
+  String get communityBlocked;
+
+  /// No description provided for @communityDeleteConfirm.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 글을 삭제할까요?'**
+  String get communityDeleteConfirm;
+
+  /// No description provided for @communityRulesTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'커뮤니티 이용 규칙'**
+  String get communityRulesTitle;
+
+  /// No description provided for @communityRulesBody.
+  ///
+  /// In ko, this message translates to:
+  /// **'• 서로 존중해 주세요. 욕설·비방·차별 표현은 숨김 처리돼요.\n• 광고·홍보 글은 올릴 수 없어요.\n• 건강 글은 경험 공유예요. 진단과 처방은 담당 수의사와 상의하세요.\n• 불쾌한 글은 ⋯ 메뉴에서 신고하거나 작성자를 차단할 수 있어요. 신고가 쌓이면 자동으로 숨겨지고 운영팀이 확인해요.\n• 규칙을 어기면 이용이 제한될 수 있어요.'**
+  String get communityRulesBody;
+
+  /// No description provided for @communityRulesAgree.
+  ///
+  /// In ko, this message translates to:
+  /// **'동의하고 시작하기'**
+  String get communityRulesAgree;
+
+  /// No description provided for @communityRulesTerms.
+  ///
+  /// In ko, this message translates to:
+  /// **'이용약관 보기'**
+  String get communityRulesTerms;
+
+  /// No description provided for @editorTitleHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'제목'**
+  String get editorTitleHint;
+
+  /// No description provided for @editorBodyHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'내용을 입력하세요'**
+  String get editorBodyHint;
+
+  /// No description provided for @editorTagsHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'태그 (띄어쓰기로 구분, 최대 5개)'**
+  String get editorTagsHint;
+
+  /// No description provided for @editorPost.
+  ///
+  /// In ko, this message translates to:
+  /// **'올리기'**
+  String get editorPost;
+
+  /// No description provided for @editorAs.
+  ///
+  /// In ko, this message translates to:
+  /// **'{pet} 보호자로 올려요'**
+  String editorAs(String pet);
+
+  /// No description provided for @editorErrEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'제목과 내용을 입력해 주세요'**
+  String get editorErrEmpty;
+
+  /// No description provided for @communityPostHidden.
+  ///
+  /// In ko, this message translates to:
+  /// **'신고가 쌓여 숨겨진 글이에요. 나만 볼 수 있어요.'**
+  String get communityPostHidden;
 }
 
 class _AppLocalizationsDelegate

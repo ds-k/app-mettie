@@ -10,7 +10,15 @@
 // 스트림 전 실패는 JSON {error: code}와 상태 코드로 돌려준다.
 
 import type { ChatTurn, ModelClient, ModelEvent } from "./model.ts";
-import { buildContext, extractRefs, normalizeLocale, type PetRow, type RecordRow } from "./prompt.ts";
+import {
+  buildContext,
+  type CareLogRow,
+  type CareScheduleRow,
+  extractRefs,
+  normalizeLocale,
+  type PetRow,
+  type RecordRow,
+} from "./prompt.ts";
 
 export interface Deps {
   /** Authorization 헤더로 사용자 확인. 실패하면 null */
@@ -20,6 +28,7 @@ export interface Deps {
     consented: boolean;
     pet: PetRow | null;
     records: RecordRow[];
+    care?: { schedules: CareScheduleRow[]; logs: CareLogRow[] };
   }>;
   consumeQuota(userId: string, offsetMinutes: number): Promise<{ allowed: boolean; used: number; limit: number }>;
   refundQuota(userId: string, offsetMinutes: number): Promise<void>;
@@ -102,7 +111,7 @@ export async function handleRequest(req: Request, deps: Deps): Promise<Response>
   if (!quota.allowed) return json(429, { error: "quota_exceeded", used: quota.used, limit: quota.limit });
 
   const records = ctx.records.slice(0, MAX_RECORDS);
-  const built = buildContext(ctx.pet, records, body.locale, body.offset, now);
+  const built = buildContext(ctx.pet, records, body.locale, body.offset, now, ctx.care);
   const model = deps.model;
   const encoder = new TextEncoder();
   const offset = body.offset;

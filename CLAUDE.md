@@ -23,6 +23,8 @@ flutter test                                   # 전체 테스트
 flutter test test/reload_regression_test.dart  # 단일 파일
 ```
 
+로컬 DB로 앱을 띄울 때는 `.env`의 `SUPABASE_URL`/`SUPABASE_PUBLISHABLE_KEY`를 `supabase status` 값으로 바꾸고(운영 값은 `.env.prod`에 백업, 릴리스 빌드 전 되돌림) `flutter run --dart-define=DEV_LOGIN=test@test.test:testtest`로 실행하면 디버그 빌드에서 로그인을 건너뛴다.
+
 provider 테스트는 `ProviderContainer`에 `authStateProvider`와 저장소 provider를 fake로 override해서 Supabase 없이 돌린다 (`test/reload_regression_test.dart` 참고).
 
 ## git에 없는 로컬 파일 (새 워크트리 세팅 시 복사 필요)
@@ -43,6 +45,7 @@ supabase test db           # supabase/tests/*.sql (pgTAP) 실행
 
 - 스키마 변경은 `supabase/migrations/`에 파일로 추가하고 **로컬에서 `supabase test db` 통과 후** 운영에 반영한다.
 - 이 개발 환경에서는 원격 DB 직접 연결(`db push`, `migration list --linked`, 링크된 상태의 `supabase start`)이 멈춘다. 운영 반영은 Management API를 쓰는 `supabase db query --linked -f <file>`로 하고, `supabase_migrations.schema_migrations`에 버전을 같이 기록한다. 로컬 기동이 멈추면 `supabase/.temp`(링크 정보)를 잠시 치우고 띄운다.
+- **v1.2 운영 반영**: `20261123000100`(건강 일정), `000200`(커뮤니티)은 v1.2 배포 직전에 반영한다. 둘 다 새 테이블만 추가하므로 v1.1 앱에는 영향이 없다.
 - **v1.1.0 운영 반영 순서**: 배포 직전에 `20261001000200`(관리 계획), `000300`(가족 이름), `000400`(AI 코치)을 반영하고 함수를 배포한다. `000500`(중복 투여 트리거)은 v1.0 앱이 중복 투여 거부를 처리하지 못하므로 v1.1 보급 후(필요하면 `min_supported_version`을 올린 뒤) 반영한다.
 - 가족 참여는 `join_family_with_code` RPC로만 한다. `user_families` 직접 INSERT는 자기가 만든 가족에 owner로 연결할 때만 허용된다 (`supabase/tests/family_rls.test.sql`).
 
@@ -52,12 +55,19 @@ MVVM + Riverpod 3. 레이어 방향은 `ui/views → ui/view_models → data/rep
 
 - **상태 관리 규칙**: Riverpod 코드 생성(`@riverpod` annotation, build_runner)을 쓰지 않는다. `Provider` / `StreamProvider` / `NotifierProvider` + `Notifier`를 직접 선언한다. provider는 해당 클래스와 같은 파일 상단에 정의한다.
 - **Repository**: `Supabase.instance.client`를 주입받는 얇은 래퍼. 에러는 한국어 사용자 메시지 문자열을 그대로 `throw`하는 패턴이다 (뷰에서 그대로 표시).
-- **인증·라우팅**: go_router `redirect`에서 로그인 여부로 `/login` ↔ `/home/today`를 분기한다. 홈은 `StatefulShellRoute.indexedStack` 4탭(`/home/today` 홈 · `/home/trends` 추이 · `/home/ai-coach` · `/home/book` 건강수첩)과 가운데 기록 추가 버튼. 설정은 `/settings`(최상위 내비게이터). 바텀시트는 `useRootNavigator: true`로 열어야 하단 탭에 가리지 않는다. 소셜 로그인 딥링크는 `com.mettie.app://login-callback`.
+- **인증·라우팅**: go_router `redirect`에서 로그인 여부로 `/login` ↔ `/home/today`를 분기한다. 홈은 `StatefulShellRoute.indexedStack` 4탭(`/home/today` 홈 · `/home/health` 건강(요약·추이 세그먼트, `?tab=trends`) · `/home/ai-coach` · `/home/community` 커뮤니티)과 가운데 + 버튼(기록 종류 선택 시트 `add_entry_sheet.dart`). 글 상세·글쓰기(`/community/post/:id`, `/community/write`)는 하단 탭을 덮도록 최상위 내비게이터에서 연다. 설정은 `/settings`(최상위 내비게이터). 바텀시트는 `useRootNavigator: true`로 열어야 하단 탭에 가리지 않는다. 소셜 로그인 딥링크는 `com.mettie.app://login-callback`.
 - **리빌드 범위 주의**: `routerProvider`는 인증 상태를 `watch`하지 않고 `refreshListenable`로 redirect만 다시 평가한다. 인증·펫처럼 객체가 자주 새로 만들어지는 provider는 `.select((x) => x?.id)`로 ID만 구독하고, 화면의 로딩 분기는 `isLoading`이 아니라 `!hasValue`로 판단한다. 어기면 대시보드가 반복해서 리로드된다.
-- **데이터 흐름**: `petsProvider` → `selectedPetIdProvider` → `currentPetProvider` → `recordsStreamProvider`(펫별 최근 500건 realtime `.stream()`, 최신순). 다른 펫 기록은 `petRecordsProvider(petId)`, 작성자 이름은 `writerNameProvider`(RPC `family_members`), 남은 시간 표시는 `clockProvider`. 공용 provider는 `ui/view_models/dashboard_view_model.dart`에 있다.
+- **데이터 흐름**: `petsProvider` → `selectedPetIdProvider` → `currentPetProvider` → `recordsStreamProvider`(펫별 최근 500건 realtime `.stream()`, 최신순). 건강 일정은 `careSchedulesProvider`·`careLogsProvider`(`care_view_model.dart`). 다른 펫 기록은 `petRecordsProvider(petId)`, 작성자 이름은 `writerNameProvider`(RPC `family_members`), 남은 시간 표시는 `clockProvider`. 공용 provider는 `ui/view_models/dashboard_view_model.dart`에 있다.
 - **질환 모듈**: `pets.conditions`(현재 `diabetes`)에 따라 홈·건강수첩 카드가 달라진다. 당뇨가 아닌 펫도 공통 카드(오늘 기록, 체중)로 쓸 수 있어야 한다. 강아지·고양이 공용이므로 종별 기본값(목표 범위 강아지 100–250, 고양이 100–300)과 종별 관찰 항목을 유지한다.
 - **중복 투여**: 같은 펫 3시간 안의 두 번째 투여 완료 기록은 서버 트리거 `guard_duplicate_dose`가 `DUPLICATE_DOSE`로 거부한다. 앱은 저장 전 `findConflictingDose`로 먼저 경고하고, 보호자가 확인하면 `dose_override = true`로 저장한다. 창(3시간)은 `lib/domain/dosing.dart`와 트리거에서 같아야 한다.
+- **건강 일정**: 예방접종·구충·투약·진료는 `care_schedules`(반복 주기, 다음 예정일)와 `care_logs`(완료 이력)에 둔다. 완료는 RPC `complete_care`가 이력을 남기고 예정일을 완료일 + 주기로 옮긴다(`lib/domain/care.dart`의 `nextDueAfter`와 같은 규칙). 홈에는 지났거나 7일 안의 일정만 올린다. 예정일 오전 9시 기기 알림은 `CareReminders`(flutter_local_notifications, compileSdk 36 때문에 v22에 고정)가 일정이 바뀔 때마다 전부 다시 예약한다.
 - **혼합 급여**: 사료는 종류별로 한 건씩 저장하고 타임라인(`buildTimeline`)에서 15분 안의 같은 작성자 사료를 한 끼로 묶는다.
+
+### 커뮤니티
+
+- 카테고리(`question`/`health`/`daily`/`info`)·태그가 있는 글 게시판(`posts`, `comments`, `post_likes`). 작성자는 실명 대신 글을 쓸 때 고른 펫 이름("까까 보호자")으로 보인다.
+- 앱스토어 UGC 기준 때문에 이용 규칙 동의(`users.community_agreed_at`, 동의 전에는 RLS가 글·댓글 작성을 막음), 신고(`content_reports`, 서로 다른 3명이 신고하면 트리거가 숨김), 차단(`user_blocks`, RLS가 차단한 사람의 글·댓글을 거름)을 같이 유지한다. 숨김·집계 칼럼은 칼럼 권한으로 막고 트리거만 바꾼다.
+- 신고된 글 검토와 숨김 해제는 아직 앱에 없다. 운영자가 Supabase에서 `hidden`을 되돌린다.
 
 ### 멀티 테넌트 데이터 모델
 
