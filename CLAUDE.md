@@ -46,6 +46,7 @@ supabase test db           # supabase/tests/*.sql (pgTAP) 실행
 - 스키마 변경은 `supabase/migrations/`에 파일로 추가하고 **로컬에서 `supabase test db` 통과 후** 운영에 반영한다.
 - 이 개발 환경에서는 원격 DB 직접 연결(`db push`, `migration list --linked`, 링크된 상태의 `supabase start`)이 멈춘다. 운영 반영은 Management API를 쓰는 `supabase db query --linked -f <file>`로 하고, `supabase_migrations.schema_migrations`에 버전을 같이 기록한다. 로컬 기동이 멈추면 `supabase/.temp`(링크 정보)를 잠시 치우고 띄운다.
 - **v1.2 운영 반영**: `20261123000100`(건강 일정), `000200`(커뮤니티), `20261213000100`(신고 알림)은 v1.2 배포 직전에 반영한다. 둘 다 새 테이블만 추가하므로 v1.1 앱에는 영향이 없다.
+- **보안 점검 대응**: `20261214000100`(SECURITY DEFINER 함수 search_path 고정·RPC 실행 권한 정리)은 첫 운영 반영 묶음에 함께 넣는다. 트리거 함수는 anon·authenticated 실행 권한을 거두고, `delete_user`·`join_family_with_code`는 authenticated만 남긴다. 유출 비밀번호 차단(Auth 설정, Pro 플랜 이상)은 대시보드에서 켠다.
 - **v1.1.0 운영 반영 순서**: 배포 직전에 `20261001000200`(관리 계획), `000300`(가족 이름), `000400`(AI 코치)을 반영하고 함수를 배포한다. `000500`(중복 투여 트리거)은 v1.0 앱이 중복 투여 거부를 처리하지 못하므로 v1.1 보급 후(필요하면 `min_supported_version`을 올린 뒤) 반영한다.
 - 가족 참여는 `join_family_with_code` RPC로만 한다. `user_families` 직접 INSERT는 자기가 만든 가족에 owner로 연결할 때만 허용된다 (`supabase/tests/family_rls.test.sql`).
 
