@@ -462,6 +462,9 @@ class _WeightTrendCard extends StatelessWidget {
                             w.weightKg!,
                           ),
                       ],
+                      isCurved: true,
+                      preventCurveOverShooting: true,
+                      curveSmoothness: 0.3,
                       color: kTypeWeight,
                       barWidth: 2,
                       dotData: FlDotData(
