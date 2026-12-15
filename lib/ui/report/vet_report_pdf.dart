@@ -638,6 +638,44 @@ double _yMax(VetReport r) {
   return math.max(400, ((hi + 30) / 50).ceil() * 50).toDouble().clamp(400, 650);
 }
 
+/// 점들을 지나는 단조 3차 곡선(Fritsch–Carlson)을 경로에 더한다.
+/// 이웃한 두 측정값 사이에서 곡선이 두 값의 범위를 벗어나지 않아,
+/// 실제로 없던 고점이나 저점이 그려지지 않는다.
+void _monotonePath(PdfGraphics c, List<PdfPoint> p) {
+  if (p.isEmpty) return;
+  c.moveTo(p.first.x, p.first.y);
+  final n = p.length;
+  if (n == 1) return;
+  final h = [for (var i = 0; i < n - 1; i++) p[i + 1].x - p[i].x];
+  final d = [
+    for (var i = 0; i < n - 1; i++)
+      h[i] > 1e-6 ? (p[i + 1].y - p[i].y) / h[i] : 0.0,
+  ];
+  final m = List<double>.filled(n, 0);
+  m[0] = d[0];
+  m[n - 1] = d[n - 2];
+  for (var i = 1; i < n - 1; i++) {
+    if (d[i - 1] * d[i] <= 0 || h[i - 1] <= 1e-6 || h[i] <= 1e-6) continue;
+    final w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1];
+    m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+  }
+  for (var i = 0; i < n - 1; i++) {
+    if (h[i] <= 1e-6) {
+      c.lineTo(p[i + 1].x, p[i + 1].y);
+      continue;
+    }
+    final t = h[i] / 3;
+    c.curveTo(
+      p[i].x + t,
+      p[i].y + m[i] * t,
+      p[i + 1].x - t,
+      p[i + 1].y - m[i + 1] * t,
+      p[i + 1].x,
+      p[i + 1].y,
+    );
+  }
+}
+
 /// 그래프 바탕: 가로 눈금선, 목표 범위 띠, 저혈당 점선.
 void _paintGrid(
   PdfGraphics c, {
@@ -772,15 +810,23 @@ class _CurveChart {
                 ..setLineWidth(0.9)
                 ..setLineJoin(PdfLineJoin.round)
                 ..setLineCap(PdfLineCap.round);
+              // 측정값을 지나는 부드러운 곡선 (실제 값보다 위아래로 넘치지 않음)
+              var run = <PdfPoint>[];
               for (var i = 0; i < glucose.length; i++) {
                 final g = glucose[i];
-                final px = x(g.recordedAt), py = y(g.glucoseValue!.toDouble());
                 final gap =
-                    i == 0 ||
+                    i > 0 &&
                     g.recordedAt.difference(glucose[i - 1].recordedAt).inHours >
                         36;
-                gap ? c.moveTo(px, py) : c.lineTo(px, py);
+                if (gap) {
+                  _monotonePath(c, run);
+                  run = <PdfPoint>[];
+                }
+                run.add(
+                  PdfPoint(x(g.recordedAt), y(g.glucoseValue!.toDouble())),
+                );
               }
+              _monotonePath(c, run);
               c.strokePath();
 
               for (final g in glucose) {
