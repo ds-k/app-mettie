@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 // ─── Brand & Accent ───────────────────────────────────────────────────────────
@@ -51,11 +49,25 @@ const Color kStone = Color(0xFF94A3B8);
 const Color kOnDark = Color(0xFFFFFFFF);
 
 // ─── Border Radius Scale ──────────────────────────────────────────────────────
+// Quiet Stage: 버튼 6 · 입력창 8 · 토스트·팝오버 10 · 창(카드) 12 · 태그 pill
 const double kRadiusXs = 4.0;
+const double kRadiusSm = 6.0;
 const double kRadiusMd = 8.0;
-const double kRadiusLg = 12.0;
-const double kRadiusXl = 16.0;
+const double kRadiusLg = 10.0;
+const double kRadiusXl = 12.0;
 const double kRadiusFull = 9999.0;
+
+// ─── Quiet Stage 그림자 ───────────────────────────────────────────────────────
+// 모든 그림자에 1px 링이 있어 밝은 바탕에서도 윗변이 사라지지 않는다.
+// 테두리 대신 이 그림자와 표면 밝기 차이로 카드를 띄운다.
+const List<BoxShadow> kShadowWindow = [
+  BoxShadow(color: Color(0x0F0F172A), spreadRadius: 1),
+  BoxShadow(color: Color(0x0A0F172A), blurRadius: 2, offset: Offset(0, 1)),
+];
+const List<BoxShadow> kShadowFloat = [
+  BoxShadow(color: Color(0x140F172A), spreadRadius: 1),
+  BoxShadow(color: Color(0x1A0F172A), blurRadius: 24, offset: Offset(0, 8)),
+];
 
 // ─── Tabular figures FontFeature (혈당/수치 표기 시 적용) ──────────────────────
 const List<FontFeature> kTabularFigures = [FontFeature.tabularFigures()];

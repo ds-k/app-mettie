@@ -26,11 +26,12 @@ class SectionCard extends StatelessWidget {
           padding ??
           (title != null
               ? const EdgeInsets.fromLTRB(14, 14, 14, 12)
-              : const EdgeInsets.all(16)),
+              : const EdgeInsets.all(14)),
+      // Quiet Stage: 테두리 대신 1px 링이 든 그림자로 띄운다
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(kRadiusXl),
-        border: Border.all(color: kHairline),
+        boxShadow: kShadowWindow,
       ),
       child: title == null
           ? child
@@ -42,8 +43,9 @@ class SectionCard extends StatelessWidget {
                     Text(
                       title!,
                       style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        height: 1.35,
                         color: kInk,
                       ),
                     ),
@@ -51,7 +53,7 @@ class SectionCard extends StatelessWidget {
                     if (trailing != null)
                       Text(
                         trailing!,
-                        style: const TextStyle(color: kSlate, fontSize: 12),
+                        style: const TextStyle(color: kSlate, fontSize: 13),
                       ),
                   ],
                 ),

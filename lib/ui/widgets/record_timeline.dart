@@ -128,7 +128,7 @@ class TimelineRow extends ConsumerWidget {
         foreground: kBrandBlueDeep,
         background: kBrandBlueSoft,
       ),
-      _ => Text(writer, style: const TextStyle(color: kStone, fontSize: 11)),
+      _ => Text(writer, style: const TextStyle(color: kStone, fontSize: 11.5)),
     };
 
     return InkWell(

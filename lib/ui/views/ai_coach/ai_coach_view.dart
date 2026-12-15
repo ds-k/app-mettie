@@ -238,7 +238,7 @@ class _ContextBar extends StatelessWidget {
                 l.coachQuota(quota!.used, quota!.limit),
                 style: TextStyle(
                   color: quota!.remaining == 0 ? kStatusWarn : kBrandBlueDeep,
-                  fontSize: 11,
+                  fontSize: 11.5,
                   fontWeight: FontWeight.w600,
                   fontFeatures: kTabularFigures,
                 ),
@@ -446,7 +446,7 @@ class _RefChip extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(color: kBrandBlueSoft, borderRadius: BorderRadius.circular(8)),
-        child: Text(label, style: const TextStyle(color: kBrandBlueDeep, fontSize: 11, fontWeight: FontWeight.w600)),
+        child: Text(label, style: const TextStyle(color: kBrandBlueDeep, fontSize: 11.5, fontWeight: FontWeight.w600)),
       ),
     );
   }
@@ -513,7 +513,7 @@ class _InputBar extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(l.coachDisclaimer,
-              textAlign: TextAlign.center, style: const TextStyle(color: kStone, fontSize: 11, height: 1.3)),
+              textAlign: TextAlign.center, style: const TextStyle(color: kStone, fontSize: 11.5, height: 1.3)),
         ],
       ),
     );
