@@ -15,6 +15,7 @@ import '../../ui/views/community/post_detail_view.dart';
 import '../../ui/views/community/post_editor_view.dart';
 import '../../ui/views/pet_management/pet_management_view.dart';
 import '../../ui/views/profile/profile_view.dart';
+import '../../ui/views/report/vet_report_view.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _shellNavigatorTodayKey = GlobalKey<NavigatorState>(
@@ -96,6 +97,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/settings',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const ProfileView(),
+      ),
+      // 수의사용 리포트: 하단 탭을 덮는다. ?days=7|14|30
+      GoRoute(
+        path: '/report',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => VetReportView(
+          initialDays:
+              int.tryParse(state.uri.queryParameters['days'] ?? '') ?? 14,
+        ),
       ),
       // 글 상세·글쓰기는 하단 탭을 덮도록 최상위 내비게이터에서 연다
       GoRoute(

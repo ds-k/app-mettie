@@ -175,6 +175,9 @@ class GlucoseChart extends StatelessWidget {
           lineBarsData: [
             LineChartBarData(
               spots: glucoseSpots,
+              isCurved: true,
+              preventCurveOverShooting: true,
+              curveSmoothness: 0.3,
               color: kBrandBlue.withValues(alpha: compact ? 1 : 0.45),
               barWidth: compact ? 1.6 : 1,
               dotData: FlDotData(

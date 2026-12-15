@@ -1512,4 +1512,182 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get communityPostHidden => '신고가 쌓여 숨겨진 글이에요. 나만 볼 수 있어요.';
+
+  @override
+  String get reportEntry => '수의사용 리포트';
+
+  @override
+  String get reportScreenTitle => '수의사용 리포트';
+
+  @override
+  String get reportSharePdf => 'PDF 보내기';
+
+  @override
+  String get reportPrint => '인쇄';
+
+  @override
+  String reportTitle(String name) {
+    return '$name 혈당 리포트';
+  }
+
+  @override
+  String get reportBrand => '메티 · 수의사 상담용';
+
+  @override
+  String reportPeriod(String from, String to, int days) {
+    return '$from – $to · $days일';
+  }
+
+  @override
+  String reportCreated(String date) {
+    return '$date 작성';
+  }
+
+  @override
+  String get reportSpecies => '종·품종';
+
+  @override
+  String get reportSex => '성별';
+
+  @override
+  String get reportAge => '나이';
+
+  @override
+  String get reportWeight => '체중';
+
+  @override
+  String get reportDiagnosis => '진단';
+
+  @override
+  String get reportInsulin => '인슐린';
+
+  @override
+  String get reportDosingTimes => '투여 시각';
+
+  @override
+  String get reportTarget => '목표 범위';
+
+  @override
+  String get reportHypoLine => '저혈당 기준';
+
+  @override
+  String get reportMeter => '측정기';
+
+  @override
+  String get reportTir => '목표 범위 안';
+
+  @override
+  String reportHypoCount(int count) {
+    return '저혈당 $count회';
+  }
+
+  @override
+  String reportVeryHighCount(int count) {
+    return '400 초과 $count회';
+  }
+
+  @override
+  String get reportCurveTitle => '혈당 곡선';
+
+  @override
+  String get reportCurveHint => '점은 측정값이고, 아래 막대는 인슐린 투여예요';
+
+  @override
+  String get reportTimeOfDayTitle => '하루 시간대별 혈당';
+
+  @override
+  String get reportTimeOfDayHint =>
+      '기간 안 모든 측정값을 하루 24시간 위에 겹쳤어요. 세로 점선은 투여 시각이에요';
+
+  @override
+  String get reportDoses => '인슐린 투여';
+
+  @override
+  String reportDoseCounts(int given, int partial, int skipped) {
+    return '투여 $given회 · 일부 $partial회 · 생략 $skipped회';
+  }
+
+  @override
+  String reportDoseRange(String avg, String min, String max) {
+    return '평균 ${avg}U (최소 ${min}U · 최대 ${max}U)';
+  }
+
+  @override
+  String reportWeightChange(String from, String to, String pct) {
+    return '$from kg → $to kg ($pct)';
+  }
+
+  @override
+  String get reportObservations => '관찰된 증상';
+
+  @override
+  String reportCount(int count) {
+    return '$count회';
+  }
+
+  @override
+  String get reportNoObservations => '이 기간에 기록된 증상이 없어요';
+
+  @override
+  String get reportDaily => '날짜별 기록';
+
+  @override
+  String get reportColDate => '날짜';
+
+  @override
+  String get reportColGlucose => '혈당 (시각 값)';
+
+  @override
+  String get reportColRange => '최저–최고';
+
+  @override
+  String get reportColDose => '투여';
+
+  @override
+  String get reportNotes => '메모';
+
+  @override
+  String get reportFooter => '보호자가 메티 앱에 기록한 값이에요. 진단과 처방은 담당 수의사가 판단해 주세요.';
+
+  @override
+  String reportPage(int page, int total) {
+    return '$page / $total';
+  }
+
+  @override
+  String get reportShareTitle => '웹 대시보드 링크';
+
+  @override
+  String reportShareBody(int days) {
+    return '링크를 받은 사람은 로그인 없이 최근 $days일 기록과 메모를 볼 수 있어요. 30일 뒤 자동으로 닫히고, 언제든 끊을 수 있어요.';
+  }
+
+  @override
+  String get reportShareCreate => '링크 만들기';
+
+  @override
+  String get reportShareCopy => '복사';
+
+  @override
+  String get reportShareOpen => '열기';
+
+  @override
+  String get reportShareCopied => '링크를 복사했어요';
+
+  @override
+  String get reportShareRevoke => '끊기';
+
+  @override
+  String get reportShareRevoked => '링크를 끊었어요';
+
+  @override
+  String get reportShareRevokeTitle => '링크를 끊을까요?';
+
+  @override
+  String get reportShareRevokeBody => '이 링크로는 더 이상 기록을 볼 수 없어요.';
+
+  @override
+  String reportShareStatus(String date, int count) {
+    return '$date까지 · $count번 열림';
+  }
 }

@@ -2799,6 +2799,312 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'신고가 쌓여 숨겨진 글이에요. 나만 볼 수 있어요.'**
   String get communityPostHidden;
+
+  /// No description provided for @reportEntry.
+  ///
+  /// In ko, this message translates to:
+  /// **'수의사용 리포트'**
+  String get reportEntry;
+
+  /// No description provided for @reportScreenTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'수의사용 리포트'**
+  String get reportScreenTitle;
+
+  /// No description provided for @reportSharePdf.
+  ///
+  /// In ko, this message translates to:
+  /// **'PDF 보내기'**
+  String get reportSharePdf;
+
+  /// No description provided for @reportPrint.
+  ///
+  /// In ko, this message translates to:
+  /// **'인쇄'**
+  String get reportPrint;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'{name} 혈당 리포트'**
+  String reportTitle(String name);
+
+  /// No description provided for @reportBrand.
+  ///
+  /// In ko, this message translates to:
+  /// **'메티 · 수의사 상담용'**
+  String get reportBrand;
+
+  /// No description provided for @reportPeriod.
+  ///
+  /// In ko, this message translates to:
+  /// **'{from} – {to} · {days}일'**
+  String reportPeriod(String from, String to, int days);
+
+  /// No description provided for @reportCreated.
+  ///
+  /// In ko, this message translates to:
+  /// **'{date} 작성'**
+  String reportCreated(String date);
+
+  /// No description provided for @reportSpecies.
+  ///
+  /// In ko, this message translates to:
+  /// **'종·품종'**
+  String get reportSpecies;
+
+  /// No description provided for @reportSex.
+  ///
+  /// In ko, this message translates to:
+  /// **'성별'**
+  String get reportSex;
+
+  /// No description provided for @reportAge.
+  ///
+  /// In ko, this message translates to:
+  /// **'나이'**
+  String get reportAge;
+
+  /// No description provided for @reportWeight.
+  ///
+  /// In ko, this message translates to:
+  /// **'체중'**
+  String get reportWeight;
+
+  /// No description provided for @reportDiagnosis.
+  ///
+  /// In ko, this message translates to:
+  /// **'진단'**
+  String get reportDiagnosis;
+
+  /// No description provided for @reportInsulin.
+  ///
+  /// In ko, this message translates to:
+  /// **'인슐린'**
+  String get reportInsulin;
+
+  /// No description provided for @reportDosingTimes.
+  ///
+  /// In ko, this message translates to:
+  /// **'투여 시각'**
+  String get reportDosingTimes;
+
+  /// No description provided for @reportTarget.
+  ///
+  /// In ko, this message translates to:
+  /// **'목표 범위'**
+  String get reportTarget;
+
+  /// No description provided for @reportHypoLine.
+  ///
+  /// In ko, this message translates to:
+  /// **'저혈당 기준'**
+  String get reportHypoLine;
+
+  /// No description provided for @reportMeter.
+  ///
+  /// In ko, this message translates to:
+  /// **'측정기'**
+  String get reportMeter;
+
+  /// No description provided for @reportTir.
+  ///
+  /// In ko, this message translates to:
+  /// **'목표 범위 안'**
+  String get reportTir;
+
+  /// No description provided for @reportHypoCount.
+  ///
+  /// In ko, this message translates to:
+  /// **'저혈당 {count}회'**
+  String reportHypoCount(int count);
+
+  /// No description provided for @reportVeryHighCount.
+  ///
+  /// In ko, this message translates to:
+  /// **'400 초과 {count}회'**
+  String reportVeryHighCount(int count);
+
+  /// No description provided for @reportCurveTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'혈당 곡선'**
+  String get reportCurveTitle;
+
+  /// No description provided for @reportCurveHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'점은 측정값이고, 아래 막대는 인슐린 투여예요'**
+  String get reportCurveHint;
+
+  /// No description provided for @reportTimeOfDayTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'하루 시간대별 혈당'**
+  String get reportTimeOfDayTitle;
+
+  /// No description provided for @reportTimeOfDayHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'기간 안 모든 측정값을 하루 24시간 위에 겹쳤어요. 세로 점선은 투여 시각이에요'**
+  String get reportTimeOfDayHint;
+
+  /// No description provided for @reportDoses.
+  ///
+  /// In ko, this message translates to:
+  /// **'인슐린 투여'**
+  String get reportDoses;
+
+  /// No description provided for @reportDoseCounts.
+  ///
+  /// In ko, this message translates to:
+  /// **'투여 {given}회 · 일부 {partial}회 · 생략 {skipped}회'**
+  String reportDoseCounts(int given, int partial, int skipped);
+
+  /// No description provided for @reportDoseRange.
+  ///
+  /// In ko, this message translates to:
+  /// **'평균 {avg}U (최소 {min}U · 최대 {max}U)'**
+  String reportDoseRange(String avg, String min, String max);
+
+  /// No description provided for @reportWeightChange.
+  ///
+  /// In ko, this message translates to:
+  /// **'{from} kg → {to} kg ({pct})'**
+  String reportWeightChange(String from, String to, String pct);
+
+  /// No description provided for @reportObservations.
+  ///
+  /// In ko, this message translates to:
+  /// **'관찰된 증상'**
+  String get reportObservations;
+
+  /// No description provided for @reportCount.
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}회'**
+  String reportCount(int count);
+
+  /// No description provided for @reportNoObservations.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 기간에 기록된 증상이 없어요'**
+  String get reportNoObservations;
+
+  /// No description provided for @reportDaily.
+  ///
+  /// In ko, this message translates to:
+  /// **'날짜별 기록'**
+  String get reportDaily;
+
+  /// No description provided for @reportColDate.
+  ///
+  /// In ko, this message translates to:
+  /// **'날짜'**
+  String get reportColDate;
+
+  /// No description provided for @reportColGlucose.
+  ///
+  /// In ko, this message translates to:
+  /// **'혈당 (시각 값)'**
+  String get reportColGlucose;
+
+  /// No description provided for @reportColRange.
+  ///
+  /// In ko, this message translates to:
+  /// **'최저–최고'**
+  String get reportColRange;
+
+  /// No description provided for @reportColDose.
+  ///
+  /// In ko, this message translates to:
+  /// **'투여'**
+  String get reportColDose;
+
+  /// No description provided for @reportNotes.
+  ///
+  /// In ko, this message translates to:
+  /// **'메모'**
+  String get reportNotes;
+
+  /// No description provided for @reportFooter.
+  ///
+  /// In ko, this message translates to:
+  /// **'보호자가 메티 앱에 기록한 값이에요. 진단과 처방은 담당 수의사가 판단해 주세요.'**
+  String get reportFooter;
+
+  /// No description provided for @reportPage.
+  ///
+  /// In ko, this message translates to:
+  /// **'{page} / {total}'**
+  String reportPage(int page, int total);
+
+  /// No description provided for @reportShareTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'웹 대시보드 링크'**
+  String get reportShareTitle;
+
+  /// No description provided for @reportShareBody.
+  ///
+  /// In ko, this message translates to:
+  /// **'링크를 받은 사람은 로그인 없이 최근 {days}일 기록과 메모를 볼 수 있어요. 30일 뒤 자동으로 닫히고, 언제든 끊을 수 있어요.'**
+  String reportShareBody(int days);
+
+  /// No description provided for @reportShareCreate.
+  ///
+  /// In ko, this message translates to:
+  /// **'링크 만들기'**
+  String get reportShareCreate;
+
+  /// No description provided for @reportShareCopy.
+  ///
+  /// In ko, this message translates to:
+  /// **'복사'**
+  String get reportShareCopy;
+
+  /// No description provided for @reportShareOpen.
+  ///
+  /// In ko, this message translates to:
+  /// **'열기'**
+  String get reportShareOpen;
+
+  /// No description provided for @reportShareCopied.
+  ///
+  /// In ko, this message translates to:
+  /// **'링크를 복사했어요'**
+  String get reportShareCopied;
+
+  /// No description provided for @reportShareRevoke.
+  ///
+  /// In ko, this message translates to:
+  /// **'끊기'**
+  String get reportShareRevoke;
+
+  /// No description provided for @reportShareRevoked.
+  ///
+  /// In ko, this message translates to:
+  /// **'링크를 끊었어요'**
+  String get reportShareRevoked;
+
+  /// No description provided for @reportShareRevokeTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'링크를 끊을까요?'**
+  String get reportShareRevokeTitle;
+
+  /// No description provided for @reportShareRevokeBody.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 링크로는 더 이상 기록을 볼 수 없어요.'**
+  String get reportShareRevokeBody;
+
+  /// No description provided for @reportShareStatus.
+  ///
+  /// In ko, this message translates to:
+  /// **'{date}까지 · {count}번 열림'**
+  String reportShareStatus(String date, int count);
 }
 
 class _AppLocalizationsDelegate

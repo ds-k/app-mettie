@@ -1,6 +1,8 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -8,6 +10,7 @@ import '../../../data/models/pet.dart';
 import '../../../data/models/record.dart';
 import '../../../domain/glucose.dart';
 import '../../../domain/timeline.dart';
+import '../../../domain/vet_report.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../view_models/dashboard_view_model.dart';
@@ -66,6 +69,24 @@ class _TrendsPaneState extends ConsumerState<TrendsPane> {
                 value: _days,
                 onChanged: (d) => setState(() => _days = d),
               ),
+              if (hasGlucose) ...[
+                const SizedBox(height: 8),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    // 1일 보기에서는 가장 짧은 리포트 기간(7일)으로 연다
+                    onPressed: () => context.push(
+                      '/report?days=${kReportPeriods.contains(_days) ? _days : 7}',
+                    ),
+                    icon: const Icon(LucideIcons.fileText, size: 16),
+                    label: Text(l.reportEntry),
+                    style: TextButton.styleFrom(
+                      foregroundColor: kBrandBlueDeep,
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 12),
               if (hasGlucose) ...[
                 SectionCard(
@@ -441,6 +462,9 @@ class _WeightTrendCard extends StatelessWidget {
                             w.weightKg!,
                           ),
                       ],
+                      isCurved: true,
+                      preventCurveOverShooting: true,
+                      curveSmoothness: 0.3,
                       color: kTypeWeight,
                       barWidth: 2,
                       dotData: FlDotData(

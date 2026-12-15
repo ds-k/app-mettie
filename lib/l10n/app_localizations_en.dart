@@ -1549,4 +1549,185 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get communityPostHidden =>
       'This post was hidden after reports. Only you can see it.';
+
+  @override
+  String get reportEntry => 'Vet report';
+
+  @override
+  String get reportScreenTitle => 'Vet report';
+
+  @override
+  String get reportSharePdf => 'Send PDF';
+
+  @override
+  String get reportPrint => 'Print';
+
+  @override
+  String reportTitle(String name) {
+    return '$name\'s glucose report';
+  }
+
+  @override
+  String get reportBrand => 'Mettie · for your vet';
+
+  @override
+  String reportPeriod(String from, String to, int days) {
+    return '$from – $to · $days days';
+  }
+
+  @override
+  String reportCreated(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String get reportSpecies => 'Species · breed';
+
+  @override
+  String get reportSex => 'Sex';
+
+  @override
+  String get reportAge => 'Age';
+
+  @override
+  String get reportWeight => 'Weight';
+
+  @override
+  String get reportDiagnosis => 'Diagnosis';
+
+  @override
+  String get reportInsulin => 'Insulin';
+
+  @override
+  String get reportDosingTimes => 'Dosing times';
+
+  @override
+  String get reportTarget => 'Target range';
+
+  @override
+  String get reportHypoLine => 'Hypoglycemia threshold';
+
+  @override
+  String get reportMeter => 'Glucose meter';
+
+  @override
+  String get reportTir => 'In target range';
+
+  @override
+  String reportHypoCount(int count) {
+    return 'Hypoglycemia $count×';
+  }
+
+  @override
+  String reportVeryHighCount(int count) {
+    return 'Over 400: $count×';
+  }
+
+  @override
+  String get reportCurveTitle => 'Glucose curve';
+
+  @override
+  String get reportCurveHint =>
+      'Dots are readings; bars below mark insulin doses';
+
+  @override
+  String get reportTimeOfDayTitle => 'Glucose by time of day';
+
+  @override
+  String get reportTimeOfDayHint =>
+      'All readings in the period laid over one day. Dashed lines are dosing times';
+
+  @override
+  String get reportDoses => 'Insulin doses';
+
+  @override
+  String reportDoseCounts(int given, int partial, int skipped) {
+    return 'Given $given · partial $partial · skipped $skipped';
+  }
+
+  @override
+  String reportDoseRange(String avg, String min, String max) {
+    return 'Average $avg U (min $min U · max $max U)';
+  }
+
+  @override
+  String reportWeightChange(String from, String to, String pct) {
+    return '$from kg → $to kg ($pct)';
+  }
+
+  @override
+  String get reportObservations => 'Observed signs';
+
+  @override
+  String reportCount(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get reportNoObservations => 'No signs recorded in this period';
+
+  @override
+  String get reportDaily => 'Daily log';
+
+  @override
+  String get reportColDate => 'Date';
+
+  @override
+  String get reportColGlucose => 'Glucose (time value)';
+
+  @override
+  String get reportColRange => 'Low–high';
+
+  @override
+  String get reportColDose => 'Doses';
+
+  @override
+  String get reportNotes => 'Notes';
+
+  @override
+  String get reportFooter =>
+      'Values recorded by the owner in the Mettie app. Diagnosis and treatment are for the attending veterinarian.';
+
+  @override
+  String reportPage(int page, int total) {
+    return '$page / $total';
+  }
+
+  @override
+  String get reportShareTitle => 'Web dashboard link';
+
+  @override
+  String reportShareBody(int days) {
+    return 'Anyone with the link can see the last $days days of records and notes without signing in. It closes after 30 days, and you can turn it off anytime.';
+  }
+
+  @override
+  String get reportShareCreate => 'Create link';
+
+  @override
+  String get reportShareCopy => 'Copy';
+
+  @override
+  String get reportShareOpen => 'Open';
+
+  @override
+  String get reportShareCopied => 'Link copied';
+
+  @override
+  String get reportShareRevoke => 'Turn off';
+
+  @override
+  String get reportShareRevoked => 'Link turned off';
+
+  @override
+  String get reportShareRevokeTitle => 'Turn off this link?';
+
+  @override
+  String get reportShareRevokeBody =>
+      'No one will be able to see records with this link anymore.';
+
+  @override
+  String reportShareStatus(String date, int count) {
+    return 'Until $date · opened $count×';
+  }
 }
