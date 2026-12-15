@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../l10n/l10n.dart';
 import '../../view_models/splash_view_model.dart';
+import '../../widgets/mettie_cat.dart';
 
 class SplashView extends ConsumerStatefulWidget {
   const SplashView({super.key});
@@ -21,6 +22,15 @@ class _SplashViewState extends ConsumerState<SplashView> {
   // 준비가 오래 걸릴 때만 로딩 표시를 보여 준다 (대부분은 그 전에 넘어간다).
   Timer? _slowTimer;
   bool _slow = false;
+
+  // 고양이 점프가 끝나고, 준비도 끝났을 때 다음 화면으로 간다.
+  bool _introDone = false;
+  String? _next;
+
+  void _goIfReady() {
+    final next = _next;
+    if (_introDone && next != null && mounted) context.go(next);
+  }
 
   @override
   void initState() {
@@ -48,11 +58,8 @@ class _SplashViewState extends ConsumerState<SplashView> {
     // 완료 시 라우팅
     ref.listen<SplashState>(splashViewModelProvider, (previous, next) {
       if (next.status == SplashStatus.complete) {
-        if (next.isAuth) {
-          context.go('/home');
-        } else {
-          context.go('/login');
-        }
+        _next = next.isAuth ? '/home' : '/login';
+        _goIfReady();
       }
     });
 
@@ -61,18 +68,28 @@ class _SplashViewState extends ConsumerState<SplashView> {
       return _UpdateRequired(storeUrl: splash.storeUrl);
     }
 
-    // 기본(네이티브) 스플래시와 똑같이 그린다: 같은 그림을 같은 크기(288)로
-    // 화면 한가운데에. 그래서 네이티브 → Flutter로 넘어갈 때 로고가 움직이지 않는다.
+    // 기본(네이티브) 스플래시와 똑같은 자리에서 시작한다: logo_splash.png(1152)는
+    // 288pt로 그려지고 그 안의 고양이는 641px → 약 160pt 너비로 한가운데에 있다.
+    // 그래서 넘어가는 순간 고양이가 움직이지 않고, 그 자리에서 한 번 폴짝 뛴다.
     // 배경색·그림을 바꾸면 pubspec의 flutter_native_splash 설정도 함께 바꿔야 한다.
     return Scaffold(
       backgroundColor: kHeroSkyFrom,
       body: Stack(
         children: [
           Center(
-            child: Image.asset(
-              'assets/icons/logo_splash.png',
-              width: 288,
-              height: 288,
+            child: Hero(
+              tag: kMettieCatHeroTag,
+              flightShuttleBuilder: mettieCatFlight,
+              child: MettieCat(
+                width: 641 / 4,
+                hopDelay: const Duration(milliseconds: 120),
+                idle: false,
+                restShadow: false,
+                onIntroDone: () {
+                  _introDone = true;
+                  _goIfReady();
+                },
+              ),
             ),
           ),
           Align(

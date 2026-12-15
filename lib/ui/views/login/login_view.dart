@@ -11,17 +11,51 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../data/repositories/auth_repository.dart';
 import '../../../l10n/l10n.dart';
+import '../../widgets/mettie_cat.dart';
 
 /// 첫 로그인 화면 (Quiet Stage).
 ///
 /// 위: 로고와 한 줄 소개. 아래: Apple · Google · 이메일 순서의 버튼과
 /// 약관 안내. 소셜 로그인은 따로 동의 화면이 없으므로, 버튼 바로 아래에서
 /// 이용약관·개인정보처리방침을 열어 볼 수 있게 한다.
-class LoginView extends ConsumerWidget {
+class LoginView extends ConsumerStatefulWidget {
   const LoginView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LoginView> createState() => _LoginViewState();
+}
+
+class _LoginViewState extends ConsumerState<LoginView>
+    with SingleTickerProviderStateMixin {
+  // 글자와 버튼이 차례로 떠오르는 등장 애니메이션 (1.4초)
+  late final AnimationController _enter = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_enter.isDismissed) {
+      if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+        _enter.value = 1;
+      } else {
+        _enter.forward();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _enter.dispose();
+    super.dispose();
+  }
+
+  Widget _rise(double start, Widget child) =>
+      _Rise(animation: _enter, start: start, child: child);
+
+  @override
+  Widget build(BuildContext context) {
     final l = context.l10n;
 
     return DecoratedBox(
@@ -55,26 +89,40 @@ class LoginView extends ConsumerWidget {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 // ─── 소개 ───────────────────────────────────────────
-                                Image.asset(
-                                  'assets/icons/mettie_logo.png',
-                                  height: 64,
+                                Center(
+                                  child: Hero(
+                                    tag: kMettieCatHeroTag,
+                                    flightShuttleBuilder: mettieCatFlight,
+                                    child: const MettieCat(
+                                      width: 80,
+                                      // 스플래시에서 날아와 자리 잡은 뒤 인사하듯 한 번 뛴다
+                                      hopDelay: Duration(milliseconds: 600),
+                                      hopOnTap: true,
+                                    ),
+                                  ),
                                 ),
                                 const SizedBox(height: 28),
-                                Text(
-                                  l.loginHeadline,
-                                  textAlign: TextAlign.center,
-                                  style: kDisplay.copyWith(
-                                    fontSize: 24,
-                                    height: 1.35,
+                                _rise(
+                                  0.32,
+                                  Text(
+                                    l.loginHeadline,
+                                    textAlign: TextAlign.center,
+                                    style: kDisplay.copyWith(
+                                      fontSize: 24,
+                                      height: 1.35,
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(height: 12),
-                                Text(
-                                  l.loginSubtitle,
-                                  textAlign: TextAlign.center,
-                                  style: kSecondary.copyWith(
-                                    fontSize: 14,
-                                    height: 1.6,
+                                _rise(
+                                  0.40,
+                                  Text(
+                                    l.loginSubtitle,
+                                    textAlign: TextAlign.center,
+                                    style: kSecondary.copyWith(
+                                      fontSize: 14,
+                                      height: 1.6,
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(height: 32),
@@ -86,53 +134,62 @@ class LoginView extends ConsumerWidget {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            _LoginButton(
-                              label: l.loginWithApple,
-                              background: kInk,
-                              foreground: kOnDark,
-                              icon: SvgPicture.asset(
-                                'assets/icons/apple_logo.svg',
-                                width: 18,
-                                height: 18,
-                                colorFilter: const ColorFilter.mode(
-                                  kOnDark,
-                                  BlendMode.srcIn,
+                            _rise(
+                              0.50,
+                              _LoginButton(
+                                label: l.loginWithApple,
+                                background: kInk,
+                                foreground: kOnDark,
+                                icon: SvgPicture.asset(
+                                  'assets/icons/apple_logo.svg',
+                                  width: 18,
+                                  height: 18,
+                                  colorFilter: const ColorFilter.mode(
+                                    kOnDark,
+                                    BlendMode.srcIn,
+                                  ),
                                 ),
+                                onPressed: () => ref
+                                    .read(authRepositoryProvider)
+                                    .signInWithApple(),
                               ),
-                              onPressed: () => ref
-                                  .read(authRepositoryProvider)
-                                  .signInWithApple(),
                             ),
                             const SizedBox(height: 10),
-                            _LoginButton(
-                              label: l.loginWithGoogle,
-                              background: kCanvas,
-                              foreground: kInk,
-                              border: kHairline,
-                              icon: SvgPicture.asset(
-                                'assets/icons/google_logo.svg',
-                                width: 18,
-                                height: 18,
+                            _rise(
+                              0.57,
+                              _LoginButton(
+                                label: l.loginWithGoogle,
+                                background: kCanvas,
+                                foreground: kInk,
+                                border: kHairline,
+                                icon: SvgPicture.asset(
+                                  'assets/icons/google_logo.svg',
+                                  width: 18,
+                                  height: 18,
+                                ),
+                                onPressed: () => ref
+                                    .read(authRepositoryProvider)
+                                    .signInWithGoogle(),
                               ),
-                              onPressed: () => ref
-                                  .read(authRepositoryProvider)
-                                  .signInWithGoogle(),
                             ),
                             const SizedBox(height: 10),
-                            _LoginButton(
-                              label: l.loginWithEmail,
-                              background: kCanvas,
-                              foreground: kInk,
-                              border: kHairline,
-                              icon: const Icon(
-                                LucideIcons.mail,
-                                size: 18,
-                                color: kCharcoal,
+                            _rise(
+                              0.64,
+                              _LoginButton(
+                                label: l.loginWithEmail,
+                                background: kCanvas,
+                                foreground: kInk,
+                                border: kHairline,
+                                icon: const Icon(
+                                  LucideIcons.mail,
+                                  size: 18,
+                                  color: kCharcoal,
+                                ),
+                                onPressed: () => context.push('/login/email'),
                               ),
-                              onPressed: () => context.push('/login/email'),
                             ),
                             const SizedBox(height: 20),
-                            const _TermsNotice(),
+                            _rise(0.72, const _TermsNotice()),
                           ],
                         ),
                       ],
@@ -144,6 +201,42 @@ class LoginView extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 아래에서 12px 떠오르며 나타난다. start는 등장 애니메이션(0~1) 중 시작 시점.
+class _Rise extends StatelessWidget {
+  final Animation<double> animation;
+  final double start;
+  final Widget child;
+
+  const _Rise({
+    required this.animation,
+    required this.start,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Interval(
+        start,
+        (start + 0.4).clamp(0.0, 1.0),
+        curve: Curves.easeOutCubic,
+      ),
+    );
+    return AnimatedBuilder(
+      animation: curved,
+      builder: (context, child) => Opacity(
+        opacity: curved.value,
+        child: Transform.translate(
+          offset: Offset(0, 12 * (1 - curved.value)),
+          child: child,
+        ),
+      ),
+      child: child,
     );
   }
 }
