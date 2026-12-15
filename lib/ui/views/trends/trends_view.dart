@@ -213,7 +213,7 @@ class _ChartLegend extends StatelessWidget {
       children: [
         mark,
         const SizedBox(width: 4),
-        Text(label, style: const TextStyle(color: kSlate, fontSize: 11)),
+        Text(label, style: const TextStyle(color: kSlate, fontSize: 11.5)),
       ],
     );
     final l = context.l10n;
@@ -353,7 +353,7 @@ class _StatsCard extends StatelessWidget {
               note,
               style: TextStyle(
                 color: noteColor,
-                fontSize: 11,
+                fontSize: 11.5,
                 fontWeight: FontWeight.w600,
               ),
             ),

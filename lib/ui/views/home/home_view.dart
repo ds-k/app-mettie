@@ -124,13 +124,8 @@ class _HomeViewState extends ConsumerState<HomeView> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark, // 상태표시줄 아이콘 검정색(어두운 색)으로 변경
       child: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [kHeroSkyFrom, kHeroSkyTo],
-          ),
-        ),
+        // Quiet Stage: 앱 바탕은 한 가지 표면색
+        color: kSurface,
         child: Scaffold(
           backgroundColor: Colors.transparent,
           extendBody: true, // 바텀 네비게이션이 콘텐츠 위에 플로팅되도록 true 설정

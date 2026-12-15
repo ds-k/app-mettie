@@ -121,7 +121,7 @@ class GlucoseChart extends StatelessWidget {
                           value.toInt().toString(),
                           style: const TextStyle(
                             color: kSlate,
-                            fontSize: 10,
+                            fontSize: 11.5,
                             fontFeatures: kTabularFigures,
                           ),
                         ),
@@ -145,7 +145,7 @@ class GlucoseChart extends StatelessWidget {
                           meta: meta,
                           child: Text(
                             label,
-                            style: const TextStyle(color: kSlate, fontSize: 10),
+                            style: const TextStyle(color: kSlate, fontSize: 11.5),
                           ),
                         );
                       },
@@ -163,7 +163,7 @@ class GlucoseChart extends StatelessWidget {
                       '${s.y.toInt()} mg/dL\n${DateFormat.Md(Localizations.localeOf(context).languageCode).add_Hm().format(from.add(Duration(minutes: s.x.toInt())))}',
                       const TextStyle(
                         color: kOnDark,
-                        fontSize: 11,
+                        fontSize: 11.5,
                         fontWeight: FontWeight.w600,
                       ),
                     )

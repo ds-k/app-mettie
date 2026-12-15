@@ -274,13 +274,8 @@ class _NextDoseCard extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: isDue
-              ? const [kWarmCoral, kBrandWarn]
-              : const [kHeroDarkFrom, kHeroDarkTo],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        // 화면의 초점 하나. 그라데이션 대신 단색, 투여 시각이면 상태색
+        color: isDue ? kWarmCoral : kBrandBlueDeep,
         borderRadius: BorderRadius.circular(kRadiusXl),
       ),
       child: Column(
@@ -416,7 +411,7 @@ class _GivenBy extends ConsumerWidget {
             who.characters.first,
             style: const TextStyle(
               color: kOnDark,
-              fontSize: 11,
+              fontSize: 11.5,
               fontWeight: FontWeight.w700,
             ),
           ),
