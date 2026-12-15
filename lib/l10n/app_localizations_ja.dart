@@ -1506,4 +1506,175 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get communityPostHidden => '通報により非表示になった投稿です。自分だけが見られます。';
+
+  @override
+  String get reportEntry => '獣医さん用レポート';
+
+  @override
+  String get reportScreenTitle => '獣医さん用レポート';
+
+  @override
+  String reportTitle(String name) {
+    return '$nameの血糖レポート';
+  }
+
+  @override
+  String get reportBrand => 'Mettie・獣医さん相談用';
+
+  @override
+  String reportPeriod(String from, String to, int days) {
+    return '$from〜$to・$days日間';
+  }
+
+  @override
+  String reportCreated(String date) {
+    return '$date 作成';
+  }
+
+  @override
+  String get reportSpecies => '種・品種';
+
+  @override
+  String get reportSex => '性別';
+
+  @override
+  String get reportAge => '年齢';
+
+  @override
+  String get reportWeight => '体重';
+
+  @override
+  String get reportDiagnosis => '診断';
+
+  @override
+  String get reportInsulin => 'インスリン';
+
+  @override
+  String get reportDosingTimes => '投与時刻';
+
+  @override
+  String get reportTarget => '目標範囲';
+
+  @override
+  String get reportHypoLine => '低血糖の基準';
+
+  @override
+  String get reportMeter => '測定器';
+
+  @override
+  String get reportTir => '目標範囲内';
+
+  @override
+  String reportHypoCount(int count) {
+    return '低血糖 $count回';
+  }
+
+  @override
+  String reportVeryHighCount(int count) {
+    return '400超 $count回';
+  }
+
+  @override
+  String get reportCurveTitle => '血糖カーブ';
+
+  @override
+  String get reportCurveHint => '点は測定値、下の棒はインスリン投与です';
+
+  @override
+  String get reportTimeOfDayTitle => '時間帯別の血糖';
+
+  @override
+  String get reportTimeOfDayHint => '期間中の全測定値を1日24時間に重ねました。縦の点線は投与時刻です';
+
+  @override
+  String get reportDoses => 'インスリン投与';
+
+  @override
+  String reportDoseCounts(int given, int partial, int skipped) {
+    return '投与 $given回・一部 $partial回・スキップ $skipped回';
+  }
+
+  @override
+  String reportDoseRange(String avg, String min, String max) {
+    return '平均 ${avg}U(最小 ${min}U・最大 ${max}U)';
+  }
+
+  @override
+  String reportWeightChange(String from, String to, String pct) {
+    return '$from kg → $to kg($pct)';
+  }
+
+  @override
+  String get reportObservations => '見られた症状';
+
+  @override
+  String reportCount(int count) {
+    return '$count回';
+  }
+
+  @override
+  String get reportNoObservations => 'この期間に記録された症状はありません';
+
+  @override
+  String get reportDaily => '日別の記録';
+
+  @override
+  String get reportColDate => '日付';
+
+  @override
+  String get reportColGlucose => '血糖(時刻 値)';
+
+  @override
+  String get reportColRange => '最低–最高';
+
+  @override
+  String get reportColDose => '投与';
+
+  @override
+  String get reportNotes => 'メモ';
+
+  @override
+  String get reportFooter => '飼い主がMettieアプリに記録した値です。診断と処方は担当の獣医師がご判断ください。';
+
+  @override
+  String reportPage(int page, int total) {
+    return '$page / $total';
+  }
+
+  @override
+  String get reportShareTitle => 'Webダッシュボードのリンク';
+
+  @override
+  String reportShareBody(int days) {
+    return 'リンクを受け取った人はログインなしで直近$days日の記録とメモを見られます。30日後に自動で閉じ、いつでも無効にできます。';
+  }
+
+  @override
+  String get reportShareCreate => 'リンクを作成';
+
+  @override
+  String get reportShareCopy => 'コピー';
+
+  @override
+  String get reportShareOpen => '開く';
+
+  @override
+  String get reportShareCopied => 'リンクをコピーしました';
+
+  @override
+  String get reportShareRevoke => '無効にする';
+
+  @override
+  String get reportShareRevoked => 'リンクを無効にしました';
+
+  @override
+  String get reportShareRevokeTitle => 'このリンクを無効にしますか?';
+
+  @override
+  String get reportShareRevokeBody => 'このリンクでは記録を見られなくなります。';
+
+  @override
+  String reportShareStatus(String date, int count) {
+    return '$dateまで・$count回閲覧';
+  }
 }

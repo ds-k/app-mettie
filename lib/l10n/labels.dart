@@ -63,8 +63,13 @@ const kCatObservations = ['litter_large', 'hind_gait'];
 
 String observationLabel(AppLocalizations l, String code) => switch (code) {
   'drink_more' => l.obsDrinkMore,
+  'drink_less' => l.obsDrinkLess,
   'urinate_more' => l.obsUrinateMore,
+  'urinate_less' => l.obsUrinateLess,
   'poor_appetite' => l.appetitePoor,
+  'no_appetite' => l.obsNoAppetite,
+  'diarrhea' => l.obsDiarrhea,
+  'constipation' => l.obsConstipation,
   'vomit' => l.obsVomit,
   'lethargy' => l.obsLethargy,
   'walk_more' => l.obsWalkMore,
