@@ -1557,6 +1557,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportScreenTitle => 'Vet report';
 
   @override
+  String get reportSharePdf => 'Send PDF';
+
+  @override
+  String get reportPrint => 'Print';
+
+  @override
   String reportTitle(String name) {
     return '$name\'s glucose report';
   }

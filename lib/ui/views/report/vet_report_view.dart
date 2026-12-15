@@ -28,8 +28,7 @@ final shareLinksProvider = FutureProvider.autoDispose
     });
 
 /// 수의사에게 보여 줄 리포트. 위에서 기간을 고르고, 가운데 PDF를 보고,
-/// 아래에서 웹 대시보드 링크를 만든다. 한 화면에 할 일은 PDF 하나라
-/// 공유·인쇄는 미리보기 도구줄에 맡긴다.
+/// 아래에서 웹 대시보드 링크를 만든다. PDF 공유·인쇄는 앱바 아이콘에 둔다.
 class VetReportView extends ConsumerStatefulWidget {
   final int initialDays;
   const VetReportView({super.key, this.initialDays = 14});
@@ -43,6 +42,20 @@ class _VetReportViewState extends ConsumerState<VetReportView> {
       ? widget.initialDays
       : 14;
 
+  String _fileName(Pet pet) =>
+      'mettie-${pet.name}-${DateFormat('yyyyMMdd').format(DateTime.now())}.pdf';
+
+  Future<Uint8List> _bytes(Pet pet, List<Record> records) async {
+    final l = context.l10n;
+    final report = VetReport.build(
+      pet: pet,
+      allRecords: records,
+      now: DateTime.now(),
+      days: _days,
+    );
+    return buildVetReportPdf(report, l, fonts: await loadVetReportFonts(l));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -55,6 +68,35 @@ class _VetReportViewState extends ConsumerState<VetReportView> {
         backgroundColor: kSurface,
         surfaceTintColor: Colors.transparent,
         title: Text(l.reportScreenTitle, style: const TextStyle(fontSize: 16)),
+        actions: pet == null
+            ? null
+            : [
+                IconButton(
+                  tooltip: l.reportPrint,
+                  icon: const Icon(
+                    LucideIcons.printer,
+                    size: 20,
+                    color: kCharcoal,
+                  ),
+                  onPressed: () => Printing.layoutPdf(
+                    name: _fileName(pet),
+                    onLayout: (_) => _bytes(pet, records),
+                  ),
+                ),
+                IconButton(
+                  tooltip: l.reportSharePdf,
+                  icon: const Icon(
+                    LucideIcons.share2,
+                    size: 20,
+                    color: kCharcoal,
+                  ),
+                  onPressed: () async => Printing.sharePdf(
+                    bytes: await _bytes(pet, records),
+                    filename: _fileName(pet),
+                  ),
+                ),
+                const SizedBox(width: 4),
+              ],
       ),
       body: pet == null
           ? Center(
@@ -125,8 +167,8 @@ class _Preview extends StatelessWidget {
       canChangePageFormat: false,
       canChangeOrientation: false,
       canDebug: false,
-      allowPrinting: true,
-      allowSharing: true,
+      // 공유·인쇄는 앱바 아이콘으로 옮겨 미리보기 아래 파란 도구줄을 없앤다
+      useActions: false,
       pdfFileName: 'mettie-${pet.name}-$stamp.pdf',
       scrollViewDecoration: const BoxDecoration(color: kSurface),
       pdfPreviewPageDecoration: const BoxDecoration(

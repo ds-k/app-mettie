@@ -452,6 +452,8 @@
   "communityPostHidden": "通報により非表示になった投稿です。自分だけが見られます。",
   "reportEntry": "獣医さん用レポート",
   "reportScreenTitle": "獣医さん用レポート",
+  "reportSharePdf": "PDFを送る",
+  "reportPrint": "印刷",
   "reportTitle": "{name}の血糖レポート",
   "reportBrand": "Mettie・獣医さん相談用",
   "reportPeriod": "{from}〜{to}・{days}日間",

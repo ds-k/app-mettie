@@ -1514,6 +1514,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reportScreenTitle => '獣医さん用レポート';
 
   @override
+  String get reportSharePdf => 'PDFを送る';
+
+  @override
+  String get reportPrint => '印刷';
+
+  @override
   String reportTitle(String name) {
     return '$nameの血糖レポート';
   }

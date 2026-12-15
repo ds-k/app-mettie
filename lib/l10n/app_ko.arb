@@ -940,6 +940,8 @@
   "communityPostHidden": "신고가 쌓여 숨겨진 글이에요. 나만 볼 수 있어요.",
   "reportEntry": "수의사용 리포트",
   "reportScreenTitle": "수의사용 리포트",
+  "reportSharePdf": "PDF 보내기",
+  "reportPrint": "인쇄",
   "reportTitle": "{name} 혈당 리포트",
   "@reportTitle": {"placeholders": {"name": {"type": "String"}}},
   "reportBrand": "메티 · 수의사 상담용",

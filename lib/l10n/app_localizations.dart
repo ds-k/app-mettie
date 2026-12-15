@@ -2812,6 +2812,18 @@ abstract class AppLocalizations {
   /// **'수의사용 리포트'**
   String get reportScreenTitle;
 
+  /// No description provided for @reportSharePdf.
+  ///
+  /// In ko, this message translates to:
+  /// **'PDF 보내기'**
+  String get reportSharePdf;
+
+  /// No description provided for @reportPrint.
+  ///
+  /// In ko, this message translates to:
+  /// **'인쇄'**
+  String get reportPrint;
+
   /// No description provided for @reportTitle.
   ///
   /// In ko, this message translates to:

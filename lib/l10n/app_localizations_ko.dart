@@ -1520,6 +1520,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reportScreenTitle => '수의사용 리포트';
 
   @override
+  String get reportSharePdf => 'PDF 보내기';
+
+  @override
+  String get reportPrint => '인쇄';
+
+  @override
   String reportTitle(String name) {
     return '$name 혈당 리포트';
   }

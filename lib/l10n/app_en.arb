@@ -452,6 +452,8 @@
   "communityPostHidden": "This post was hidden after reports. Only you can see it.",
   "reportEntry": "Vet report",
   "reportScreenTitle": "Vet report",
+  "reportSharePdf": "Send PDF",
+  "reportPrint": "Print",
   "reportTitle": "{name}'s glucose report",
   "reportBrand": "Mettie · for your vet",
   "reportPeriod": "{from} – {to} · {days} days",
