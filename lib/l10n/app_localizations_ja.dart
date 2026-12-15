@@ -1020,10 +1020,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get selectorDeleteAction => '削除する';
 
   @override
-  String get loginHeadline => 'うちの子の血糖値記録\nスマートなAIガイド';
+  String get loginHeadline => 'うちの子の健康を、\n毎日少しずつ記録';
 
   @override
-  String get loginSubtitle => '手軽な血糖値チェックから日々の記録まで\nMettie AIがお手伝いします。';
+  String get loginSubtitle => '血糖・体重からワクチン・お薬の予定まで記録して、\n病院ではレポートで見せられます。';
 
   @override
   String get loginWithEmail => 'メールで続ける';
@@ -1033,6 +1033,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get loginWithApple => 'Appleで続ける';
+
+  @override
+  String loginTermsNotice(String terms, String privacy) {
+    return '続けると、Mettieの$termsと$privacyに同意したことになります。';
+  }
 
   @override
   String get loginWithGoogle => 'Googleで続ける';
