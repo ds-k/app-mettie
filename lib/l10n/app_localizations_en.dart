@@ -1048,11 +1048,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectorDeleteAction => 'Delete';
 
   @override
-  String get loginHeadline => 'Your pet\'s glucose log,\nwith a smart AI guide';
+  String get loginHeadline => 'Your pet\'s health,\none small log a day';
 
   @override
   String get loginSubtitle =>
-      'From quick glucose checks to daily notes,\nMettie AI is here to help.';
+      'Track glucose, weight, vaccines and meds,\nthen show the vet a clear report.';
 
   @override
   String get loginWithEmail => 'Continue with email';
@@ -1062,6 +1062,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginWithApple => 'Continue with Apple';
+
+  @override
+  String loginTermsNotice(String terms, String privacy) {
+    return 'By continuing, you agree to Mettie\'s $terms and $privacy.';
+  }
 
   @override
   String get loginWithGoogle => 'Continue with Google';

@@ -1021,10 +1021,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get selectorDeleteAction => '삭제하기';
 
   @override
-  String get loginHeadline => '우리 아이 혈당 기록\n스마트한 AI 가이드';
+  String get loginHeadline => '우리 아이 건강,\n매일 조금씩 기록해요';
 
   @override
-  String get loginSubtitle => '간편한 혈당 체크부터 일상 기록까지\nMettie AI가 도와드립니다.';
+  String get loginSubtitle => '혈당·체중부터 접종·약 일정까지 기록하고\n병원에 갈 땐 리포트로 보여주세요.';
 
   @override
   String get loginWithEmail => '이메일로 계속하기';
@@ -1034,6 +1034,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get loginWithApple => 'Apple로 계속하기';
+
+  @override
+  String loginTermsNotice(String terms, String privacy) {
+    return '계속하면 Mettie의 $terms 및 $privacy에 동의하게 됩니다.';
+  }
 
   @override
   String get loginWithGoogle => 'Google로 계속하기';
