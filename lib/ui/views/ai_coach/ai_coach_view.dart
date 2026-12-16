@@ -54,7 +54,16 @@ class _AiCoachViewState extends ConsumerState<AiCoachView> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final pet = ref.watch(currentPetProvider);
-    final state = ref.watch(aiCoachViewModelProvider);
+    // 답변이 스트리밍되는 동안 상태가 계속 바뀌므로, 화면 뼈대는 말풍선 내용이 아닌 값만 본다.
+    // 말풍선 내용은 _BubbleSlot이 자기 메시지만 골라 본다.
+    final state = ref.watch(aiCoachViewModelProvider.select((s) => (
+          status: s.status,
+          quota: s.quota,
+          count: s.messages.length,
+          isGenerating: s.isGenerating,
+          recordsConsidered: s.recordsConsidered,
+          bannerError: s.bannerError,
+        )));
     ref.listen(aiCoachViewModelProvider.select((s) => s.messages), (_, _) => _scrollToEnd());
 
     final quota = state.quota;
@@ -81,20 +90,20 @@ class _AiCoachViewState extends ConsumerState<AiCoachView> {
                         petName: pet.name,
                         records: state.recordsConsidered,
                         quota: quota,
-                        canReset: state.messages.isNotEmpty && !state.isGenerating,
+                        canReset: state.count > 0 && !state.isGenerating,
                         onReset: () => ref.read(aiCoachViewModelProvider.notifier).clearChat(),
                       ),
                       if (state.bannerError != null) _Banner(code: state.bannerError!, quota: quota),
                       Expanded(
-                        child: state.messages.isEmpty
+                        child: state.count == 0
                             ? _Suggestions(diabetic: pet.hasDiabetes, onTap: _send)
                             : ListView.builder(
                                 controller: _scroll,
                                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                                itemCount: state.messages.length,
-                                itemBuilder: (_, i) => _Bubble(
-                                  message: state.messages[i],
-                                  isLast: i == state.messages.length - 1,
+                                itemCount: state.count,
+                                itemBuilder: (_, i) => _BubbleSlot(
+                                  index: i,
+                                  isLast: i == state.count - 1,
                                   generating: state.isGenerating,
                                 ),
                               ),
@@ -325,6 +334,24 @@ class _Suggestions extends StatelessWidget {
   }
 }
 
+/// 대화 목록의 한 칸. 자기 순서의 메시지만 지켜봐서, 답변이 늘어날 때 마지막 말풍선만 다시 그린다.
+/// (뷰모델은 답변 조각마다 마지막 메시지만 새로 만들고 나머지는 같은 객체를 그대로 둔다)
+class _BubbleSlot extends ConsumerWidget {
+  final int index;
+  final bool isLast;
+  final bool generating;
+
+  const _BubbleSlot({required this.index, required this.isLast, required this.generating});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final message = ref.watch(aiCoachViewModelProvider
+        .select((s) => index < s.messages.length ? s.messages[index] : null));
+    if (message == null) return const SizedBox.shrink();
+    return _Bubble(message: message, isLast: isLast, generating: generating);
+  }
+}
+
 class _Bubble extends ConsumerWidget {
   final ChatMessage message;
   final bool isLast;
@@ -335,7 +362,7 @@ class _Bubble extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final maxWidth = MediaQuery.of(context).size.width * 0.8;
+    final maxWidth = MediaQuery.sizeOf(context).width * 0.8;
 
     if (message.fromUser) {
       return Align(
@@ -470,7 +497,7 @@ class _InputBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final keyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     return Container(
       // 키보드가 닫혀 있으면 떠 있는 하단 탭에 가리지 않게 띄운다
       padding: EdgeInsets.fromLTRB(16, 8, 16, keyboardOpen ? 12 : 112),
