@@ -1198,10 +1198,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get consentBody => 'AIコーチは回答を作成するため、以下の情報をAnthropic（米国）のAIサービスに送信します。';
 
   @override
-  String get consentItemPet => 'ペットのプロフィールと糖尿病の管理計画';
+  String get consentItemPet => 'ペットのプロフィール（持病の情報と糖尿病の管理計画を含む）';
 
   @override
-  String get consentItemRecords => '直近14日間の記録（血糖値、インスリン、食事、体重、観察・メモ）';
+  String get consentItemRecords =>
+      '直近14日間の記録（血糖値、インスリン、食事、体重、観察・メモ）とケア予定（ワクチン、寄生虫予防、投薬、通院）';
 
   @override
   String get consentItemQuestion => '入力した質問';

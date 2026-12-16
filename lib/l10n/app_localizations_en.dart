@@ -1234,11 +1234,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'To write answers, AI Coach sends the following to Anthropic\'s AI service (United States).';
 
   @override
-  String get consentItemPet => 'Your pet\'s profile and diabetes care plan';
+  String get consentItemPet =>
+      'Your pet\'s profile, including health conditions and the diabetes care plan';
 
   @override
   String get consentItemRecords =>
-      'Records from the last 14 days (glucose, insulin, meals, weight, observations and notes)';
+      'Records from the last 14 days (glucose, insulin, meals, weight, observations and notes) and the care schedule (vaccines, parasite prevention, medication, vet visits)';
 
   @override
   String get consentItemQuestion => 'The questions you type';

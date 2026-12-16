@@ -2239,13 +2239,13 @@ abstract class AppLocalizations {
   /// No description provided for @consentItemPet.
   ///
   /// In ko, this message translates to:
-  /// **'반려동물 프로필과 당뇨 관리 계획'**
+  /// **'반려동물 프로필 (질환 정보와 당뇨 관리 계획 포함)'**
   String get consentItemPet;
 
   /// No description provided for @consentItemRecords.
   ///
   /// In ko, this message translates to:
-  /// **'최근 14일 기록 (혈당, 인슐린, 식사, 체중, 관찰·메모)'**
+  /// **'최근 14일 기록 (혈당, 인슐린, 식사, 체중, 관찰·메모)과 접종·구충·투약·병원 일정'**
   String get consentItemRecords;
 
   /// No description provided for @consentItemQuestion.
