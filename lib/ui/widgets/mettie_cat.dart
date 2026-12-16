@@ -14,7 +14,7 @@ Widget mettieCatFlight(
   BuildContext fromHeroContext,
   BuildContext toHeroContext,
 ) {
-  return Image.asset(MettieCat.asset, fit: BoxFit.contain);
+  return Image.asset(MettieCat.asset, fit: BoxFit.fill);
 }
 
 /// 스플래시·로그인에서 움직이는 메티 고양이.
@@ -24,7 +24,11 @@ Widget mettieCatFlight(
 /// - 누르면 다시 뛴다.
 /// - 기기에서 '동작 줄이기'를 켠 사람에게는 움직이지 않는 그림만 보여 준다.
 ///
-/// 그림은 assets/icons/mettie_logo.png (705×564). 눈 위치는 그 그림 기준 좌표다.
+/// 그림은 assets/icons/mettie_cat.png (769×628): mettie_logo.png(705×564) 둘레에
+/// 투명 여백 32px을 둔 것이다. 고양이 볼·귀·꼬리가 그림 테두리에 딱 붙어 있으면
+/// 아이폰에서 그릴 때 맨 끝이 조금 깎여 잘린 것처럼 보이기 때문이다.
+/// [width]는 여백을 뺀 고양이 자체의 너비이고, 위젯은 둘레 여백만큼 더 크다
+/// ([padFor]).
 class MettieCat extends StatefulWidget {
   final double width;
 
@@ -53,8 +57,14 @@ class MettieCat extends StatefulWidget {
     this.onIntroDone,
   });
 
-  static const String asset = 'assets/icons/mettie_logo.png';
+  static const String asset = 'assets/icons/mettie_cat.png';
   static const double aspect = 564 / 705;
+
+  /// 그림 안에서 고양이 둘레의 투명 여백 (원본 705px 기준 32px)
+  static const double _padRatio = 32 / 705;
+
+  /// 너비 [width]인 고양이를 그릴 때 위젯 둘레에 붙는 여백 (논리 픽셀)
+  static double padFor(double width) => width * _padRatio;
 
   @override
   State<MettieCat> createState() => _MettieCatState();
@@ -149,6 +159,9 @@ class _MettieCatState extends State<MettieCat> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final w = widget.width;
     final h = w * MettieCat.aspect;
+    final pad = MettieCat.padFor(w);
+    final boxW = w + pad * 2;
+    final boxH = h + pad * 2;
     final shadowH = w * 0.07;
     return GestureDetector(
       onTap: widget.hopOnTap ? _tap : null,
@@ -167,15 +180,15 @@ class _MettieCatState extends State<MettieCat> with TickerProviderStateMixin {
               ? 0.10 * (1 - 0.6 * airborne)
               : 0.10 * airborne;
           return SizedBox(
-            // 그림 크기는 그대로 두고, 그림자는 그림 아래 여백에 그린다
-            width: w,
-            height: h,
+            // 고양이 둘레에 여백을 두고, 그림자는 발 아래에 그린다
+            width: boxW,
+            height: boxH,
             child: Stack(
               clipBehavior: Clip.none,
               alignment: Alignment.bottomCenter,
               children: [
                 Positioned(
-                  bottom: -shadowH * 0.55,
+                  bottom: pad - shadowH * 0.55,
                   child: Opacity(
                     opacity: shadowOpacity,
                     child: Container(
@@ -193,21 +206,22 @@ class _MettieCatState extends State<MettieCat> with TickerProviderStateMixin {
                 Transform.translate(
                   offset: Offset(0, -lift),
                   child: Transform(
-                    alignment: Alignment.bottomCenter,
+                    // 발끝을 기준으로 웅크리고 늘어난다
+                    alignment: Alignment(0, 2 * (pad + h) / boxH - 1),
                     transform: Matrix4.diagonal3Values(
                       pose.scaleX,
                       pose.scaleY * breath,
                       1,
                     ),
                     child: SizedBox(
-                      width: w,
-                      height: h,
+                      width: boxW,
+                      height: boxH,
                       child: CustomPaint(
                         foregroundPainter: _EyelidPainter(_blink.value),
                         child: Image.asset(
                           MettieCat.asset,
-                          width: w,
-                          height: h,
+                          width: boxW,
+                          height: boxH,
                           fit: BoxFit.fill,
                           gaplessPlayback: true,
                         ),
@@ -273,17 +287,17 @@ class _EyelidPainter extends CustomPainter {
 
   _EyelidPainter(this.closed);
 
-  // mettie_logo.png(705×564) 기준 눈 영역 (여유 2px 포함)
+  // mettie_cat.png(769×628, 둘레 여백 32px 포함) 기준 눈 영역 (여유 2px 포함)
   static const _eyes = [
-    Rect.fromLTRB(42, 99, 90, 149),
-    Rect.fromLTRB(123, 103, 171, 152),
+    Rect.fromLTRB(74, 131, 122, 181),
+    Rect.fromLTRB(155, 135, 203, 184),
   ];
 
   @override
   void paint(Canvas canvas, Size size) {
     if (closed <= 0) return;
-    final sx = size.width / 705;
-    final sy = size.height / 564;
+    final sx = size.width / 769;
+    final sy = size.height / 628;
     final paint = Paint()..color = Colors.black;
     for (final e in _eyes) {
       final r = Rect.fromLTRB(

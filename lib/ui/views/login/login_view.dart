@@ -101,7 +101,8 @@ class _LoginViewState extends ConsumerState<LoginView>
                                     ),
                                   ),
                                 ),
-                                const SizedBox(height: 28),
+                                // 고양이 둘레 투명 여백만큼 빼서 발끝과 제목 사이를 28로 맞춘다
+                                SizedBox(height: 28 - MettieCat.padFor(80)),
                                 _rise(
                                   0.32,
                                   Text(
