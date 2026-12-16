@@ -245,7 +245,8 @@ class _RecordEntryBottomSheetState
     final pet = ref.watch(currentPetProvider);
     if (pet == null) return const SizedBox.shrink();
     final records = ref.watch(recordsStreamProvider).value ?? const <Record>[];
-    final userId = ref.watch(currentUserProvider)?.id ?? '';
+    // 토큰이 갱신될 때마다 User 객체가 새로 오므로 id만 본다
+    final userId = ref.watch(currentUserProvider.select((u) => u?.id)) ?? '';
     final localConflict = _localConflict(records);
     final hasConflict =
         _injectionStatus == 'given' &&
@@ -303,7 +304,7 @@ class _RecordEntryBottomSheetState
                   20,
                   4,
                   20,
-                  24 + MediaQuery.of(context).viewInsets.bottom,
+                  24 + MediaQuery.viewInsetsOf(context).bottom,
                 ),
                 children: [
                   Wrap(

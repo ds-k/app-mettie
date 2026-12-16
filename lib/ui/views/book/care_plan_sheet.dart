@@ -197,7 +197,7 @@ class _CarePlanSheetState extends ConsumerState<CarePlanSheet> {
                   20,
                   8,
                   20,
-                  24 + MediaQuery.of(context).viewInsets.bottom,
+                  24 + MediaQuery.viewInsetsOf(context).bottom,
                 ),
                 children: [
                   _title(l.planDosingTimes),
