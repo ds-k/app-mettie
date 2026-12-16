@@ -1202,10 +1202,11 @@ class AppLocalizationsKo extends AppLocalizations {
       'AI 코치는 답변을 만들기 위해 아래 정보를 Anthropic(미국)의 AI 서비스로 보냅니다.';
 
   @override
-  String get consentItemPet => '반려동물 프로필과 당뇨 관리 계획';
+  String get consentItemPet => '반려동물 프로필 (질환 정보와 당뇨 관리 계획 포함)';
 
   @override
-  String get consentItemRecords => '최근 14일 기록 (혈당, 인슐린, 식사, 체중, 관찰·메모)';
+  String get consentItemRecords =>
+      '최근 14일 기록 (혈당, 인슐린, 식사, 체중, 관찰·메모)과 접종·구충·투약·병원 일정';
 
   @override
   String get consentItemQuestion => '내가 입력한 질문';
