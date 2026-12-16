@@ -970,6 +970,18 @@ abstract class AppLocalizations {
   /// **'{name} 기록 추가'**
   String entryTitle(String name);
 
+  /// No description provided for @entryEditTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'{name} 기록 수정'**
+  String entryEditTitle(String name);
+
+  /// No description provided for @entryGlucoseOutOfRange.
+  ///
+  /// In ko, this message translates to:
+  /// **'{min}~{max} 사이로 입력해 주세요'**
+  String entryGlucoseOutOfRange(int min, int max);
+
   /// No description provided for @entryChangeTime.
   ///
   /// In ko, this message translates to:
@@ -1887,6 +1899,18 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'기록이 삭제되었습니다.'**
   String get rowDeleted;
+
+  /// No description provided for @rowMoreActions.
+  ///
+  /// In ko, this message translates to:
+  /// **'기록 메뉴'**
+  String get rowMoreActions;
+
+  /// No description provided for @rowUpdated.
+  ///
+  /// In ko, this message translates to:
+  /// **'기록을 수정했어요.'**
+  String get rowUpdated;
 
   /// No description provided for @rowFood.
   ///

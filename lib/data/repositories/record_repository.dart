@@ -75,15 +75,25 @@ class RecordRepository {
     }
   }
 
-  Future<Record> updateRecord(Record record) async {
-    final data = record.toJson();
+  /// 기록의 일부 칼럼만 고친다. [changes]에 null을 넣으면 그 칼럼을 비운다.
+  /// 작성자·펫·생성 시각은 바꾸지 않는다.
+  Future<Record> updateRecord(String id, Map<String, Object?> changes) async {
+    final data = Map<String, Object?>.of(changes)
+      ..remove('id')
+      ..remove('pet_id')
+      ..remove('writer_id')
+      ..remove('created_at');
     try {
       final response = await _client
           .from('records')
           .update(data)
-          .eq('id', record.id)
+          .eq('id', id)
           .select()
-          .single();
+          .maybeSingle();
+      // 다른 가족이 먼저 지웠거나 볼 수 없는 기록
+      if (response == null) {
+        throw const AppException(AppErrorCode.recordNotFound);
+      }
       return Record.fromJson(response);
     } on PostgrestException catch (e) {
       throw DuplicateDoseException.tryParse(e) ?? e;

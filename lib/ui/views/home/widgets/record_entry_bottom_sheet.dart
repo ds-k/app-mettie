@@ -12,6 +12,7 @@ import '../../../../data/repositories/auth_repository.dart';
 import '../../../../data/repositories/record_repository.dart';
 import '../../../../domain/dosing.dart';
 import '../../../../domain/glucose.dart';
+import '../../../../domain/record_edit.dart';
 import '../../../../domain/timeline.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../l10n/labels.dart';
@@ -19,23 +20,29 @@ import '../../../view_models/dashboard_view_model.dart';
 import '../../../widgets/status_pill.dart';
 
 /// 빠른 기록 시트를 연다. [initialKinds]로 처음 펼칠 종류를 정할 수 있다.
-Future<void> showRecordEntrySheet(
+/// [editing]을 주면 그 기록을 고치는 화면이 되고, 저장하면 고친 기록을 돌려준다.
+Future<Record?> showRecordEntrySheet(
   BuildContext context, {
   Set<EntryKind>? initialKinds,
+  Record? editing,
 }) {
-  return showModalBottomSheet(
+  return showModalBottomSheet<Record>(
     context: context,
     useRootNavigator: true,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => RecordEntryBottomSheet(initialKinds: initialKinds),
+    builder: (_) =>
+        RecordEntryBottomSheet(initialKinds: initialKinds, editing: editing),
   );
 }
 
 class RecordEntryBottomSheet extends ConsumerStatefulWidget {
   final Set<EntryKind>? initialKinds;
 
-  const RecordEntryBottomSheet({super.key, this.initialKinds});
+  /// 고칠 기록. 있으면 종류를 바꿀 수 없고, 저장하면 이 기록을 UPDATE한다.
+  final Record? editing;
+
+  const RecordEntryBottomSheet({super.key, this.initialKinds, this.editing});
 
   @override
   ConsumerState<RecordEntryBottomSheet> createState() =>
@@ -75,18 +82,55 @@ class _RecordEntryBottomSheetState
     _notes,
   ];
 
+  Record? get _editing => widget.editing;
+
+  /// 고치는 사료 기록의 종류 (습식·건식은 한 건씩 저장되어 한 칸만 보여 준다)
+  String get _editingFoodType => _editing?.foodType == 'wet' ? 'wet' : 'dry';
+
   @override
   void initState() {
     super.initState();
     final pet = ref.read(currentPetProvider);
+    final editing = _editing;
+    if (editing != null) {
+      _fillFrom(editing);
+    } else {
+      _initNew(pet);
+    }
+    for (final c in _controllers) {
+      c.addListener(() => setState(() {}));
+    }
+  }
+
+  void _fillFrom(Record r) {
+    // v1.0에는 한 기록에 여러 항목을 함께 저장한 경우도 있어 모두 펼친다
+    _kinds = kindsOf(r);
+    if (_kinds.isEmpty) _kinds = {EntryKind.observation};
+    _recordedAt = r.recordedAt;
+    if (r.glucoseValue != null) _glucose.text = '${r.glucoseValue}';
+    if (r.glucoseType != null) _glucoseType = r.glucoseType!;
+    if (r.injectionStatus != null) _injectionStatus = r.injectionStatus!;
+    if (r.insulinDose != null && r.injectionStatus != 'skipped') {
+      _dose.text = _fmt(r.insulinDose!);
+    }
+    _overrideAcknowledged = r.doseOverride;
+    if (r.foodAmountG != null) {
+      (_editingFoodType == 'wet' ? _wet : _dry).text = _fmt(r.foodAmountG!);
+    }
+    if (_kinds.contains(EntryKind.meal) && r.appetite != null) {
+      _appetite = r.appetite!;
+    }
+    if (r.weightKg != null) _weight.text = _fmt(r.weightKg!);
+    _observations.addAll(observationsOf(r));
+    _notes.text = r.notes ?? '';
+  }
+
+  void _initNew(Pet? pet) {
     _kinds = {...?widget.initialKinds};
     if (_kinds.isEmpty) {
       _kinds = {pet?.hasDiabetes == true ? EntryKind.glucose : EntryKind.meal};
     }
     if (pet?.insulinUnitIu != null) _dose.text = _fmt(pet!.insulinUnitIu!);
-    for (final c in _controllers) {
-      c.addListener(() => setState(() {}));
-    }
   }
 
   @override
@@ -104,7 +148,39 @@ class _RecordEntryBottomSheetState
     if (!_kinds.contains(EntryKind.insulin) || _injectionStatus != 'given') {
       return null;
     }
-    return findConflictingDose(records, _recordedAt);
+    return findConflictingDose(records, _recordedAt, excludeId: _editing?.id);
+  }
+
+  /// 범위 안의 혈당 값. 비어 있거나 범위 밖이면 null.
+  int? get _glucoseValue {
+    final v = int.tryParse(_glucose.text);
+    return v != null && isGlucoseInputValid(v) ? v : null;
+  }
+
+  /// 혈당 칸에 값이 있는데 범위 밖이면 저장을 막는다 (오타로 0·5000 같은 값이 들어가지 않게).
+  bool get _glucoseOutOfRange {
+    final v = int.tryParse(_glucose.text);
+    return _kinds.contains(EntryKind.glucose) &&
+        v != null &&
+        !isGlucoseInputValid(v);
+  }
+
+  /// 수정 화면에서 펼친 항목이 모두 저장할 수 있는 값인지
+  bool get _editReady {
+    for (final k in _kinds) {
+      final ok = switch (k) {
+        EntryKind.glucose => _glucoseValue != null,
+        EntryKind.insulin =>
+          _injectionStatus == 'skipped' || double.tryParse(_dose.text) != null,
+        EntryKind.meal =>
+          double.tryParse((_editingFoodType == 'wet' ? _wet : _dry).text) !=
+              null,
+        EntryKind.weight => double.tryParse(_weight.text) != null,
+        EntryKind.observation => true,
+      };
+      if (!ok) return false;
+    }
+    return true;
   }
 
   List<Record> _buildRecords(Pet pet, String userId) {
@@ -117,11 +193,10 @@ class _RecordEntryBottomSheetState
     );
     final out = <Record>[];
 
-    if (_kinds.contains(EntryKind.glucose) &&
-        int.tryParse(_glucose.text) != null) {
+    if (_kinds.contains(EntryKind.glucose) && _glucoseValue != null) {
       out.add(
         base().copyWith(
-          glucoseValue: int.parse(_glucose.text),
+          glucoseValue: _glucoseValue,
           glucoseType: _glucoseType,
           measurementDevice: pet.glucoseMeter,
         ),
@@ -187,7 +262,45 @@ class _RecordEntryBottomSheetState
     return out;
   }
 
+  Future<void> _saveEdit(Record original) async {
+    final patch = recordEditPatch(
+      original,
+      recordedAt: _recordedAt,
+      kinds: _kinds,
+      glucose: _glucoseValue,
+      glucoseType: _glucoseType,
+      insulinDose: double.tryParse(_dose.text),
+      injectionStatus: _injectionStatus,
+      doseOverride: _overrideAcknowledged,
+      foodAmountG: double.tryParse(
+        (_editingFoodType == 'wet' ? _wet : _dry).text,
+      ),
+      appetite: _appetite,
+      weightKg: double.tryParse(_weight.text),
+      observations: _observations,
+      notes: _notes.text,
+    );
+    setState(() => _saving = true);
+    try {
+      final updated = await ref
+          .read(recordRepositoryProvider)
+          .updateRecord(original.id, patch);
+      if (mounted) Navigator.of(context).pop(updated);
+    } on DuplicateDoseException catch (e) {
+      setState(() {
+        _serverConflict = e;
+        _overrideAcknowledged = false;
+      });
+    } catch (e) {
+      if (mounted) _snack(errorMessage(context.l10n, e));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   Future<void> _save(Pet pet) async {
+    final editing = _editing;
+    if (editing != null) return _saveEdit(editing);
     final userId = ref.read(currentUserProvider)?.id;
     if (userId == null) return;
     final records = _buildRecords(pet, userId);
@@ -251,8 +364,12 @@ class _RecordEntryBottomSheetState
     final hasConflict =
         _injectionStatus == 'given' &&
         (localConflict != null || _serverConflict != null);
-    final count = _buildRecords(pet, userId).length;
-    final blocked = hasConflict && !_overrideAcknowledged;
+    final editing = _editing != null;
+    final count = editing
+        ? (_editReady ? 1 : 0)
+        : _buildRecords(pet, userId).length;
+    final blocked =
+        (hasConflict && !_overrideAcknowledged) || _glucoseOutOfRange;
 
     final l = context.l10n;
     final kinds = [
@@ -281,7 +398,9 @@ class _RecordEntryBottomSheetState
               child: Row(
                 children: [
                   Text(
-                    l.entryTitle(pet.name),
+                    editing
+                        ? l.entryEditTitle(pet.name)
+                        : l.entryTitle(pet.name),
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
@@ -307,36 +426,42 @@ class _RecordEntryBottomSheetState
                   24 + MediaQuery.viewInsetsOf(context).bottom,
                 ),
                 children: [
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final (kind, label, icon) in kinds)
-                        FilterChip(
-                          avatar: Icon(
-                            icon,
-                            size: 16,
-                            color: _kinds.contains(kind) ? kOnDark : kCharcoal,
+                  // 고칠 때는 종류를 바꾸지 않는다 (다른 종류는 새 기록으로 남긴다)
+                  if (!editing)
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final (kind, label, icon) in kinds)
+                          FilterChip(
+                            avatar: Icon(
+                              icon,
+                              size: 16,
+                              color: _kinds.contains(kind)
+                                  ? kOnDark
+                                  : kCharcoal,
+                            ),
+                            label: Text(label),
+                            selected: _kinds.contains(kind),
+                            showCheckmark: false,
+                            selectedColor: kInk,
+                            backgroundColor: kCanvas,
+                            labelStyle: TextStyle(
+                              color: _kinds.contains(kind)
+                                  ? kOnDark
+                                  : kCharcoal,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            side: const BorderSide(color: kHairline),
+                            shape: const StadiumBorder(),
+                            onSelected: (on) => setState(() {
+                              on ? _kinds.add(kind) : _kinds.remove(kind);
+                              _serverConflict = null;
+                            }),
                           ),
-                          label: Text(label),
-                          selected: _kinds.contains(kind),
-                          showCheckmark: false,
-                          selectedColor: kInk,
-                          backgroundColor: kCanvas,
-                          labelStyle: TextStyle(
-                            color: _kinds.contains(kind) ? kOnDark : kCharcoal,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          side: const BorderSide(color: kHairline),
-                          shape: const StadiumBorder(),
-                          onSelected: (on) => setState(() {
-                            on ? _kinds.add(kind) : _kinds.remove(kind);
-                            _serverConflict = null;
-                          }),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
+                      ],
+                    ),
+                  if (!editing) const SizedBox(height: 12),
                   _Tile(
                     child: InkWell(
                       onTap: _pickTime,
@@ -426,7 +551,7 @@ class _RecordEntryBottomSheetState
   // ─── 섹션 ───────────────────────────────────────────────────────────────────
 
   Widget _glucoseSection(Pet pet) {
-    final v = int.tryParse(_glucose.text);
+    final v = _glucoseValue;
     final status = v == null ? null : GlucoseRange.forPet(pet).classify(v);
     final l = context.l10n;
     return _Section(
@@ -439,6 +564,9 @@ class _RecordEntryBottomSheetState
           unit: 'mg/dL',
           decimals: 0,
           maxLength: 3,
+          error: _glucoseOutOfRange
+              ? l.entryGlucoseOutOfRange(kGlucoseInputMin, kGlucoseInputMax)
+              : null,
         ),
         const SizedBox(height: 10),
         _ChoiceRow(
@@ -531,35 +659,37 @@ class _RecordEntryBottomSheetState
 
   Widget _mealSection(Pet pet) {
     final l = context.l10n;
+    final wet = _NumberField(
+      controller: _wet,
+      label: l.foodWet,
+      unit: 'g',
+      decimals: 1,
+      maxLength: 5,
+      hint: pet.defaultFoodWet,
+    );
+    final dry = _NumberField(
+      controller: _dry,
+      label: l.foodDry,
+      unit: 'g',
+      decimals: 1,
+      maxLength: 5,
+      hint: pet.defaultFoodDry,
+    );
     return _Section(
       title: l.kindMeal,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: _NumberField(
-                controller: _wet,
-                label: l.foodWet,
-                unit: 'g',
-                decimals: 1,
-                maxLength: 5,
-                hint: pet.defaultFoodWet,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _NumberField(
-                controller: _dry,
-                label: l.foodDry,
-                unit: 'g',
-                decimals: 1,
-                maxLength: 5,
-                hint: pet.defaultFoodDry,
-              ),
-            ),
-          ],
-        ),
+        // 사료는 종류별로 한 건씩 저장되므로, 고칠 때는 그 기록의 칸만 보인다
+        if (_editing != null)
+          _editingFoodType == 'wet' ? wet : dry
+        else
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: wet),
+              const SizedBox(width: 10),
+              Expanded(child: dry),
+            ],
+          ),
         const SizedBox(height: 10),
         _ChoiceRow(
           options: {
@@ -718,6 +848,7 @@ class _NumberField extends StatelessWidget {
   final int decimals;
   final int maxLength;
   final String? hint;
+  final String? error;
 
   const _NumberField({
     required this.controller,
@@ -726,6 +857,7 @@ class _NumberField extends StatelessWidget {
     required this.decimals,
     required this.maxLength,
     this.hint,
+    this.error,
   });
 
   @override
@@ -743,7 +875,11 @@ class _NumberField extends StatelessWidget {
       fontWeight: FontWeight.w600,
       fontFeatures: kTabularFigures,
     ),
-    decoration: _inputDecoration(label, suffix: unit, hint: hint),
+    decoration: _inputDecoration(
+      label,
+      suffix: unit,
+      hint: hint,
+    ).copyWith(errorText: error),
   );
 }
 

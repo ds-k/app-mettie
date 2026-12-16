@@ -514,6 +514,16 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String entryEditTitle(String name) {
+    return '$name 기록 수정';
+  }
+
+  @override
+  String entryGlucoseOutOfRange(int min, int max) {
+    return '$min~$max 사이로 입력해 주세요';
+  }
+
+  @override
   String get entryChangeTime => '시각 변경';
 
   @override
@@ -1007,6 +1017,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get rowDeleted => '기록이 삭제되었습니다.';
+
+  @override
+  String get rowMoreActions => '기록 메뉴';
+
+  @override
+  String get rowUpdated => '기록을 수정했어요.';
 
   @override
   String get rowFood => '사료';
