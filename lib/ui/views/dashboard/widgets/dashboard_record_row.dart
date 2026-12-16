@@ -11,7 +11,14 @@ import '../../../../data/repositories/record_repository.dart';
 class DashboardRecordRow extends ConsumerWidget {
   final Record record;
 
-  const DashboardRecordRow({super.key, required this.record});
+  /// 지운 뒤 부모가 이 줄을 목록에서 빼도록 알린다. 빼지 않으면 Dismissible 오류가 난다.
+  final VoidCallback onDeleted;
+
+  const DashboardRecordRow({
+    super.key,
+    required this.record,
+    required this.onDeleted,
+  });
 
   String _getRecordTitle(AppLocalizations l, Record record) {
     final hour = record.recordedAt.hour;
@@ -101,6 +108,7 @@ class DashboardRecordRow extends ConsumerWidget {
     return Dismissible(
       key: Key(record.id),
       direction: DismissDirection.endToStart,
+      onDismissed: (_) => onDeleted(),
       background: Container(
         color: kBrandError,
         alignment: Alignment.centerRight,
@@ -116,11 +124,17 @@ class DashboardRecordRow extends ConsumerWidget {
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
-                child: Text(context.l10n.commonCancel, style: const TextStyle(color: kSlate)),
+                child: Text(
+                  context.l10n.commonCancel,
+                  style: const TextStyle(color: kSlate),
+                ),
               ),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(true),
-                child: Text(context.l10n.commonDelete, style: const TextStyle(color: kBrandError)),
+                child: Text(
+                  context.l10n.commonDelete,
+                  style: const TextStyle(color: kBrandError),
+                ),
               ),
             ],
           ),
@@ -138,9 +152,9 @@ class DashboardRecordRow extends ConsumerWidget {
           return true;
         } catch (e) {
           if (context.mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(errorMessage(context.l10n, e))));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(errorMessage(context.l10n, e))),
+            );
           }
           return false;
         }

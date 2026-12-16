@@ -10,7 +10,7 @@ import '../../domain/timeline.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/labels.dart';
 import '../view_models/dashboard_view_model.dart';
-import '../views/dashboard/widgets/dashboard_record_row.dart';
+import 'record_detail_sheet.dart';
 import 'status_pill.dart';
 
 String _num(double v) =>
@@ -132,7 +132,7 @@ class TimelineRow extends ConsumerWidget {
     };
 
     return InkWell(
-      onTap: () => _showDetail(context),
+      onTap: () => showRecordDetailSheet(context, entry.records),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
         child: Row(
@@ -168,26 +168,6 @@ class TimelineRow extends ConsumerWidget {
             ),
             const SizedBox(width: 8),
             badge,
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _showDetail(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      useRootNavigator: true,
-      backgroundColor: kCanvas,
-      showDragHandle: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(kRadiusXl)),
-      ),
-      builder: (_) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final r in entry.records) DashboardRecordRow(record: r),
           ],
         ),
       ),
