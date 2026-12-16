@@ -35,7 +35,9 @@ class _TrendsPaneState extends ConsumerState<TrendsPane> {
   Widget build(BuildContext context) {
     final pet = ref.watch(currentPetProvider);
     final records = ref.watch(recordsStreamProvider).value ?? const <Record>[];
-    final now = ref.watch(clockProvider).value ?? DateTime.now();
+    // 기간 끝은 정시마다만 옮긴다. 매분 다시 그리면 500건 타임라인과 그래프를 매분 다시 계산한다.
+    ref.watch(hourClockProvider);
+    final now = DateTime.now();
 
     final l = context.l10n;
     if (pet == null) {

@@ -83,3 +83,21 @@ final clockProvider = StreamProvider<DateTime>((ref) async* {
   yield DateTime.now();
   yield* Stream.periodic(const Duration(minutes: 1), (_) => DateTime.now());
 });
+
+/// 정시마다 한 번 바뀌는 현재 시각(분·초는 0).
+/// 화면 전체가 매분 다시 그려지지 않도록, 분 단위가 필요 없는 화면은 이것을 구독하고
+/// 계산에는 `DateTime.now()`를 쓴다. 남은 시간처럼 분 단위 표시는 그 위젯만 [clockProvider]를 구독한다.
+final hourClockProvider = Provider<DateTime>((ref) {
+  return ref.watch(
+    clockProvider.select((c) {
+      final n = c.value ?? DateTime.now();
+      return DateTime(n.year, n.month, n.day, n.hour);
+    }),
+  );
+});
+
+/// 날짜가 바뀔 때만 바뀌는 오늘 날짜(자정).
+final todayProvider = Provider<DateTime>((ref) {
+  final h = ref.watch(hourClockProvider);
+  return DateTime(h.year, h.month, h.day);
+});
