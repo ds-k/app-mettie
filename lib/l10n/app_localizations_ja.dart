@@ -514,6 +514,16 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String entryEditTitle(String name) {
+    return '$nameの記録を編集';
+  }
+
+  @override
+  String entryGlucoseOutOfRange(int min, int max) {
+    return '$min〜$maxの範囲で入力してください';
+  }
+
+  @override
   String get entryChangeTime => '時刻を変更';
 
   @override
@@ -1006,6 +1016,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rowDeleted => '記録を削除しました。';
+
+  @override
+  String get rowMoreActions => '記録メニュー';
+
+  @override
+  String get rowUpdated => '記録を修正しました。';
 
   @override
   String get rowFood => 'フード';

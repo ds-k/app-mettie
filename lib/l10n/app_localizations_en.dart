@@ -522,6 +522,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String entryEditTitle(String name) {
+    return 'Edit record for $name';
+  }
+
+  @override
+  String entryGlucoseOutOfRange(int min, int max) {
+    return 'Enter a value from $min to $max';
+  }
+
+  @override
   String get entryChangeTime => 'Change time';
 
   @override
@@ -1034,6 +1044,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rowDeleted => 'Record deleted.';
+
+  @override
+  String get rowMoreActions => 'Record options';
+
+  @override
+  String get rowUpdated => 'Record updated.';
 
   @override
   String get rowFood => 'Food';

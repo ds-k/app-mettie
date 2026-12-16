@@ -423,6 +423,10 @@
       }
     }
   },
+  "entryEditTitle": "{name} 기록 수정",
+  "@entryEditTitle": {"placeholders": {"name": {"type": "String"}}},
+  "entryGlucoseOutOfRange": "{min}~{max} 사이로 입력해 주세요",
+  "@entryGlucoseOutOfRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
   "entryChangeTime": "시각 변경",
   "entryGlucoseField": "혈당",
   "entryInsulinUnset": "인슐린 미설정",
@@ -713,6 +717,8 @@
   "rowDeleteTitle": "기록 삭제",
   "rowDeleteBody": "이 기록을 정말 삭제하시겠습니까?\n삭제된 기록은 다시 복구할 수 없습니다.",
   "rowDeleted": "기록이 삭제되었습니다.",
+  "rowMoreActions": "기록 메뉴",
+  "rowUpdated": "기록을 수정했어요.",
   "rowFood": "사료",
   "selectorTitle": "반려동물 선택",
   "selectorEmpty": "등록된 반려동물이 없습니다.",

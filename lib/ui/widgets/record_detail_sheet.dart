@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../data/models/record.dart';
+import '../../l10n/l10n.dart';
 import '../views/dashboard/widgets/dashboard_record_row.dart';
+import '../views/home/widgets/record_entry_bottom_sheet.dart';
 
 /// 기록 상세 시트를 연다 (타임라인 한 줄, AI 코치 근거 칩).
 /// 밀어서 지운 기록은 시트에서 바로 빼고, 다 지우면 시트를 닫는다.
+/// 각 줄의 메뉴에서 기록을 고치거나 지울 수 있다.
 Future<void> showRecordDetailSheet(BuildContext context, List<Record> records) {
   return showModalBottomSheet(
     context: context,
@@ -38,6 +41,18 @@ class _RecordDetailSheetState extends State<RecordDetailSheet> {
     if (_records.isEmpty) Navigator.of(context).pop();
   }
 
+  Future<void> _edit(Record record) async {
+    final updated = await showRecordEntrySheet(context, editing: record);
+    if (updated == null || !mounted) return;
+    setState(() {
+      final i = _records.indexWhere((r) => r.id == record.id);
+      if (i >= 0) _records[i] = updated;
+    });
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.l10n.rowUpdated)));
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -49,6 +64,7 @@ class _RecordDetailSheetState extends State<RecordDetailSheet> {
               key: ValueKey(r.id),
               record: r,
               onDeleted: () => _remove(r),
+              onEdit: () => _edit(r),
             ),
         ],
       ),

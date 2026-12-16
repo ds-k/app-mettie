@@ -14,11 +14,61 @@ class DashboardRecordRow extends ConsumerWidget {
   /// 지운 뒤 부모가 이 줄을 목록에서 빼도록 알린다. 빼지 않으면 Dismissible 오류가 난다.
   final VoidCallback onDeleted;
 
+  /// 메뉴의 '수정'을 눌렀을 때. 없으면 메뉴에 삭제만 보인다.
+  final VoidCallback? onEdit;
+
   const DashboardRecordRow({
     super.key,
     required this.record,
     required this.onDeleted,
+    this.onEdit,
   });
+
+  /// 삭제를 확인받고 서버에서 지운다. 지웠으면 true.
+  Future<bool> _confirmAndDelete(BuildContext context, WidgetRef ref) async {
+    final bool? confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.rowDeleteTitle),
+        content: Text(context.l10n.rowDeleteBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(
+              context.l10n.commonCancel,
+              style: const TextStyle(color: kSlate),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(
+              context.l10n.commonDelete,
+              style: const TextStyle(color: kBrandError),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirm != true) return false;
+
+    try {
+      await ref.read(recordRepositoryProvider).deleteRecord(record.id);
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.rowDeleted)));
+      }
+      return true;
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(errorMessage(context.l10n, e))));
+      }
+      return false;
+    }
+  }
 
   String _getRecordTitle(AppLocalizations l, Record record) {
     final hour = record.recordedAt.hour;
@@ -115,50 +165,7 @@ class DashboardRecordRow extends ConsumerWidget {
         padding: const EdgeInsets.only(right: 20),
         child: const Icon(LucideIcons.trash2, color: kOnDark),
       ),
-      confirmDismiss: (direction) async {
-        final bool? confirm = await showDialog<bool>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: Text(context.l10n.rowDeleteTitle),
-            content: Text(context.l10n.rowDeleteBody),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                child: Text(
-                  context.l10n.commonCancel,
-                  style: const TextStyle(color: kSlate),
-                ),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(true),
-                child: Text(
-                  context.l10n.commonDelete,
-                  style: const TextStyle(color: kBrandError),
-                ),
-              ),
-            ],
-          ),
-        );
-
-        if (confirm != true) return false;
-
-        try {
-          await ref.read(recordRepositoryProvider).deleteRecord(record.id);
-          if (context.mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(context.l10n.rowDeleted)));
-          }
-          return true;
-        } catch (e) {
-          if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(errorMessage(context.l10n, e))),
-            );
-          }
-          return false;
-        }
-      },
+      confirmDismiss: (_) => _confirmAndDelete(context, ref),
       child: Container(
         color: Colors.transparent,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -255,6 +262,48 @@ class DashboardRecordRow extends ConsumerWidget {
                     ),
                 ],
               ),
+            ),
+            // 밀어서 지우기는 잘 안 보여서, 수정·삭제를 메뉴로도 꺼내 둔다
+            PopupMenuButton<String>(
+              tooltip: context.l10n.rowMoreActions,
+              icon: const Icon(LucideIcons.ellipsisVertical, color: kSlate),
+              onSelected: (action) async {
+                if (action == 'edit') {
+                  onEdit?.call();
+                } else if (await _confirmAndDelete(context, ref)) {
+                  onDeleted();
+                }
+              },
+              itemBuilder: (context) => [
+                if (onEdit != null)
+                  PopupMenuItem(
+                    value: 'edit',
+                    child: Row(
+                      children: [
+                        const Icon(LucideIcons.pencil, size: 18, color: kInk),
+                        const SizedBox(width: 10),
+                        Text(context.l10n.commonEdit),
+                      ],
+                    ),
+                  ),
+                PopupMenuItem(
+                  value: 'delete',
+                  child: Row(
+                    children: [
+                      const Icon(
+                        LucideIcons.trash2,
+                        size: 18,
+                        color: kBrandError,
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        context.l10n.commonDelete,
+                        style: const TextStyle(color: kBrandError),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ],
         ),
