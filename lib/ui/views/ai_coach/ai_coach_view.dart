@@ -13,7 +13,7 @@ import '../../../l10n/l10n.dart';
 import '../../view_models/ai_coach_view_model.dart';
 import '../../view_models/dashboard_view_model.dart';
 import '../../widgets/pet_app_bar.dart';
-import '../dashboard/widgets/dashboard_record_row.dart';
+import '../../widgets/record_detail_sheet.dart';
 
 /// AI 코치: 서버 함수(ai-coach)를 거쳐 Claude가 펫 기록을 근거로 답한다.
 class AiCoachView extends ConsumerStatefulWidget {
@@ -435,13 +435,7 @@ class _RefChip extends ConsumerWidget {
         final records = widgetRef.read(recordsStreamProvider).value ?? const <Record>[];
         final record = records.where((r) => r.id == ref.recordId).firstOrNull;
         if (record == null) return;
-        showModalBottomSheet(
-          context: context,
-          useRootNavigator: true,
-          backgroundColor: kCanvas,
-          showDragHandle: true,
-          builder: (_) => SafeArea(child: DashboardRecordRow(record: record)),
-        );
+        showRecordDetailSheet(context, [record]);
       },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
