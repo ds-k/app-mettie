@@ -466,6 +466,10 @@ class _LatestGlucoseCard extends StatelessWidget {
     final delta = compare == null
         ? null
         : latest.glucoseValue! - compare.glucoseValue!;
+    // 어제와 같으면 "−0" 대신 "±0"
+    final deltaText = delta == null
+        ? null
+        : '${delta > 0 ? '+' : (delta < 0 ? '−' : '±')}${delta.abs()}';
 
     return SectionCard(
       child: Column(
@@ -506,13 +510,11 @@ class _LatestGlucoseCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              if (delta != null)
+              if (deltaText != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 5),
                   child: Text(
-                    l.glucoseVsYesterday(
-                      '${delta > 0 ? '+' : '−'}${delta.abs()}',
-                    ),
+                    l.glucoseVsYesterday(deltaText),
                     style: const TextStyle(
                       color: kSlate,
                       fontSize: 12,
