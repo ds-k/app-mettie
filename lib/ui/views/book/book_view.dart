@@ -65,7 +65,9 @@ class _CareScheduleCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final schedules = ref.watch(careSchedulesProvider).value ?? const [];
     final logs = ref.watch(careLogsProvider).value ?? const [];
-    final now = ref.watch(clockProvider).value ?? DateTime.now();
+    // 일정은 날짜 단위라 날짜가 바뀔 때만 다시 그린다
+    ref.watch(todayProvider);
+    final now = DateTime.now();
     final l = context.l10n;
 
     return SectionCard(

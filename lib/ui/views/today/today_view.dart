@@ -35,7 +35,10 @@ class TodayView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final pets = ref.watch(petsProvider).value ?? const [];
     final pet = ref.watch(currentPetProvider);
-    final now = ref.watch(clockProvider).value ?? DateTime.now();
+    // 화면 전체는 정시마다만 다시 그린다 (저혈당 12시간·날짜 바뀜 반영).
+    // 남은 시간처럼 분 단위 표시는 그 카드만 clockProvider를 구독한다.
+    ref.watch(hourClockProvider);
+    final now = DateTime.now();
 
     if (pet == null) {
       return const Scaffold(
@@ -59,7 +62,7 @@ class TodayView extends ConsumerWidget {
       for (final other in pets.where(
         (p) => p.id != pet.id && p.hasDiabetes && p.dosingTimes.isNotEmpty,
       ))
-        _OtherPetDose(pet: other, now: now),
+        _OtherPetDose(pet: other),
       if (schedules != null) ...[
         if (schedules.isEmpty)
           _CareEmptyCard(petId: pet.id)
@@ -108,7 +111,7 @@ class TodayView extends ConsumerWidget {
       if (pet.dosingTimes.isEmpty)
         _SetupPlanCard(pet: pet)
       else
-        _NextDoseCard(pet: pet, records: records, now: now),
+        _NextDoseCard(pet: pet, records: records),
       if (latestGlucose != null)
         _LatestGlucoseCard(
           pet: pet,
@@ -246,15 +249,11 @@ class _SetupPlanCard extends StatelessWidget {
 class _NextDoseCard extends ConsumerWidget {
   final Pet pet;
   final List<Record> records;
-  final DateTime now;
-  const _NextDoseCard({
-    required this.pet,
-    required this.records,
-    required this.now,
-  });
+  const _NextDoseCard({required this.pet, required this.records});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final now = ref.watch(clockProvider).value ?? DateTime.now();
     final l = context.l10n;
     final next = nextDose(pet.dosingTimes, records, now)!;
     final today = doseSlotsFor(now, pet.dosingTimes, records, now);
@@ -543,11 +542,11 @@ class _LatestGlucoseCard extends StatelessWidget {
 
 class _OtherPetDose extends ConsumerWidget {
   final Pet pet;
-  final DateTime now;
-  const _OtherPetDose({required this.pet, required this.now});
+  const _OtherPetDose({required this.pet});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final now = ref.watch(clockProvider).value ?? DateTime.now();
     final records =
         ref.watch(petRecordsProvider(pet.id)).value ?? const <Record>[];
     final next = nextDose(pet.dosingTimes, records, now);
