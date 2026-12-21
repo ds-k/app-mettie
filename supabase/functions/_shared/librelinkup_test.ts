@@ -166,6 +166,13 @@ Deno.test("토큰 암호화는 되돌릴 수 있고 매번 다르다", async () 
   await assertRejects(() => decryptToken(otherKey, a));
 });
 
+Deno.test("32자 이상 문자열 키도 쓸 수 있고, 짧은 키는 막는다", async () => {
+  const passphrase = "x7Qp-long-random-passphrase-for-tests-0001";
+  const ct = await encryptToken(passphrase, "tok");
+  assertEquals(await decryptToken(passphrase, ct), "tok");
+  await assertRejects(() => encryptToken("short", "tok"));
+});
+
 Deno.test("이메일 가리기", () => {
   assertEquals(maskEmail("daeseong@gmail.com"), "da***@gmail.com");
   assertEquals(maskEmail("a@x.io"), "a***@x.io");
