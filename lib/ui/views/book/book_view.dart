@@ -6,11 +6,14 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../data/constants/veterinary_guidelines.dart';
+import '../../../data/models/cgm.dart';
 import '../../../data/models/pet.dart';
 import '../../../data/models/record.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../view_models/care_view_model.dart';
+import '../../view_models/cgm_view_model.dart';
+import '../../widgets/cgm_widgets.dart';
 import '../../view_models/dashboard_view_model.dart';
 import '../../widgets/care_tile.dart';
 import '../../widgets/section_card.dart';
@@ -40,6 +43,10 @@ class HealthSummaryPane extends ConsumerWidget {
           else
             _StartConditionCard(pet: pet),
           const SizedBox(height: 12),
+          if (pet.hasDiabetes) ...[
+            const _LibreLinkCard(),
+            const SizedBox(height: 12),
+          ],
           _CareScheduleCard(petId: pet.id),
           const SizedBox(height: 12),
         ],
@@ -366,6 +373,33 @@ class _StartConditionCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// 리브레 연결로 가는 카드. 연결돼 있으면 마지막으로 받은 때, 다시 연결이 필요하면 그 말을 보여 준다.
+class _LibreLinkCard extends ConsumerWidget {
+  const _LibreLinkCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final c = ref.watch(cgmConnectionProvider).value;
+    final now = ref.watch(clockProvider).value ?? DateTime.now();
+    final subtitle = switch (c) {
+      null => l.cgmLinkHintOff,
+      CgmConnection(status: CgmConnectionStatus.reauthRequired) =>
+        l.cgmStatusReauth,
+      CgmConnection(lastSyncedAt: final t?) => l.cgmLinkHintOn(
+        cgmAgo(l, t, now),
+      ),
+      _ => l.cgmStatusActive,
+    };
+    return _LinkCard(
+      icon: LucideIcons.activity,
+      title: l.cgmLinkTitle,
+      subtitle: subtitle,
+      onTap: () => context.push('/libre'),
     );
   }
 }

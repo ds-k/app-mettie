@@ -11,6 +11,7 @@ import 'package:printing/printing.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../data/models/cgm.dart';
 import '../../../data/models/pet.dart';
 import '../../../data/models/record.dart';
 import '../../../data/models/share_link.dart';
@@ -19,6 +20,7 @@ import '../../../domain/vet_report.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../report/vet_report_pdf.dart';
+import '../../view_models/cgm_view_model.dart';
 import '../../view_models/dashboard_view_model.dart';
 
 /// 펫의 공유 링크 목록 (최신순).
@@ -45,13 +47,18 @@ class _VetReportViewState extends ConsumerState<VetReportView> {
   String _fileName(Pet pet) =>
       'mettie-${pet.name}-${DateFormat('yyyyMMdd').format(DateTime.now())}.pdf';
 
-  Future<Uint8List> _bytes(Pet pet, List<Record> records) async {
+  Future<Uint8List> _bytes(
+    Pet pet,
+    List<Record> records,
+    List<CgmReading> cgm,
+  ) async {
     final l = context.l10n;
     final report = VetReport.build(
       pet: pet,
       allRecords: records,
       now: DateTime.now(),
       days: _days,
+      cgm: cgm,
     );
     return buildVetReportPdf(report, l, fonts: await loadVetReportFonts(l));
   }
@@ -61,6 +68,7 @@ class _VetReportViewState extends ConsumerState<VetReportView> {
     final l = context.l10n;
     final pet = ref.watch(currentPetProvider);
     final records = ref.watch(recordsStreamProvider).value ?? const <Record>[];
+    final cgm = ref.watch(cgmReadingsProvider).value ?? const <CgmReading>[];
 
     return Scaffold(
       backgroundColor: kSurface,
@@ -80,7 +88,7 @@ class _VetReportViewState extends ConsumerState<VetReportView> {
                   ),
                   onPressed: () => Printing.layoutPdf(
                     name: _fileName(pet),
-                    onLayout: (_) => _bytes(pet, records),
+                    onLayout: (_) => _bytes(pet, records, cgm),
                   ),
                 ),
                 IconButton(
@@ -91,7 +99,7 @@ class _VetReportViewState extends ConsumerState<VetReportView> {
                     color: kCharcoal,
                   ),
                   onPressed: () async => Printing.sharePdf(
-                    bytes: await _bytes(pet, records),
+                    bytes: await _bytes(pet, records, cgm),
                     filename: _fileName(pet),
                   ),
                 ),
@@ -127,7 +135,12 @@ class _VetReportViewState extends ConsumerState<VetReportView> {
                   ),
                 ),
                 Expanded(
-                  child: _Preview(pet: pet, records: records, days: _days),
+                  child: _Preview(
+                    pet: pet,
+                    records: records,
+                    cgm: cgm,
+                    days: _days,
+                  ),
                 ),
                 _SharePanel(pet: pet, days: _days),
               ],
@@ -139,10 +152,12 @@ class _VetReportViewState extends ConsumerState<VetReportView> {
 class _Preview extends StatelessWidget {
   final Pet pet;
   final List<Record> records;
+  final List<CgmReading> cgm;
   final int days;
   const _Preview({
     required this.pet,
     required this.records,
+    required this.cgm,
     required this.days,
   });
 
@@ -155,12 +170,15 @@ class _Preview extends StatelessWidget {
       allRecords: records,
       now: now,
       days: days,
+      cgm: cgm,
     );
     final stamp = DateFormat('yyyyMMdd').format(now);
 
     return PdfPreview(
       // 기간이나 기록이 바뀌면 다시 그린다
-      key: ValueKey('$days-${records.length}-${records.firstOrNull?.id}'),
+      key: ValueKey(
+        '$days-${records.length}-${records.firstOrNull?.id}-${cgm.length}',
+      ),
       build: (format) async =>
           buildVetReportPdf(report, l, fonts: await loadVetReportFonts(l)),
       initialPageFormat: PdfPageFormat.a4,

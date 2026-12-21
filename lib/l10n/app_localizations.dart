@@ -3135,6 +3135,354 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'{date}까지 · {count}번 열림'**
   String reportShareStatus(String date, int count);
+
+  /// No description provided for @cgmLinkTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'리브레 연결'**
+  String get cgmLinkTitle;
+
+  /// No description provided for @cgmLinkHintOff.
+  ///
+  /// In ko, this message translates to:
+  /// **'FreeStyle Libre 혈당을 자동으로 받아요'**
+  String get cgmLinkHintOff;
+
+  /// No description provided for @cgmLinkHintOn.
+  ///
+  /// In ko, this message translates to:
+  /// **'연결됨 · {time}'**
+  String cgmLinkHintOn(String time);
+
+  /// No description provided for @cgmScreenTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'리브레 연결'**
+  String get cgmScreenTitle;
+
+  /// No description provided for @cgmIntroTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'리브레 혈당을 메티로 자동으로 받아요'**
+  String get cgmIntroTitle;
+
+  /// No description provided for @cgmIntroBody.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreLink 앱이 LibreLinkUp으로 공유하는 혈당을 메티가 5분마다 받아 와요. 가족 모두 같은 그래프를 봐요.'**
+  String get cgmIntroBody;
+
+  /// No description provided for @cgmStep1Title.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreLink에서 공유하기'**
+  String get cgmStep1Title;
+
+  /// No description provided for @cgmStep1Body.
+  ///
+  /// In ko, this message translates to:
+  /// **'센서를 읽는 폰의 LibreLink 앱 메뉴에서 연결된 앱 > LibreLinkUp을 고르고, 메티에 연결할 이메일로 초대해요.'**
+  String get cgmStep1Body;
+
+  /// No description provided for @cgmStep2Title.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreLinkUp에서 초대 받기'**
+  String get cgmStep2Title;
+
+  /// No description provided for @cgmStep2Body.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreLinkUp 앱을 설치해 그 이메일로 가입하고 초대를 수락해요. 약관 동의도 앱에서 마쳐 주세요.'**
+  String get cgmStep2Body;
+
+  /// No description provided for @cgmStep3Title.
+  ///
+  /// In ko, this message translates to:
+  /// **'메티에서 로그인하기'**
+  String get cgmStep3Title;
+
+  /// No description provided for @cgmStep3Body.
+  ///
+  /// In ko, this message translates to:
+  /// **'아래에 LibreLinkUp 이메일과 비밀번호를 넣으면 바로 연결돼요.'**
+  String get cgmStep3Body;
+
+  /// No description provided for @cgmEmail.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreLinkUp 이메일'**
+  String get cgmEmail;
+
+  /// No description provided for @cgmPassword.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreLinkUp 비밀번호'**
+  String get cgmPassword;
+
+  /// No description provided for @cgmConsent.
+  ///
+  /// In ko, this message translates to:
+  /// **'메티는 Abbott와 관계없는 앱이에요. 리브레 혈당은 관리를 돕는 참고용이고, 인슐린 용량 같은 치료 결정은 수의사와 상의해요. 연결하면 메티 서버가 LibreLinkUp에 로그인해 혈당을 받아 와요. 비밀번호는 저장하지 않아요.'**
+  String get cgmConsent;
+
+  /// No description provided for @cgmConsentCheck.
+  ///
+  /// In ko, this message translates to:
+  /// **'위 내용을 확인했어요'**
+  String get cgmConsentCheck;
+
+  /// No description provided for @cgmConnect.
+  ///
+  /// In ko, this message translates to:
+  /// **'연결하기'**
+  String get cgmConnect;
+
+  /// No description provided for @cgmConnected.
+  ///
+  /// In ko, this message translates to:
+  /// **'연결됐어요. 혈당 {count}개를 받았어요'**
+  String cgmConnected(int count);
+
+  /// No description provided for @cgmChooseTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'누구의 리브레를 연결할까요?'**
+  String get cgmChooseTitle;
+
+  /// No description provided for @cgmChooseHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 LibreLinkUp 계정에 공유한 사람이 여럿이에요'**
+  String get cgmChooseHint;
+
+  /// No description provided for @cgmStatusActive.
+  ///
+  /// In ko, this message translates to:
+  /// **'연결됨'**
+  String get cgmStatusActive;
+
+  /// No description provided for @cgmStatusReauth.
+  ///
+  /// In ko, this message translates to:
+  /// **'다시 연결해 주세요'**
+  String get cgmStatusReauth;
+
+  /// No description provided for @cgmStatusError.
+  ///
+  /// In ko, this message translates to:
+  /// **'잠시 받지 못했어요'**
+  String get cgmStatusError;
+
+  /// No description provided for @cgmReauthHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreLinkUp 로그인이 만료됐어요. 이메일과 비밀번호를 다시 넣어 주세요.'**
+  String get cgmReauthHint;
+
+  /// No description provided for @cgmErrorHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreLinkUp에서 받지 못했어요. 5분 뒤에 다시 받아요.'**
+  String get cgmErrorHint;
+
+  /// No description provided for @cgmSharedBy.
+  ///
+  /// In ko, this message translates to:
+  /// **'{name}님이 공유 중'**
+  String cgmSharedBy(String name);
+
+  /// No description provided for @cgmAccount.
+  ///
+  /// In ko, this message translates to:
+  /// **'계정 {account}'**
+  String cgmAccount(String account);
+
+  /// No description provided for @cgmLastSynced.
+  ///
+  /// In ko, this message translates to:
+  /// **'마지막으로 받은 때 {time}'**
+  String cgmLastSynced(String time);
+
+  /// No description provided for @cgmSyncNow.
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 받기'**
+  String get cgmSyncNow;
+
+  /// No description provided for @cgmSynced.
+  ///
+  /// In ko, this message translates to:
+  /// **'새 혈당 {count}개를 받았어요'**
+  String cgmSynced(int count);
+
+  /// No description provided for @cgmDisconnect.
+  ///
+  /// In ko, this message translates to:
+  /// **'연결 끊기'**
+  String get cgmDisconnect;
+
+  /// No description provided for @cgmDisconnectConfirm.
+  ///
+  /// In ko, this message translates to:
+  /// **'리브레 연결을 끊을까요? 이미 받은 혈당은 남아요.'**
+  String get cgmDisconnectConfirm;
+
+  /// No description provided for @cgmErrInvalidCredentials.
+  ///
+  /// In ko, this message translates to:
+  /// **'이메일이나 비밀번호가 맞지 않아요. LibreLinkUp 앱에 로그인할 때 쓰는 정보를 넣어 주세요.'**
+  String get cgmErrInvalidCredentials;
+
+  /// No description provided for @cgmErrAcceptTerms.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreLinkUp 앱을 열어 약관에 동의한 뒤 다시 시도해 주세요.'**
+  String get cgmErrAcceptTerms;
+
+  /// No description provided for @cgmErrVerifyEmail.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreLinkUp 가입 메일의 인증을 마친 뒤 다시 시도해 주세요.'**
+  String get cgmErrVerifyEmail;
+
+  /// No description provided for @cgmErrNoShared.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 계정에 공유된 리브레가 없어요. LibreLinkUp 앱에서 초대를 수락했는지 확인해 주세요.'**
+  String get cgmErrNoShared;
+
+  /// No description provided for @cgmErrRateLimited.
+  ///
+  /// In ko, this message translates to:
+  /// **'요청이 많아요. 잠시 뒤에 다시 시도해 주세요.'**
+  String get cgmErrRateLimited;
+
+  /// No description provided for @cgmErrUnavailable.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreLinkUp에 연결하지 못했어요. 잠시 뒤에 다시 시도해 주세요.'**
+  String get cgmErrUnavailable;
+
+  /// No description provided for @cgmImportTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreView 파일 가져오기'**
+  String get cgmImportTitle;
+
+  /// No description provided for @cgmImportHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreView 웹사이트에서 내려받은 혈당 CSV 파일로 지난 기록을 한 번에 넣어요.'**
+  String get cgmImportHint;
+
+  /// No description provided for @cgmImportPick.
+  ///
+  /// In ko, this message translates to:
+  /// **'파일 고르기'**
+  String get cgmImportPick;
+
+  /// No description provided for @cgmImportConfirm.
+  ///
+  /// In ko, this message translates to:
+  /// **'{from}부터 {to}까지 혈당 {count}개를 가져올까요?'**
+  String cgmImportConfirm(int count, String from, String to);
+
+  /// No description provided for @cgmImportAction.
+  ///
+  /// In ko, this message translates to:
+  /// **'가져오기'**
+  String get cgmImportAction;
+
+  /// No description provided for @cgmImportDone.
+  ///
+  /// In ko, this message translates to:
+  /// **'혈당 {count}개를 새로 가져왔어요'**
+  String cgmImportDone(int count);
+
+  /// No description provided for @cgmImportBadFile.
+  ///
+  /// In ko, this message translates to:
+  /// **'LibreView 혈당 파일이 아니에요. LibreView에서 받은 CSV 파일을 골라 주세요.'**
+  String get cgmImportBadFile;
+
+  /// No description provided for @cgmImportEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'가져올 혈당이 없어요.'**
+  String get cgmImportEmpty;
+
+  /// No description provided for @cgmCardLabel.
+  ///
+  /// In ko, this message translates to:
+  /// **'리브레 · {time}'**
+  String cgmCardLabel(String time);
+
+  /// No description provided for @cgmLast12h.
+  ///
+  /// In ko, this message translates to:
+  /// **'최근 12시간'**
+  String get cgmLast12h;
+
+  /// No description provided for @cgmTrend1.
+  ///
+  /// In ko, this message translates to:
+  /// **'빠르게 내려가요'**
+  String get cgmTrend1;
+
+  /// No description provided for @cgmTrend2.
+  ///
+  /// In ko, this message translates to:
+  /// **'내려가요'**
+  String get cgmTrend2;
+
+  /// No description provided for @cgmTrend3.
+  ///
+  /// In ko, this message translates to:
+  /// **'안정적이에요'**
+  String get cgmTrend3;
+
+  /// No description provided for @cgmTrend4.
+  ///
+  /// In ko, this message translates to:
+  /// **'올라가요'**
+  String get cgmTrend4;
+
+  /// No description provided for @cgmTrend5.
+  ///
+  /// In ko, this message translates to:
+  /// **'빠르게 올라가요'**
+  String get cgmTrend5;
+
+  /// No description provided for @legendCgm.
+  ///
+  /// In ko, this message translates to:
+  /// **'리브레'**
+  String get legendCgm;
+
+  /// No description provided for @tirFromCgm.
+  ///
+  /// In ko, this message translates to:
+  /// **'리브레 {count}개 값'**
+  String tirFromCgm(int count);
+
+  /// No description provided for @reportCgmTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'리브레 연속 혈당'**
+  String get reportCgmTitle;
+
+  /// No description provided for @reportCgmLine.
+  ///
+  /// In ko, this message translates to:
+  /// **'범위 안 {tir}% · 평균 {avg} mg/dL · 최저 {low} · 최고 {high} · {count}개 값'**
+  String reportCgmLine(int tir, int avg, int low, int high, int count);
+
+  /// No description provided for @reportCgmHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'선은 리브레가 15분마다 잰 값, 점은 직접 잰 값이에요.'**
+  String get reportCgmHint;
 }
 
 class _AppLocalizationsDelegate

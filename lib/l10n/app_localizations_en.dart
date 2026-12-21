@@ -1752,4 +1752,218 @@ class AppLocalizationsEn extends AppLocalizations {
   String reportShareStatus(String date, int count) {
     return 'Until $date · opened $count×';
   }
+
+  @override
+  String get cgmLinkTitle => 'Libre connection';
+
+  @override
+  String get cgmLinkHintOff => 'Receive FreeStyle Libre readings automatically';
+
+  @override
+  String cgmLinkHintOn(String time) {
+    return 'Connected · $time';
+  }
+
+  @override
+  String get cgmScreenTitle => 'Libre connection';
+
+  @override
+  String get cgmIntroTitle => 'Bring Libre readings into Mettie automatically';
+
+  @override
+  String get cgmIntroBody =>
+      'Mettie picks up the readings LibreLink shares through LibreLinkUp every 5 minutes, and your whole family sees the same graph.';
+
+  @override
+  String get cgmStep1Title => 'Share from LibreLink';
+
+  @override
+  String get cgmStep1Body =>
+      'On the phone that reads the sensor, open the LibreLink menu, choose Connected Apps > LibreLinkUp, and invite the email you will connect to Mettie.';
+
+  @override
+  String get cgmStep2Title => 'Accept in LibreLinkUp';
+
+  @override
+  String get cgmStep2Body =>
+      'Install LibreLinkUp, sign up with that email, and accept the invitation. Finish agreeing to its terms in the app too.';
+
+  @override
+  String get cgmStep3Title => 'Sign in here';
+
+  @override
+  String get cgmStep3Body =>
+      'Enter the LibreLinkUp email and password below to connect.';
+
+  @override
+  String get cgmEmail => 'LibreLinkUp email';
+
+  @override
+  String get cgmPassword => 'LibreLinkUp password';
+
+  @override
+  String get cgmConsent =>
+      'Mettie is not affiliated with or endorsed by Abbott. Libre readings are for reference; discuss treatment decisions such as insulin doses with your vet. When you connect, Mettie\'s server signs in to LibreLinkUp to fetch readings. Your password is not stored.';
+
+  @override
+  String get cgmConsentCheck => 'I understand';
+
+  @override
+  String get cgmConnect => 'Connect';
+
+  @override
+  String cgmConnected(int count) {
+    return 'Connected. Received $count readings';
+  }
+
+  @override
+  String get cgmChooseTitle => 'Whose Libre should we connect?';
+
+  @override
+  String get cgmChooseHint =>
+      'More than one person shares with this LibreLinkUp account';
+
+  @override
+  String get cgmStatusActive => 'Connected';
+
+  @override
+  String get cgmStatusReauth => 'Reconnect needed';
+
+  @override
+  String get cgmStatusError => 'Temporarily unavailable';
+
+  @override
+  String get cgmReauthHint =>
+      'The LibreLinkUp sign-in has expired. Please enter the email and password again.';
+
+  @override
+  String get cgmErrorHint =>
+      'Could not reach LibreLinkUp. Mettie will try again in 5 minutes.';
+
+  @override
+  String cgmSharedBy(String name) {
+    return 'Shared by $name';
+  }
+
+  @override
+  String cgmAccount(String account) {
+    return 'Account $account';
+  }
+
+  @override
+  String cgmLastSynced(String time) {
+    return 'Last received $time';
+  }
+
+  @override
+  String get cgmSyncNow => 'Fetch now';
+
+  @override
+  String cgmSynced(int count) {
+    return 'Received $count new readings';
+  }
+
+  @override
+  String get cgmDisconnect => 'Disconnect';
+
+  @override
+  String get cgmDisconnectConfirm =>
+      'Disconnect Libre? Readings already received stay in Mettie.';
+
+  @override
+  String get cgmErrInvalidCredentials =>
+      'The email or password is incorrect. Use the details you sign in to LibreLinkUp with.';
+
+  @override
+  String get cgmErrAcceptTerms =>
+      'Open LibreLinkUp, accept its terms, then try again.';
+
+  @override
+  String get cgmErrVerifyEmail =>
+      'Verify your LibreLinkUp email, then try again.';
+
+  @override
+  String get cgmErrNoShared =>
+      'No Libre is shared with this account yet. Check that the invitation was accepted in LibreLinkUp.';
+
+  @override
+  String get cgmErrRateLimited =>
+      'Too many requests. Please try again shortly.';
+
+  @override
+  String get cgmErrUnavailable =>
+      'Could not reach LibreLinkUp. Please try again shortly.';
+
+  @override
+  String get cgmImportTitle => 'Import a LibreView file';
+
+  @override
+  String get cgmImportHint =>
+      'Add past readings at once from the glucose CSV you download on the LibreView website.';
+
+  @override
+  String get cgmImportPick => 'Choose file';
+
+  @override
+  String cgmImportConfirm(int count, String from, String to) {
+    return 'Import $count readings from $from to $to?';
+  }
+
+  @override
+  String get cgmImportAction => 'Import';
+
+  @override
+  String cgmImportDone(int count) {
+    return 'Imported $count new readings';
+  }
+
+  @override
+  String get cgmImportBadFile =>
+      'This is not a LibreView glucose file. Choose the CSV you downloaded from LibreView.';
+
+  @override
+  String get cgmImportEmpty => 'No readings to import.';
+
+  @override
+  String cgmCardLabel(String time) {
+    return 'Libre · $time';
+  }
+
+  @override
+  String get cgmLast12h => 'Last 12 hours';
+
+  @override
+  String get cgmTrend1 => 'Falling fast';
+
+  @override
+  String get cgmTrend2 => 'Falling';
+
+  @override
+  String get cgmTrend3 => 'Steady';
+
+  @override
+  String get cgmTrend4 => 'Rising';
+
+  @override
+  String get cgmTrend5 => 'Rising fast';
+
+  @override
+  String get legendCgm => 'Libre';
+
+  @override
+  String tirFromCgm(int count) {
+    return '$count Libre readings';
+  }
+
+  @override
+  String get reportCgmTitle => 'Libre continuous glucose';
+
+  @override
+  String reportCgmLine(int tir, int avg, int low, int high, int count) {
+    return 'In range $tir% · average $avg mg/dL · low $low · high $high · $count readings';
+  }
+
+  @override
+  String get reportCgmHint =>
+      'The line is Libre every 15 minutes; dots are manual readings.';
 }

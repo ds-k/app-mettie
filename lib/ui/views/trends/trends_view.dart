@@ -6,13 +6,16 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../data/models/cgm.dart';
 import '../../../data/models/pet.dart';
 import '../../../data/models/record.dart';
+import '../../../domain/cgm.dart';
 import '../../../domain/glucose.dart';
 import '../../../domain/timeline.dart';
 import '../../../domain/vet_report.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
+import '../../view_models/cgm_view_model.dart';
 import '../../view_models/dashboard_view_model.dart';
 import '../../widgets/glucose_chart.dart';
 import '../../widgets/section_card.dart';
@@ -35,6 +38,7 @@ class _TrendsPaneState extends ConsumerState<TrendsPane> {
   Widget build(BuildContext context) {
     final pet = ref.watch(currentPetProvider);
     final records = ref.watch(recordsStreamProvider).value ?? const <Record>[];
+    final cgm = ref.watch(cgmReadingsProvider).value ?? const <CgmReading>[];
     // 기간 끝은 정시마다만 옮긴다. 매분 다시 그리면 500건 타임라인과 그래프를 매분 다시 계산한다.
     ref.watch(hourClockProvider);
     final now = DateTime.now();
@@ -57,7 +61,10 @@ class _TrendsPaneState extends ConsumerState<TrendsPane> {
     final inPeriod = records
         .where((r) => !r.recordedAt.isBefore(from))
         .toList();
-    final hasGlucose = inPeriod.any((r) => r.glucoseValue != null);
+    final cgmInPeriod = cgmInRange(cgm, from, to);
+    final hasGlucose =
+        inPeriod.any((r) => r.glucoseValue != null) || cgmInPeriod.isNotEmpty;
+    final tirSource = glucoseValuesForRange(inPeriod, cgmInPeriod, from, to);
     final hasWeight = records.any((r) => r.weightKg != null);
     final range = GlucoseRange.forPet(pet);
 
@@ -98,26 +105,33 @@ class _TrendsPaneState extends ConsumerState<TrendsPane> {
                     children: [
                       GlucoseChart(
                         records: inPeriod,
+                        cgm: cgmInPeriod,
                         range: range,
                         from: from,
                         to: to,
                         height: 210,
                       ),
                       const SizedBox(height: 8),
-                      const _ChartLegend(),
+                      _ChartLegend(showCgm: cgmInPeriod.isNotEmpty),
                     ],
                   ),
                 ),
                 const SizedBox(height: 12),
                 _TimeInRangeCard(
-                  values: inPeriod
-                      .where((r) => r.glucoseValue != null)
-                      .map((r) => r.glucoseValue!),
+                  values: tirSource.values,
+                  fromCgm: tirSource.fromCgm,
                   range: range,
                 ),
                 const SizedBox(height: 12),
                 _StatsCard(
-                  summary: GlucosePeriodSummary.of(records, from, to),
+                  // 연속 혈당이 있으면 평균·최저·최고도 그것으로
+                  summary: GlucosePeriodSummary.of(
+                    cgmInPeriod.isNotEmpty
+                        ? cgmAsRecords(cgm, pet.id)
+                        : records,
+                    from,
+                    to,
+                  ),
                   range: range,
                   days: _days,
                 ),
@@ -206,7 +220,8 @@ class _PeriodSelector extends StatelessWidget {
 }
 
 class _ChartLegend extends StatelessWidget {
-  const _ChartLegend();
+  final bool showCgm;
+  const _ChartLegend({this.showCgm = false});
 
   @override
   Widget build(BuildContext context) {
@@ -232,6 +247,8 @@ class _ChartLegend extends StatelessWidget {
           Container(width: 12, height: 8, color: kStatusOkSoft),
           l.legendTarget,
         ),
+        if (showCgm)
+          item(Container(width: 12, height: 2, color: kBrandBlue), l.legendCgm),
         item(dot(kBrandBlue), l.legendReading),
         item(dot(kStatusError), l.legendHypo),
         item(Container(width: 6, height: 6, color: kTypeInsulin), l.legendDose),
@@ -250,8 +267,13 @@ class _ChartLegend extends StatelessWidget {
 
 class _TimeInRangeCard extends StatelessWidget {
   final Iterable<int> values;
+  final bool fromCgm;
   final GlucoseRange range;
-  const _TimeInRangeCard({required this.values, required this.range});
+  const _TimeInRangeCard({
+    required this.values,
+    required this.range,
+    this.fromCgm = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -263,7 +285,7 @@ class _TimeInRangeCard extends StatelessWidget {
     final l = context.l10n;
     return SectionCard(
       title: l.tirTitle,
-      trailing: l.tirReadings(d.total),
+      trailing: fromCgm ? l.tirFromCgm(d.total) : l.tirReadings(d.total),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

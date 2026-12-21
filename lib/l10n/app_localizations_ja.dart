@@ -1705,4 +1705,209 @@ class AppLocalizationsJa extends AppLocalizations {
   String reportShareStatus(String date, int count) {
     return '$dateまで・$count回閲覧';
   }
+
+  @override
+  String get cgmLinkTitle => 'リブレ連携';
+
+  @override
+  String get cgmLinkHintOff => 'FreeStyle Libreの血糖値を自動で受け取ります';
+
+  @override
+  String cgmLinkHintOn(String time) {
+    return '連携中 · $time';
+  }
+
+  @override
+  String get cgmScreenTitle => 'リブレ連携';
+
+  @override
+  String get cgmIntroTitle => 'リブレの血糖値をメティに自動で取り込みます';
+
+  @override
+  String get cgmIntroBody =>
+      'LibreLinkがLibreLinkUpで共有する血糖値を、メティが5分ごとに受け取ります。家族みんなが同じグラフを見られます。';
+
+  @override
+  String get cgmStep1Title => 'LibreLinkで共有する';
+
+  @override
+  String get cgmStep1Body =>
+      'センサーを読み取るスマホのLibreLinkメニューで「接続アプリ」>LibreLinkUpを選び、メティに連携するメールアドレスを招待します。';
+
+  @override
+  String get cgmStep2Title => 'LibreLinkUpで招待を受ける';
+
+  @override
+  String get cgmStep2Body =>
+      'LibreLinkUpアプリをインストールし、そのメールで登録して招待を承認します。利用規約への同意もアプリで済ませてください。';
+
+  @override
+  String get cgmStep3Title => 'メティでログインする';
+
+  @override
+  String get cgmStep3Body => '下にLibreLinkUpのメールアドレスとパスワードを入力すると連携されます。';
+
+  @override
+  String get cgmEmail => 'LibreLinkUpのメールアドレス';
+
+  @override
+  String get cgmPassword => 'LibreLinkUpのパスワード';
+
+  @override
+  String get cgmConsent =>
+      'メティはAbbottとは関係のないアプリです。リブレの血糖値は管理の参考用で、インスリン量などの治療の判断は獣医師と相談してください。連携すると、メティのサーバーがLibreLinkUpにログインして血糖値を受け取ります。パスワードは保存しません。';
+
+  @override
+  String get cgmConsentCheck => '内容を確認しました';
+
+  @override
+  String get cgmConnect => '連携する';
+
+  @override
+  String cgmConnected(int count) {
+    return '連携しました。血糖値を$count件受け取りました';
+  }
+
+  @override
+  String get cgmChooseTitle => 'どのリブレを連携しますか?';
+
+  @override
+  String get cgmChooseHint => 'このLibreLinkUpアカウントには複数の人が共有しています';
+
+  @override
+  String get cgmStatusActive => '連携中';
+
+  @override
+  String get cgmStatusReauth => '再連携が必要です';
+
+  @override
+  String get cgmStatusError => '一時的に受け取れません';
+
+  @override
+  String get cgmReauthHint =>
+      'LibreLinkUpのログインが期限切れです。メールアドレスとパスワードをもう一度入力してください。';
+
+  @override
+  String get cgmErrorHint => 'LibreLinkUpから受け取れませんでした。5分後にもう一度試します。';
+
+  @override
+  String cgmSharedBy(String name) {
+    return '$nameさんが共有中';
+  }
+
+  @override
+  String cgmAccount(String account) {
+    return 'アカウント $account';
+  }
+
+  @override
+  String cgmLastSynced(String time) {
+    return '最後に受け取った時刻 $time';
+  }
+
+  @override
+  String get cgmSyncNow => '今すぐ受け取る';
+
+  @override
+  String cgmSynced(int count) {
+    return '新しい血糖値を$count件受け取りました';
+  }
+
+  @override
+  String get cgmDisconnect => '連携を解除';
+
+  @override
+  String get cgmDisconnectConfirm => 'リブレ連携を解除しますか?受け取った血糖値は残ります。';
+
+  @override
+  String get cgmErrInvalidCredentials =>
+      'メールアドレスまたはパスワードが違います。LibreLinkUpにログインするときの情報を入力してください。';
+
+  @override
+  String get cgmErrAcceptTerms => 'LibreLinkUpアプリで利用規約に同意してから、もう一度お試しください。';
+
+  @override
+  String get cgmErrVerifyEmail => 'LibreLinkUpの登録メールで認証を済ませてから、もう一度お試しください。';
+
+  @override
+  String get cgmErrNoShared =>
+      'このアカウントに共有されたリブレがありません。LibreLinkUpで招待を承認したか確認してください。';
+
+  @override
+  String get cgmErrRateLimited => 'リクエストが多すぎます。しばらくしてからお試しください。';
+
+  @override
+  String get cgmErrUnavailable => 'LibreLinkUpに接続できませんでした。しばらくしてからお試しください。';
+
+  @override
+  String get cgmImportTitle => 'LibreViewファイルを取り込む';
+
+  @override
+  String get cgmImportHint =>
+      'LibreViewのウェブサイトでダウンロードした血糖値CSVで、過去の記録をまとめて追加します。';
+
+  @override
+  String get cgmImportPick => 'ファイルを選ぶ';
+
+  @override
+  String cgmImportConfirm(int count, String from, String to) {
+    return '$fromから$toまでの血糖値$count件を取り込みますか?';
+  }
+
+  @override
+  String get cgmImportAction => '取り込む';
+
+  @override
+  String cgmImportDone(int count) {
+    return '血糖値を$count件取り込みました';
+  }
+
+  @override
+  String get cgmImportBadFile =>
+      'LibreViewの血糖値ファイルではありません。LibreViewでダウンロードしたCSVを選んでください。';
+
+  @override
+  String get cgmImportEmpty => '取り込む血糖値がありません。';
+
+  @override
+  String cgmCardLabel(String time) {
+    return 'リブレ · $time';
+  }
+
+  @override
+  String get cgmLast12h => '直近12時間';
+
+  @override
+  String get cgmTrend1 => '急速に下降中';
+
+  @override
+  String get cgmTrend2 => '下降中';
+
+  @override
+  String get cgmTrend3 => '安定';
+
+  @override
+  String get cgmTrend4 => '上昇中';
+
+  @override
+  String get cgmTrend5 => '急速に上昇中';
+
+  @override
+  String get legendCgm => 'リブレ';
+
+  @override
+  String tirFromCgm(int count) {
+    return 'リブレ$count件';
+  }
+
+  @override
+  String get reportCgmTitle => 'リブレ連続血糖';
+
+  @override
+  String reportCgmLine(int tir, int avg, int low, int high, int count) {
+    return '範囲内 $tir% · 平均 $avg mg/dL · 最低 $low · 最高 $high · $count件';
+  }
+
+  @override
+  String get reportCgmHint => '線はリブレの15分ごとの値、点は手動の測定値です。';
 }

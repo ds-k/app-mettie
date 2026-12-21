@@ -146,9 +146,9 @@ class _ReportBuilder {
     pw.SizedBox(height: 14),
     _patient(),
     _divider(),
-    if (r.hasGlucose) ...[
-      _hero(),
-      pw.SizedBox(height: 14),
+    if (r.hasGlucose || r.hasCgm) ...[
+      if (r.hasGlucose) ...[_hero(), pw.SizedBox(height: 14)],
+      if (r.hasCgm) ...[_cgmSummary(), pw.SizedBox(height: 14)],
       _section(l.reportCurveTitle, l.reportCurveHint),
       pw.SizedBox(height: 6),
       _CurveChart(r, l).build(),
@@ -165,6 +165,25 @@ class _ReportBuilder {
     if (r.daily.isNotEmpty) ...[_divider(), ..._dailyTable()],
     if (r.notes.isNotEmpty) ...[_divider(), ..._notes()],
   ];
+
+  /// 리브레 연속 혈당 한 줄 요약 (15분 간격이라 목표 범위 비율이 곧 시간 비율).
+  pw.Widget _cgmSummary() => pw.Column(
+    crossAxisAlignment: pw.CrossAxisAlignment.start,
+    children: [
+      _section(l.reportCgmTitle, l.reportCgmHint),
+      pw.SizedBox(height: 4),
+      pw.Text(
+        l.reportCgmLine(
+          (r.cgmDistribution.timeInRange * 100).round(),
+          r.cgmAverage!,
+          r.cgmLowest!,
+          r.cgmHighest!,
+          r.cgm.length,
+        ),
+        style: _body,
+      ),
+    ],
+  );
 
   pw.Widget _divider() => pw.Padding(
     padding: const pw.EdgeInsets.symmetric(vertical: 14),
@@ -634,7 +653,7 @@ const _axisLabel = pw.TextStyle(fontSize: 7, color: _stone);
 
 /// y축 최대값: 400이 기본, 그보다 높은 값이 있으면 50 단위로 올린다.
 double _yMax(VetReport r) {
-  final hi = r.summary.highest?.glucoseValue ?? 0;
+  final hi = math.max(r.summary.highest?.glucoseValue ?? 0, r.cgmHighest ?? 0);
   return math.max(400, ((hi + 30) / 50).ceil() * 50).toDouble().clamp(400, 650);
 }
 
@@ -828,6 +847,28 @@ class _CurveChart {
               }
               _monotonePath(c, run);
               c.strokePath();
+
+              // 리브레 연속 혈당: 진한 선. 1시간 넘게 비면 끊는다
+              if (r.hasCgm) {
+                c
+                  ..setStrokeColor(_brand)
+                  ..setLineWidth(0.8);
+                var cgmRun = <PdfPoint>[];
+                for (var i = 0; i < r.cgm.length; i++) {
+                  final p = r.cgm[i];
+                  if (i > 0 &&
+                      p.recordedAt.difference(r.cgm[i - 1].recordedAt).inMinutes >
+                          60) {
+                    _monotonePath(c, cgmRun);
+                    cgmRun = <PdfPoint>[];
+                  }
+                  cgmRun.add(
+                    PdfPoint(x(p.recordedAt), y(p.valueMgdl.toDouble())),
+                  );
+                }
+                _monotonePath(c, cgmRun);
+                c.strokePath();
+              }
 
               for (final g in glucose) {
                 _paintDot(

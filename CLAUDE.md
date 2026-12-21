@@ -87,6 +87,17 @@ MVVM + Riverpod 3. 레이어 방향은 `ui/views → ui/view_models → data/rep
 - 로컬 실행: 함수 런타임 대신 `deno run --allow-env --allow-net supabase/functions/ai-coach/index.ts`(포트 8000, `SUPABASE_URL`/`SUPABASE_ANON_KEY`/`SUPABASE_SERVICE_ROLE_KEY` 필요). 테스트는 `deno test supabase/functions/ai-coach`.
 - 앱 시작 시 `cleanupLegacyModelFiles()`가 v1.0 온디바이스 모델(약 2GB)과 다운로드 조각을 지운다. `app_config.min_supported_version`보다 낮은 앱은 스플래시에서 업데이트 화면으로 막는다.
 
+### 리브레 연속 혈당 (LibreLinkUp)
+
+- FreeStyle Libre 값은 기록(`records`)과 따로 `cgm_readings`(펫·분 단위 하나, 15분 간격)에 둔다. 홈은 리브레 카드(12시간 안 값이 있을 때, 30분 안 저혈당이면 응급 카드), 추이·수의사 리포트는 연속 혈당 선을 깔고 목표 범위 비율·평균을 연속 혈당으로 계산한다(`lib/domain/cgm.dart`).
+- 연결: 앱 `/libre` → Edge Function `libre-link`(사용자 JWT)가 LibreLinkUp 팔로워 계정으로 로그인 → 공유한 사람이 여럿이면 고르게 하고 → 토큰만 AES-GCM으로 암호화해 `cgm_connection_secrets`(service_role만)에 둔다. **비밀번호는 저장하지 않는다.** 토큰이 끝나면(약 6개월, 401) `status = reauth_required`가 되고 앱이 다시 로그인을 받는다.
+- 동기화: pg_cron `libre-sync`(5분) → `request_libre_sync()` → pg_net → Edge Function `libre-sync`(`x-sync-secret`). 주소·비밀은 Vault `libre_sync_url`, `libre_sync_secret`. 없으면 아무것도 하지 않는다.
+  - 시크릿: `LIBRE_TOKEN_KEY`(`openssl rand -base64 32`, 두 함수 같은 값. 바꾸면 모든 연결이 다시 로그인해야 한다), `LIBRE_SYNC_SECRET`(Vault `libre_sync_secret`과 같은 값).
+  - 배포: `supabase functions deploy libre-link`, `supabase functions deploy libre-sync --no-verify-jwt`.
+- LibreLinkUp은 공개 API가 아니다. 주소·헤더(`product`, `version`, `account-id` = 사용자 ID SHA-256)는 `supabase/functions/_shared/librelinkup.ts` 한 곳에만 둔다. 깨지면 여기 `LLU_VERSION`부터 본다. 지역 redirect는 지역 이름(`^[a-z0-9]{2,4}$`)으로만 주소를 만든다.
+- 앱 화면에 "Abbott와 관계없음·참고용" 동의를 받고, 앱 이름·아이콘에 리브레 상표를 쓰지 않는다. 예비로 LibreView CSV 가져오기(`parseLibreViewCsv`, 열 순서 고정·날짜 순서 추정·mmol/L 변환)를 둔다. 앱은 `source = 'libreview_csv'` 값만 넣고 지울 수 있다.
+- 테스트: `deno test supabase/functions/_shared supabase/functions/libre-link supabase/functions/libre-sync`, `supabase/tests/cgm_libre.test.sql`, `test/cgm_test.dart`.
+
 ## 다국어 (한국어·영어·일본어)
 
 - 화면 문자열은 전부 `lib/l10n/app_ko.arb`(템플릿)·`app_en.arb`·`app_ja.arb`에 넣고 `context.l10n.키`로 쓴다(`lib/l10n/l10n.dart`). 코드에 화면 문자열을 직접 쓰지 않는다. ARB를 고치면 `flutter gen-l10n`(또는 `flutter pub get`)으로 `app_localizations*.dart`를 다시 만든다.

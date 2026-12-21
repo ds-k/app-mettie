@@ -1712,4 +1712,208 @@ class AppLocalizationsKo extends AppLocalizations {
   String reportShareStatus(String date, int count) {
     return '$date까지 · $count번 열림';
   }
+
+  @override
+  String get cgmLinkTitle => '리브레 연결';
+
+  @override
+  String get cgmLinkHintOff => 'FreeStyle Libre 혈당을 자동으로 받아요';
+
+  @override
+  String cgmLinkHintOn(String time) {
+    return '연결됨 · $time';
+  }
+
+  @override
+  String get cgmScreenTitle => '리브레 연결';
+
+  @override
+  String get cgmIntroTitle => '리브레 혈당을 메티로 자동으로 받아요';
+
+  @override
+  String get cgmIntroBody =>
+      'LibreLink 앱이 LibreLinkUp으로 공유하는 혈당을 메티가 5분마다 받아 와요. 가족 모두 같은 그래프를 봐요.';
+
+  @override
+  String get cgmStep1Title => 'LibreLink에서 공유하기';
+
+  @override
+  String get cgmStep1Body =>
+      '센서를 읽는 폰의 LibreLink 앱 메뉴에서 연결된 앱 > LibreLinkUp을 고르고, 메티에 연결할 이메일로 초대해요.';
+
+  @override
+  String get cgmStep2Title => 'LibreLinkUp에서 초대 받기';
+
+  @override
+  String get cgmStep2Body =>
+      'LibreLinkUp 앱을 설치해 그 이메일로 가입하고 초대를 수락해요. 약관 동의도 앱에서 마쳐 주세요.';
+
+  @override
+  String get cgmStep3Title => '메티에서 로그인하기';
+
+  @override
+  String get cgmStep3Body => '아래에 LibreLinkUp 이메일과 비밀번호를 넣으면 바로 연결돼요.';
+
+  @override
+  String get cgmEmail => 'LibreLinkUp 이메일';
+
+  @override
+  String get cgmPassword => 'LibreLinkUp 비밀번호';
+
+  @override
+  String get cgmConsent =>
+      '메티는 Abbott와 관계없는 앱이에요. 리브레 혈당은 관리를 돕는 참고용이고, 인슐린 용량 같은 치료 결정은 수의사와 상의해요. 연결하면 메티 서버가 LibreLinkUp에 로그인해 혈당을 받아 와요. 비밀번호는 저장하지 않아요.';
+
+  @override
+  String get cgmConsentCheck => '위 내용을 확인했어요';
+
+  @override
+  String get cgmConnect => '연결하기';
+
+  @override
+  String cgmConnected(int count) {
+    return '연결됐어요. 혈당 $count개를 받았어요';
+  }
+
+  @override
+  String get cgmChooseTitle => '누구의 리브레를 연결할까요?';
+
+  @override
+  String get cgmChooseHint => '이 LibreLinkUp 계정에 공유한 사람이 여럿이에요';
+
+  @override
+  String get cgmStatusActive => '연결됨';
+
+  @override
+  String get cgmStatusReauth => '다시 연결해 주세요';
+
+  @override
+  String get cgmStatusError => '잠시 받지 못했어요';
+
+  @override
+  String get cgmReauthHint => 'LibreLinkUp 로그인이 만료됐어요. 이메일과 비밀번호를 다시 넣어 주세요.';
+
+  @override
+  String get cgmErrorHint => 'LibreLinkUp에서 받지 못했어요. 5분 뒤에 다시 받아요.';
+
+  @override
+  String cgmSharedBy(String name) {
+    return '$name님이 공유 중';
+  }
+
+  @override
+  String cgmAccount(String account) {
+    return '계정 $account';
+  }
+
+  @override
+  String cgmLastSynced(String time) {
+    return '마지막으로 받은 때 $time';
+  }
+
+  @override
+  String get cgmSyncNow => '지금 받기';
+
+  @override
+  String cgmSynced(int count) {
+    return '새 혈당 $count개를 받았어요';
+  }
+
+  @override
+  String get cgmDisconnect => '연결 끊기';
+
+  @override
+  String get cgmDisconnectConfirm => '리브레 연결을 끊을까요? 이미 받은 혈당은 남아요.';
+
+  @override
+  String get cgmErrInvalidCredentials =>
+      '이메일이나 비밀번호가 맞지 않아요. LibreLinkUp 앱에 로그인할 때 쓰는 정보를 넣어 주세요.';
+
+  @override
+  String get cgmErrAcceptTerms => 'LibreLinkUp 앱을 열어 약관에 동의한 뒤 다시 시도해 주세요.';
+
+  @override
+  String get cgmErrVerifyEmail => 'LibreLinkUp 가입 메일의 인증을 마친 뒤 다시 시도해 주세요.';
+
+  @override
+  String get cgmErrNoShared =>
+      '이 계정에 공유된 리브레가 없어요. LibreLinkUp 앱에서 초대를 수락했는지 확인해 주세요.';
+
+  @override
+  String get cgmErrRateLimited => '요청이 많아요. 잠시 뒤에 다시 시도해 주세요.';
+
+  @override
+  String get cgmErrUnavailable => 'LibreLinkUp에 연결하지 못했어요. 잠시 뒤에 다시 시도해 주세요.';
+
+  @override
+  String get cgmImportTitle => 'LibreView 파일 가져오기';
+
+  @override
+  String get cgmImportHint =>
+      'LibreView 웹사이트에서 내려받은 혈당 CSV 파일로 지난 기록을 한 번에 넣어요.';
+
+  @override
+  String get cgmImportPick => '파일 고르기';
+
+  @override
+  String cgmImportConfirm(int count, String from, String to) {
+    return '$from부터 $to까지 혈당 $count개를 가져올까요?';
+  }
+
+  @override
+  String get cgmImportAction => '가져오기';
+
+  @override
+  String cgmImportDone(int count) {
+    return '혈당 $count개를 새로 가져왔어요';
+  }
+
+  @override
+  String get cgmImportBadFile =>
+      'LibreView 혈당 파일이 아니에요. LibreView에서 받은 CSV 파일을 골라 주세요.';
+
+  @override
+  String get cgmImportEmpty => '가져올 혈당이 없어요.';
+
+  @override
+  String cgmCardLabel(String time) {
+    return '리브레 · $time';
+  }
+
+  @override
+  String get cgmLast12h => '최근 12시간';
+
+  @override
+  String get cgmTrend1 => '빠르게 내려가요';
+
+  @override
+  String get cgmTrend2 => '내려가요';
+
+  @override
+  String get cgmTrend3 => '안정적이에요';
+
+  @override
+  String get cgmTrend4 => '올라가요';
+
+  @override
+  String get cgmTrend5 => '빠르게 올라가요';
+
+  @override
+  String get legendCgm => '리브레';
+
+  @override
+  String tirFromCgm(int count) {
+    return '리브레 $count개 값';
+  }
+
+  @override
+  String get reportCgmTitle => '리브레 연속 혈당';
+
+  @override
+  String reportCgmLine(int tir, int avg, int low, int high, int count) {
+    return '범위 안 $tir% · 평균 $avg mg/dL · 최저 $low · 최고 $high · $count개 값';
+  }
+
+  @override
+  String get reportCgmHint => '선은 리브레가 15분마다 잰 값, 점은 직접 잰 값이에요.';
 }
