@@ -1,4 +1,6 @@
+import '../data/models/cgm.dart';
 import '../data/models/pet.dart';
+import 'cgm.dart';
 import '../data/models/record.dart';
 import 'glucose.dart';
 
@@ -113,6 +115,10 @@ class VetReport {
   final List<Record> notes; // 메모가 있는 기록, 시간순
   final List<ReportDay> daily; // 최근 날짜부터
 
+  /// 기간 안 연속 혈당(리브레), 시간순. 없으면 빈 목록
+  final List<CgmReading> cgm;
+  final GlucoseDistribution cgmDistribution;
+
   const VetReport._({
     required this.pet,
     required this.range,
@@ -128,6 +134,8 @@ class VetReport {
     required this.observations,
     required this.notes,
     required this.daily,
+    required this.cgm,
+    required this.cgmDistribution,
   });
 
   List<Record> get glucoseRecords =>
@@ -136,6 +144,17 @@ class VetReport {
   int get hypoCount => distribution.counts[GlucoseStatus.hypo]!;
   int get veryHighCount => distribution.counts[GlucoseStatus.veryHigh]!;
   bool get hasGlucose => distribution.total > 0;
+  bool get hasCgm => cgm.isNotEmpty;
+
+  int? get cgmAverage => cgm.isEmpty
+      ? null
+      : (cgm.fold<int>(0, (s, r) => s + r.valueMgdl) / cgm.length).round();
+  int? get cgmLowest => cgm.isEmpty
+      ? null
+      : cgm.map((r) => r.valueMgdl).reduce((a, b) => a < b ? a : b);
+  int? get cgmHighest => cgm.isEmpty
+      ? null
+      : cgm.map((r) => r.valueMgdl).reduce((a, b) => a > b ? a : b);
 
   /// 오늘을 포함한 최근 [days]일. [allRecords]는 순서와 상관없다.
   factory VetReport.build({
@@ -143,6 +162,7 @@ class VetReport {
     required Iterable<Record> allRecords,
     required DateTime now,
     required int days,
+    Iterable<CgmReading> cgm = const [],
   }) {
     final from = DateTime(
       now.year,
@@ -157,6 +177,7 @@ class VetReport {
             .toList()
           ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
     final range = GlucoseRange.forPet(pet);
+    final cgmIn = cgmInRange(cgm, from, now);
 
     final weights = inPeriod.where((r) => r.weightKg != null).toList();
 
@@ -214,6 +235,11 @@ class VetReport {
           .where((r) => r.notes?.trim().isNotEmpty ?? false)
           .toList(),
       daily: daily,
+      cgm: cgmIn,
+      cgmDistribution: GlucoseDistribution.of(
+        cgmIn.map((r) => r.valueMgdl),
+        range,
+      ),
     );
   }
 }

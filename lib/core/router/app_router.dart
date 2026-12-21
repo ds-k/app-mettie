@@ -16,6 +16,7 @@ import '../../ui/views/community/post_editor_view.dart';
 import '../../ui/views/pet_management/pet_management_view.dart';
 import '../../ui/views/profile/profile_view.dart';
 import '../../ui/views/report/vet_report_view.dart';
+import '../../ui/views/libre/libre_connect_view.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _shellNavigatorTodayKey = GlobalKey<NavigatorState>(
@@ -116,6 +117,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           initialDays:
               int.tryParse(state.uri.queryParameters['days'] ?? '') ?? 14,
         ),
+      ),
+      // 리브레(연속 혈당) 연결: 하단 탭을 덮는다
+      GoRoute(
+        path: '/libre',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const LibreConnectView(),
       ),
       // 글 상세·글쓰기는 하단 탭을 덮도록 최상위 내비게이터에서 연다
       GoRoute(

@@ -5,18 +5,22 @@ import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../data/models/cgm.dart';
 import '../../../data/models/pet.dart';
 import '../../../data/models/record.dart';
 import '../../../domain/care.dart';
+import '../../../domain/cgm.dart';
 import '../../../domain/dosing.dart';
 import '../../../domain/glucose.dart';
 import '../../../domain/timeline.dart';
 import '../../../l10n/l10n.dart';
 import '../../../l10n/labels.dart';
 import '../../view_models/care_view_model.dart';
+import '../../view_models/cgm_view_model.dart';
 import '../../view_models/dashboard_view_model.dart';
 import '../../view_models/pet_management_view_model.dart';
 import '../../widgets/care_tile.dart';
+import '../../widgets/cgm_widgets.dart';
 import '../../widgets/glucose_chart.dart';
 import '../../widgets/pet_app_bar.dart';
 import '../../widgets/section_card.dart';
@@ -49,6 +53,10 @@ class TodayView extends ConsumerWidget {
     }
 
     final records = ref.watch(recordsStreamProvider).value ?? const <Record>[];
+    // 연속 혈당은 있는지 여부만 본다. 값이 바뀔 때 다시 그리는 건 그 카드만.
+    final hasCgm = ref.watch(
+      cgmReadingsProvider.select((v) => v.value?.isNotEmpty ?? false),
+    );
     final schedules = ref.watch(careSchedulesProvider).value;
     final l = context.l10n;
     final subtitle = [
@@ -58,7 +66,8 @@ class TodayView extends ConsumerWidget {
     ].join(' · ');
 
     final cards = <Widget>[
-      if (pet.hasDiabetes) ..._diabetesCards(context, pet, records, now),
+      if (pet.hasDiabetes)
+        ..._diabetesCards(context, pet, records, now, hasCgm: hasCgm),
       for (final other in pets.where(
         (p) => p.id != pet.id && p.hasDiabetes && p.dosingTimes.isNotEmpty,
       ))
@@ -95,8 +104,9 @@ class TodayView extends ConsumerWidget {
     BuildContext context,
     Pet pet,
     List<Record> records,
-    DateTime now,
-  ) {
+    DateTime now, {
+    required bool hasCgm,
+  }) {
     final range = GlucoseRange.forPet(pet);
     final latestGlucose = records
         .where((r) => r.glucoseValue != null)
@@ -107,7 +117,13 @@ class TodayView extends ConsumerWidget {
         range.classify(latestGlucose.glucoseValue!) == GlucoseStatus.hypo;
 
     return [
-      if (hypoNow) _HypoEmergencyCard(pet: pet, record: latestGlucose),
+      if (hypoNow)
+        _HypoEmergencyCard(
+          pet: pet,
+          value: latestGlucose.glucoseValue!,
+          at: latestGlucose.recordedAt,
+        ),
+      if (hasCgm) _CgmSection(pet: pet, records: records),
       if (pet.dosingTimes.isEmpty)
         _SetupPlanCard(pet: pet)
       else
@@ -124,6 +140,50 @@ class TodayView extends ConsumerWidget {
 }
 
 // ─── 카드 공통 ─────────────────────────────────────────────────────────────────
+
+/// 리브레 지금 혈당. 12시간 넘게 새 값이 없으면 보이지 않는다.
+/// 30분 안의 값이 저혈당이면 응급 카드를 먼저 띄운다.
+class _CgmSection extends ConsumerWidget {
+  final Pet pet;
+  final List<Record> records;
+  const _CgmSection({required this.pet, required this.records});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final readings =
+        ref.watch(cgmReadingsProvider).value ?? const <CgmReading>[];
+    final now = ref.watch(clockProvider).value ?? DateTime.now();
+    final latest = readings.firstOrNull;
+    if (latest == null ||
+        now.difference(latest.recordedAt) > const Duration(hours: 12)) {
+      return const SizedBox.shrink();
+    }
+    final range = GlucoseRange.forPet(pet);
+    final hypo =
+        now.difference(latest.recordedAt) <= kCgmFreshFor &&
+        range.classify(latest.valueMgdl) == GlucoseStatus.hypo;
+    return Column(
+      children: [
+        if (hypo) ...[
+          _HypoEmergencyCard(
+            pet: pet,
+            value: latest.valueMgdl,
+            at: latest.recordedAt,
+          ),
+          const SizedBox(height: 12),
+        ],
+        CgmNowCard(
+          pet: pet,
+          latest: latest,
+          readings: readings,
+          records: records,
+          now: now,
+          onTap: () => context.push('/libre'),
+        ),
+      ],
+    );
+  }
+}
 
 class _Label extends StatelessWidget {
   final String text;
@@ -157,8 +217,13 @@ String _slotName(AppLocalizations l, DateTime t) =>
 
 class _HypoEmergencyCard extends StatelessWidget {
   final Pet pet;
-  final Record record;
-  const _HypoEmergencyCard({required this.pet, required this.record});
+  final int value;
+  final DateTime at;
+  const _HypoEmergencyCard({
+    required this.pet,
+    required this.value,
+    required this.at,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -174,8 +239,8 @@ class _HypoEmergencyCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   context.l10n.hypoCardTitle(
-                    record.glucoseValue!,
-                    DateFormat('HH:mm').format(record.recordedAt),
+                    value,
+                    DateFormat('HH:mm').format(at),
                   ),
                   style: const TextStyle(
                     color: kOnDark,

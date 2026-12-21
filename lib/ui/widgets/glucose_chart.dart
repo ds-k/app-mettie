@@ -3,14 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../data/models/cgm.dart';
 import '../../data/models/record.dart';
 import '../../domain/glucose.dart';
 import 'status_pill.dart';
 
 /// 기간 혈당 그래프: 목표 범위 띠, 저혈당 기준선, 측정값 점(상태 색), 투여 눈금.
 /// [compact]는 홈의 48시간 미니 그래프용으로 축과 눈금을 숨긴다.
+/// [cgm]이 있으면 연속 혈당을 선으로 깔고, 직접 잰 값은 점으로만 올린다.
 class GlucoseChart extends StatelessWidget {
   final List<Record> records;
+  final List<CgmReading> cgm;
   final GlucoseRange range;
   final DateTime from;
   final DateTime to;
@@ -20,6 +23,7 @@ class GlucoseChart extends StatelessWidget {
   const GlucoseChart({
     super.key,
     required this.records,
+    this.cgm = const [],
     required this.range,
     required this.from,
     required this.to,
@@ -50,10 +54,35 @@ class GlucoseChart extends StatelessWidget {
         )
         .toList();
 
-    final maxValue = glucose.fold<int>(
+    final cgmIn =
+        cgm
+            .where(
+              (r) => !r.recordedAt.isBefore(from) && !r.recordedAt.isAfter(to),
+            )
+            .toList()
+          ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
+    final hasCgm = cgmIn.isNotEmpty;
+    // 연속 혈당은 1시간 넘게 비면 선을 끊는다
+    final cgmSpots = <FlSpot>[];
+    for (var i = 0; i < cgmIn.length; i++) {
+      if (i > 0 &&
+          cgmIn[i].recordedAt.difference(cgmIn[i - 1].recordedAt) >
+              const Duration(hours: 1)) {
+        cgmSpots.add(FlSpot.nullSpot);
+      }
+      cgmSpots.add(
+        FlSpot(_x(cgmIn[i].recordedAt), cgmIn[i].valueMgdl.toDouble()),
+      );
+    }
+    final spotBarIndex = hasCgm ? 1 : 0;
+
+    var maxValue = glucose.fold<int>(
       range.max,
       (m, r) => r.glucoseValue! > m ? r.glucoseValue! : m,
     );
+    for (final r in cgmIn) {
+      if (r.valueMgdl > maxValue) maxValue = r.valueMgdl;
+    }
     final minY = compact ? 40.0 : 0.0;
     final maxY = ((maxValue + 20) / 100).ceil() * 100.0;
     // 투여 눈금은 그래프 아래 띠에 놓는다
@@ -158,7 +187,7 @@ class GlucoseChart extends StatelessWidget {
               getTooltipColor: (_) => kInk,
               getTooltipItems: (spots) => [
                 for (final s in spots)
-                  if (s.barIndex == 0)
+                  if (s.barIndex <= spotBarIndex)
                     LineTooltipItem(
                       '${s.y.toInt()} mg/dL\n${DateFormat.Md(Localizations.localeOf(context).languageCode).add_Hm().format(from.add(Duration(minutes: s.x.toInt())))}',
                       const TextStyle(
@@ -173,17 +202,29 @@ class GlucoseChart extends StatelessWidget {
             ),
           ),
           lineBarsData: [
+            if (hasCgm)
+              LineChartBarData(
+                spots: cgmSpots,
+                isCurved: true,
+                preventCurveOverShooting: true,
+                curveSmoothness: 0.2,
+                color: kBrandBlue,
+                barWidth: compact ? 1.8 : 1.6,
+                dotData: const FlDotData(show: false),
+              ),
             LineChartBarData(
               spots: glucoseSpots,
               isCurved: true,
               preventCurveOverShooting: true,
               curveSmoothness: 0.3,
               color: kBrandBlue.withValues(alpha: compact ? 1 : 0.45),
-              barWidth: compact ? 1.6 : 1,
+              // 연속 혈당이 있으면 직접 잰 값은 점으로만
+              barWidth: hasCgm ? 0 : (compact ? 1.6 : 1),
               dotData: FlDotData(
                 getDotPainter: (spot, _, _, index) {
                   final status = range.classify(spot.y.toInt());
-                  final isLast = index == glucoseSpots.length - 1;
+                  final isLast =
+                      !hasCgm && index == glucoseSpots.length - 1;
                   return FlDotCirclePainter(
                     radius: status == GlucoseStatus.hypo || (compact && isLast)
                         ? 4
