@@ -13,20 +13,19 @@ function req(secret?: string): Request {
 
 Deno.test("공유 비밀이 맞아야 돈다", async () => {
   const deps: Deps = {
-    secret: "s3cret",
+    verifySecret: (g) => Promise.resolve(g === "s3cret"),
     dueConnections: () => Promise.resolve([]),
     sync: () => Promise.reject(new Error("no")),
   };
   assertEquals((await handleRequest(req(), deps)).status, 401);
   assertEquals((await handleRequest(req("wrong!"), deps)).status, 401);
-  assertEquals((await handleRequest(req("s3cret"), { ...deps, secret: undefined })).status, 401);
   assertEquals((await handleRequest(req("s3cret"), deps)).status, 200);
 });
 
 Deno.test("받을 연결을 모두 돌고 결과를 센다, 하나가 터져도 나머지는 계속", async () => {
   const seen: string[] = [];
   const deps: Deps = {
-    secret: "s3cret",
+    verifySecret: (g) => Promise.resolve(g === "s3cret"),
     dueConnections: (limit) => {
       assertEquals(limit, 300);
       return Promise.resolve(["a", "b", "c", "d", "e", "f", "g"].map((id) => ({ id, pet_id: `pet-${id}` })));

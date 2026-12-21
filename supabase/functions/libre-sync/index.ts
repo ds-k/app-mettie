@@ -1,8 +1,8 @@
 // 리브레 자동 동기화 Edge Function 진입점 (pg_cron → request_libre_sync() → 여기).
 //
 // 시크릿 (supabase secrets set)
-//   LIBRE_SYNC_SECRET  Vault의 libre_sync_secret과 같은 값
 //   LIBRE_TOKEN_KEY    libre-link와 같은 토큰 암호화 키
+// 공유 비밀은 Vault(libre_sync_secret)에만 두고 libre_sync_secret_ok()로 확인한다
 // 사용자 JWT 없이 불리므로 config.toml에서 verify_jwt = false이고,
 // 배포도 supabase functions deploy libre-sync --no-verify-jwt로 한다.
 
@@ -18,7 +18,11 @@ const service = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABA
 const store = supabaseSyncStore(service);
 
 const deps: Deps = {
-  secret: Deno.env.get("LIBRE_SYNC_SECRET"),
+  async verifySecret(given) {
+    const { data, error } = await service.rpc("libre_sync_secret_ok", { p_secret: given });
+    if (error) throw error;
+    return data === true;
+  },
 
   async dueConnections(limit) {
     // 4분 안에 받은 연결은 건너뛴다 (앱의 지금 받기와 겹치지 않게)

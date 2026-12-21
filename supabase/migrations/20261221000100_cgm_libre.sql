@@ -6,9 +6,8 @@
 --
 -- 비밀번호는 저장하지 않는다. Edge Function libre-link가 로그인해 받은 토큰만 암호화해서 둔다.
 -- 5분마다 pg_cron이 request_libre_sync()로 Edge Function libre-sync를 부른다.
--- 함수 주소와 공유 비밀은 Vault에 둔다. 없으면(로컬 등) 아무것도 하지 않는다.
+-- 공유 비밀(libre_sync_secret)은 이 마이그레이션이 Vault에 만든다. 함수 주소만 넣으면 돈다 (없으면 아무것도 하지 않는다):
 --   select vault.create_secret('https://<ref>.supabase.co/functions/v1/libre-sync', 'libre_sync_url');
---   select vault.create_secret('<LIBRE_SYNC_SECRET과 같은 값>', 'libre_sync_secret');
 
 CREATE TABLE IF NOT EXISTS "public"."cgm_readings" (
     "id" bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -133,6 +132,23 @@ END $$;
 
 -- 5분마다 동기화 함수를 부른다. Vault에 주소·비밀이 없으면 아무것도 하지 않는다
 CREATE EXTENSION IF NOT EXISTS "pg_net" WITH SCHEMA "extensions";
+
+-- 공유 비밀은 DB 안에서 만들어 Vault에만 둔다. 함수는 libre_sync_secret_ok()로 맞는지만 묻는다
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM vault.secrets WHERE name = 'libre_sync_secret') THEN
+    PERFORM vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'libre_sync_secret');
+  END IF;
+END $$;
+
+CREATE OR REPLACE FUNCTION "public"."libre_sync_secret_ok"("p_secret" text) RETURNS boolean
+    LANGUAGE sql STABLE SECURITY DEFINER SET search_path = ''
+    AS $$
+  SELECT p_secret IS NOT NULL AND length(p_secret) > 0 AND EXISTS (
+    SELECT 1 FROM vault.decrypted_secrets WHERE name = 'libre_sync_secret' AND decrypted_secret = p_secret);
+$$;
+REVOKE ALL ON FUNCTION "public"."libre_sync_secret_ok"(text) FROM PUBLIC, "anon", "authenticated";
+GRANT EXECUTE ON FUNCTION "public"."libre_sync_secret_ok"(text) TO "service_role";
 
 CREATE OR REPLACE FUNCTION "public"."request_libre_sync"() RETURNS void
     LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''

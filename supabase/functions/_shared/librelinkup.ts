@@ -194,11 +194,21 @@ export function maskEmail(email: string): string {
   return `${local.slice(0, Math.min(2, local.length))}***@${domain}`;
 }
 
-// ── 토큰 암호화 (AES-GCM 256). 키는 base64 32바이트 ──
+// ── 토큰 암호화 (AES-GCM 256) ──
+// LIBRE_TOKEN_KEY는 base64 32바이트(openssl rand -base64 32)이거나, 32자 이상 무작위 문자열(SHA-256으로 키를 만든다).
 
-async function importKey(keyB64: string): Promise<CryptoKey> {
-  const raw = Uint8Array.from(atob(keyB64), (c) => c.charCodeAt(0));
-  if (raw.length !== 32) throw new Error("LIBRE_TOKEN_KEY must be 32 bytes (base64)");
+async function importKey(key: string): Promise<CryptoKey> {
+  let raw: Uint8Array<ArrayBuffer> | null = null;
+  try {
+    const decoded = Uint8Array.from(atob(key), (c) => c.charCodeAt(0));
+    if (decoded.length === 32) raw = decoded;
+  } catch {
+    // base64가 아니면 아래에서 문자열로 만든다
+  }
+  if (!raw) {
+    if (key.length < 32) throw new Error("LIBRE_TOKEN_KEY must be base64 32 bytes or at least 32 characters");
+    raw = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)));
+  }
   return await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
 }
 

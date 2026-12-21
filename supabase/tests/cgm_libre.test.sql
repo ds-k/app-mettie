@@ -1,7 +1,7 @@
 -- 연속 혈당(리브레) 테이블 RLS와 동기화 예약 테스트: supabase test db
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(16);
+select plan(18);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000000a1', 'owner@test.local', '{"full_name":"보호자"}'),
@@ -100,12 +100,21 @@ select is(
   'Vault에 주소·비밀이 없으면 부르지 않는다'
 );
 select vault.create_secret('http://functions.test/libre-sync', 'libre_sync_url');
-select vault.create_secret('sync-s3cret', 'libre_sync_secret');
 select public.request_libre_sync();
 select is(
   (select headers->>'x-sync-secret' from net.http_request_queue where url = 'http://functions.test/libre-sync'),
-  'sync-s3cret',
-  '설정이 있으면 공유 비밀을 담아 동기화 함수를 부른다'
+  (select decrypted_secret from vault.decrypted_secrets where name = 'libre_sync_secret'),
+  '주소가 있으면 Vault의 공유 비밀을 담아 동기화 함수를 부른다'
+);
+select ok(
+  public.libre_sync_secret_ok((select decrypted_secret from vault.decrypted_secrets where name = 'libre_sync_secret'))
+  and not public.libre_sync_secret_ok('wrong') and not public.libre_sync_secret_ok(''),
+  '공유 비밀이 맞는지만 알려 준다'
+);
+select matches(
+  (select decrypted_secret from vault.decrypted_secrets where name = 'libre_sync_secret'),
+  '^[0-9a-f]{64}$',
+  '공유 비밀은 마이그레이션이 무작위로 만든다'
 );
 
 select * from finish();

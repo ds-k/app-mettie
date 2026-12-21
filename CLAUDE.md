@@ -91,8 +91,8 @@ MVVM + Riverpod 3. 레이어 방향은 `ui/views → ui/view_models → data/rep
 
 - FreeStyle Libre 값은 기록(`records`)과 따로 `cgm_readings`(펫·분 단위 하나, 15분 간격)에 둔다. 홈은 리브레 카드(12시간 안 값이 있을 때, 30분 안 저혈당이면 응급 카드), 추이·수의사 리포트는 연속 혈당 선을 깔고 목표 범위 비율·평균을 연속 혈당으로 계산한다(`lib/domain/cgm.dart`).
 - 연결: 앱 `/libre` → Edge Function `libre-link`(사용자 JWT)가 LibreLinkUp 팔로워 계정으로 로그인 → 공유한 사람이 여럿이면 고르게 하고 → 토큰만 AES-GCM으로 암호화해 `cgm_connection_secrets`(service_role만)에 둔다. **비밀번호는 저장하지 않는다.** 토큰이 끝나면(약 6개월, 401) `status = reauth_required`가 되고 앱이 다시 로그인을 받는다.
-- 동기화: pg_cron `libre-sync`(5분) → `request_libre_sync()` → pg_net → Edge Function `libre-sync`(`x-sync-secret`). 주소·비밀은 Vault `libre_sync_url`, `libre_sync_secret`. 없으면 아무것도 하지 않는다.
-  - 시크릿: `LIBRE_TOKEN_KEY`(`openssl rand -base64 32`, 두 함수 같은 값. 바꾸면 모든 연결이 다시 로그인해야 한다), `LIBRE_SYNC_SECRET`(Vault `libre_sync_secret`과 같은 값).
+- 동기화: pg_cron `libre-sync`(5분) → `request_libre_sync()` → pg_net → Edge Function `libre-sync`(`x-sync-secret`). 공유 비밀 `libre_sync_secret`은 마이그레이션이 Vault에 무작위로 만들고, 함수는 `libre_sync_secret_ok()`(service_role만)로 맞는지만 묻는다. 함수 주소 Vault `libre_sync_url`이 없으면 아무것도 하지 않는다.
+  - 시크릿: `LIBRE_TOKEN_KEY` 하나(`openssl rand -base64 32` 또는 32자 이상 무작위 문자열, 두 함수가 같이 쓴다). 바꾸면 모든 연결이 다시 로그인해야 한다.
   - 배포: `supabase functions deploy libre-link`, `supabase functions deploy libre-sync --no-verify-jwt`.
 - LibreLinkUp은 공개 API가 아니다. 주소·헤더(`product`, `version`, `account-id` = 사용자 ID SHA-256)는 `supabase/functions/_shared/librelinkup.ts` 한 곳에만 둔다. 깨지면 여기 `LLU_VERSION`부터 본다. 지역 redirect는 지역 이름(`^[a-z0-9]{2,4}$`)으로만 주소를 만든다.
 - 앱 화면에 "Abbott와 관계없음·참고용" 동의를 받고, 앱 이름·아이콘에 리브레 상표를 쓰지 않는다. 예비로 LibreView CSV 가져오기(`parseLibreViewCsv`, 열 순서 고정·날짜 순서 추정·mmol/L 변환)를 둔다. 앱은 `source = 'libreview_csv'` 값만 넣고 지울 수 있다.
