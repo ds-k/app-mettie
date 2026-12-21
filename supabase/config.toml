@@ -416,3 +416,7 @@ enabled = true
 [functions.notify-report]
 # DB 트리거가 공유 비밀(x-webhook-secret)로 부르므로 사용자 JWT를 확인하지 않는다
 verify_jwt = false
+
+[functions.libre-sync]
+# pg_cron(request_libre_sync)이 공유 비밀(x-sync-secret)로 부르므로 사용자 JWT를 확인하지 않는다
+verify_jwt = false
